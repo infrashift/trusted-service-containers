@@ -68,6 +68,7 @@ The [Roadmap](/plans/roadmap--01a18396ce3c.md) puts the open issues in time orde
 
 ### Open: pipeline
 
+* [The agentic-iam-controlplane source repository is private](/issues/the-agentic-iam-controlplane-source-repository-is-private--01a1f9e94eac.md) (new). CI cannot fetch it, and a build would publish its binaries to public GHCR. The owner decides.
 * [No check asserts that DHI attestations survive the copy to GHCR](/issues/no-check-asserts-that-dhi-attestations-survive-the-copy-to-ghcr--01a1838a1514.md) (PRD)
 * [Nobody has measured whether Docker OIDC covers registry.scout.docker.com](/issues/nobody-has-measured-whether-docker-oidc-covers-registry-scout-docker-com--01a1838a159a.md) (PRD)
 * [The drift workflow validates its proposal with asserted gitleaks values](/issues/the-drift-workflow-validates-its-proposal-with-asserted-gitleaks-values--01a18395b484.md) (new)

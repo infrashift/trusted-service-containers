@@ -48,6 +48,13 @@
       "commit": "5b026fa9da967b70b9dca05cf3a4498be25e67b0",
       "note": "First-party (ADR-008). Chit publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix). The track admits only that shape, so drift-upstream.sh finds no tag to propose and every bump is a reviewed manual edit of commit and ref together. When Chit starts tagging releases, replace the track with one for its release line in its own reviewed PR."
     },
+    "agentic-iam-controlplane": {
+      "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
+      "ref": "v0.0.0-20261120141448-717a78a18c60",
+      "url": "https://github.com/infrashift/agentic-iam-controlplane",
+      "commit": "717a78a18c6054146f138a98b8831b71511c9a6c",
+      "note": "First-party (ADR-008). The pin is the merge of agentic-iam-controlplane PR #6 (ISSUE-021 part 1, its ADR-0022): the Podman Quadlet deployment with TLS on each connection, the first commit whose deploy/Containerfile names the TSC base. The control plane publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix). The track admits only that shape, so drift-upstream.sh finds no tag to propose and every bump is a reviewed manual edit of commit and ref together. When the control plane starts tagging releases, replace the track with one for its release line in its own reviewed PR."
+    },
     "nats": {
       "track": "^v2\\.14\\.[0-9]+$",
       "ref": "v2.14.10",
@@ -134,6 +141,18 @@
         "digest": "sha256:3df77c8477bb2de6bea4e835b6d422a65ed88463a248fb2590467732af2f6f7d"
       },
       "note": "Also the donor for /usr/share/zoneinfo, which ubi9-micro does not ship. goVersion is the image's own GOLANG_VERSION, recorded so a reviewer can see the compiler patch without pulling the image; scripts/drift-upstream.sh re-pins the digests when the rolling tag moves and rewrites goVersion from the new image's config. 1.26.9 (2026-10-13) clears GO-2026-6603/6605/6607/6608/6610/6611/6612/6613, the net/http, crypto/tls and net/textproto advisories published 2026-10-08 that 1.26.6 carried. 1.26.10 re-pinned 2026-10-28 with the ubi9-minimal base refresh, so the full rebuild that base change triggers does not compile on a superseded patch release. 1.26.11 (released 2026-11-10, re-pinned 2026-11-14) carries security fixes to cgo, the go command, the compiler, the linker and net/http (GO-2026-6859, which govulncheck reported in Chit's CI on 1.26.10)."
+    },
+    "go1.27": {
+      "image": "docker.io/library/golang",
+      "tag": "1.27-trixie",
+      "goVersion": "1.27.4",
+      "amd64": {
+        "digest": "sha256:2cd7e1ebf475c6208122d2b9cefc638d98fcc8dfd8554c8872c9dd0c21f4ac61"
+      },
+      "arm64": {
+        "digest": "sha256:96335ac31f35abde9f40cbb1032e06d8571fc43c51230e9a90e14145debc6199"
+      },
+      "note": "Added 2026-11-20 for agentic-iam-controlplane, whose go.mod asks for go 1.27.3. GOTOOLCHAIN=local refuses to build a module that asks for a newer Go than the local compiler, so the go1.26 toolchain cannot build it, and a version-string GOTOOLCHAIN would download a compiler (lint-containerfiles.sh rejects that). Digests are the linux/amd64 and linux/arm64 children of 1.27-trixie, resolved with regctl on 2026-11-20; both configs carry GOLANG_VERSION=1.27.4. Also the donor for /usr/share/zoneinfo for the images that use it. scripts/drift-upstream.sh re-pins it as it does go1.26. The other build images stay on go1.26: moving them is a separate change with its own rebuild and scan."
     }
   },
   "bases": {
@@ -631,6 +650,68 @@
       },
       "updated": "2026-11-18",
       "reason": "Bump for HALO to Chit main 5b026fa9 (PR #10 merge, P-CHIT-8): rate limits per principal for on-behalf-of requests and an aggregate bucket per allowlisted client, set by CHIT_RATE_LIMIT_USER_PER_SECOND/_BURST and CHIT_RATE_LIMIT_CLIENT_PER_SECOND/_BURST, with Retry-After on 429; no go.mod, migration, port or file change. Previous bump to 1af19e66 (PR #9 merge): file attachments stored in S3-compatible SeaweedFS (P-CHIT-5, migration 000009) and the membership policy hook (P-CHIT-2), plus scoped tags (migration 000008). Initial pin for HALO (P-TSC-3): Chit holds HALO's Channels and Messages. Onboarded in observe."
+    },
+    "agentic-iam-controlplane": {
+      "kind": "build",
+      "source": "agentic-iam-controlplane",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.27",
+      "base": "ubi9-micro",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "containerfile": "Containerfiles/agentic-iam-controlplane.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "./cmd/control-plane",
+        "binary": "control-plane",
+        "installPath": "/usr/bin/control-plane",
+        "extraBinaries": [
+          {
+            "binary": "acp-deploy",
+            "mainPackage": "./cmd/acp-deploy",
+            "installPath": "/usr/bin/acp-deploy"
+          },
+          {
+            "binary": "ssh-bastion",
+            "mainPackage": "./cmd/ssh-bastion",
+            "installPath": "/usr/bin/ssh-bastion"
+          },
+          {
+            "binary": "acpctl",
+            "mainPackage": "./cmd/acpctl",
+            "installPath": "/usr/bin/acpctl"
+          }
+        ],
+        "extraLdflags": "-s -w",
+        "ldflagsVars": {},
+        "noVersionSymbol": "The control plane declares no version variable in any package: internal/app/health.go reads the module version from debug.ReadBuildInfo for its metrics and returns \"devel\" without one. The module version and vcs.revision are in the Go build info, and the image labels carry the pinned commit.",
+        "note": "One image, as the control plane's own deploy/Containerfile ships it: control-plane (the server), acp-deploy (the oneshot init-db and init units of the Quadlet render, and the health probe of each unit: `acp-deploy probe`), ssh-bastion (the reference bastion of its ADR-0017) and acpctl (the operator CLI over mutual TLS). The database migrations, the catalog and the Quadlet templates are go:embed-ed, so the image needs no runtime file. mcp-echo is a test upstream and is not built; the egress-ep and ssh-ep Enforcement points run beside the agents, not in the control plane deployment, and are not built either. CGO_ENABLED=0 and -trimpath as the reference build; the repo has no go.work. go.mod asks for go 1.27.3 with no toolchain line, so it needs the go1.27 toolchain: GOTOOLCHAIN=local with go1.26 refuses to build it."
+      },
+      "firstParty": {
+        "noVendorBinary": true,
+        "reason": "agentic-iam-controlplane is infrashift's own control plane for agent identity and access. infrashift is its only publisher and releases no container image of it, so no vendor binary exists to cross-check against."
+      },
+      "runtime": {
+        "ports": [
+          5680,
+          5681,
+          5682
+        ],
+        "volumes": [],
+        "entrypoint": [
+          "control-plane"
+        ],
+        "user": 1001,
+        "tzdata": true
+      },
+      "updated": "2026-11-20",
+      "reason": "Initial pin for the Podman Quadlet deployment of agentic-iam-controlplane (its ISSUE-021 and ADR-0022): the merge of PR #6, 717a78a1. Ports are the defaults of its render: 5680 hooks, 5681 the session API (mutual TLS), 5682 the console; health is 127.0.0.1:5683 inside the container. Onboarded in observe."
     },
     "oathkeeper": {
       "kind": "build",

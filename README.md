@@ -50,6 +50,7 @@ pinned source **commit** onto our own `ubi9-micro`.
 | `daprd` `dapr-placement` `dapr-scheduler` | `github.com/dapr/dapr` | `v1.18.z`, lockstep |
 | `keto-cue` (first-party) | `github.com/infrashift/keto-cue` | pinned commit; no release tags yet |
 | `chit` (first-party: `chitd` + `chit-reconcile`) | `github.com/infrashift/chit` | pinned commit; no release tags yet |
+| `agentic-iam-controlplane` (first-party: `control-plane` + `acp-deploy`, `ssh-bastion`, `acpctl`; go1.27) | `github.com/infrashift/agentic-iam-controlplane` | pinned commit; no release tags yet |
 
 Our own `github.com/infrashift/*` services build on the same track, but no
 vendor binary exists to cross-check them against. Their entries declare

@@ -49,11 +49,12 @@
       "note": "First-party (ADR-008). Chit publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix). The track admits only that shape, so drift-upstream.sh finds no tag to propose and every bump is a reviewed manual edit of commit and ref together. When Chit starts tagging releases, replace the track with one for its release line in its own reviewed PR."
     },
     "agentic-iam-controlplane": {
-      "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
-      "ref": "v0.0.0-20261120141448-717a78a18c60",
+      "track": "^v0\\.1\\.[0-9]+$",
+      "ref": "v0.1.0",
       "url": "https://github.com/infrashift/agentic-iam-controlplane",
-      "commit": "717a78a18c6054146f138a98b8831b71511c9a6c",
-      "note": "First-party (ADR-008). The pin is the merge of agentic-iam-controlplane PR #6 (ISSUE-021 part 1, its ADR-0022): the Podman Quadlet deployment with TLS on each connection, the first commit whose deploy/Containerfile names the TSC base. The control plane publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix). The track admits only that shape, so drift-upstream.sh finds no tag to propose and every bump is a reviewed manual edit of commit and ref together. When the control plane starts tagging releases, replace the track with one for its release line in its own reviewed PR."
+      "commit": "4bc09dbf47a360850b7d1b006b3105fe5d6ba0e0",
+      "private": true,
+      "note": "First-party (ADR-008) and private (ADR-013): the repository is private, so CI fetches it with PRIVATE_SOURCE_READ_TOKEN in the private fetch step and the image goes only to the -private namespaces. The pin is the release tag v0.1.0 (annotated tag object 5468de8b0e185f63e7572814a286cd7eb5189e12, commit 4bc09dbf, committed 2026-11-28T22:02:13Z). It is the version SSHadowForge's go.mod requires, and it adds the OpenBao Agent (#7), the passthrough Enforcement point of its ADR-0023 (#9) and the compose deployment of its ISSUE-023 (#10) to the first candidate pin 717a78a1 (PR #6, the Podman Quadlet deployment). Of the four shipped binaries only cmd/acp-deploy changed. The track admits the v0.1 release line; the pseudo-version track of the first candidate was never merged. drift-upstream.sh skips a private source, so every bump is a reviewed manual edit of commit and ref together."
     },
     "nats": {
       "track": "^v2\\.14\\.[0-9]+$",
@@ -147,12 +148,12 @@
       "tag": "1.27-trixie",
       "goVersion": "1.27.4",
       "amd64": {
-        "digest": "sha256:2cd7e1ebf475c6208122d2b9cefc638d98fcc8dfd8554c8872c9dd0c21f4ac61"
+        "digest": "sha256:e65b9442d27a8cbb2fde9128832d75154664528d8ab6b5b6e951800d613cc12a"
       },
       "arm64": {
-        "digest": "sha256:96335ac31f35abde9f40cbb1032e06d8571fc43c51230e9a90e14145debc6199"
+        "digest": "sha256:5bd30d78fe7788dc760abe3e3437434781b3164e50fadc24611fa7fbc0cfb6ba"
       },
-      "note": "Added 2026-11-20 for agentic-iam-controlplane, whose go.mod asks for go 1.27.3. GOTOOLCHAIN=local refuses to build a module that asks for a newer Go than the local compiler, so the go1.26 toolchain cannot build it, and a version-string GOTOOLCHAIN would download a compiler (lint-containerfiles.sh rejects that). Digests are the linux/amd64 and linux/arm64 children of 1.27-trixie, resolved with regctl on 2026-11-20; both configs carry GOLANG_VERSION=1.27.4. Also the donor for /usr/share/zoneinfo for the images that use it. scripts/drift-upstream.sh re-pins it as it does go1.26. The other build images stay on go1.26: moving them is a separate change with its own rebuild and scan."
+      "note": "Added 2026-11-20 for agentic-iam-controlplane, whose go.mod asks for go 1.27.3. GOTOOLCHAIN=local refuses to build a module that asks for a newer Go than the local compiler, so the go1.26 toolchain cannot build it, and a version-string GOTOOLCHAIN would download a compiler (lint-containerfiles.sh rejects that). Digests are the linux/amd64 and linux/arm64 children of 1.27-trixie. First resolved with regctl on 2026-11-20; re-pinned 2026-11-28 because the rolling tag was rebuilt on 2026-11-24 with the same compiler: both configs still carry GOLANG_VERSION=1.27.4, the newest 1.27 patch on Docker Hub that day. Also the donor for /usr/share/zoneinfo for the images that use it. scripts/drift-upstream.sh re-pins it as it does go1.26. The other build images stay on go1.26: moving them is a separate change with its own rebuild and scan."
     }
   },
   "bases": {
@@ -691,7 +692,7 @@
         "extraLdflags": "-s -w",
         "ldflagsVars": {},
         "noVersionSymbol": "The control plane declares no version variable in any package: internal/app/health.go reads the module version from debug.ReadBuildInfo for its metrics and returns \"devel\" without one. The module version and vcs.revision are in the Go build info, and the image labels carry the pinned commit.",
-        "note": "One image, as the control plane's own deploy/Containerfile ships it: control-plane (the server), acp-deploy (the oneshot init-db and init units of the Quadlet render, and the health probe of each unit: `acp-deploy probe`), ssh-bastion (the reference bastion of its ADR-0017) and acpctl (the operator CLI over mutual TLS). The database migrations, the catalog and the Quadlet templates are go:embed-ed, so the image needs no runtime file. mcp-echo is a test upstream and is not built; the egress-ep and ssh-ep Enforcement points run beside the agents, not in the control plane deployment, and are not built either. CGO_ENABLED=0 and -trimpath as the reference build; the repo has no go.work. go.mod asks for go 1.27.3 with no toolchain line, so it needs the go1.27 toolchain: GOTOOLCHAIN=local with go1.26 refuses to build it."
+        "note": "One image, as the control plane's own deploy/Containerfile ships it: control-plane (the server), acp-deploy (the oneshot init-db and init units of the Quadlet render, and the health probe of each unit: `acp-deploy probe`), ssh-bastion (the reference bastion of its ADR-0017) and acpctl (the operator CLI over mutual TLS). The database migrations, the catalog and the Quadlet templates are go:embed-ed, so the image needs no runtime file. mcp-echo is a test upstream and is not built: a render with a test inventory (SSHadowForge's stack test) adds an echo container from this image, so that test stack keeps building its own image from the control plane's deploy/Containerfile; a trusted image ships no test fixture; the egress-ep and ssh-ep Enforcement points run beside the agents, not in the control plane deployment, and are not built either. CGO_ENABLED=0 and -trimpath as the reference build; the repo has no go.work. go.mod asks for go 1.27.3 with no toolchain line, so it needs the go1.27 toolchain: GOTOOLCHAIN=local with go1.26 refuses to build it."
       },
       "firstParty": {
         "noVendorBinary": true,
@@ -710,8 +711,8 @@
         "user": 1001,
         "tzdata": true
       },
-      "updated": "2026-11-20",
-      "reason": "Initial pin for the Podman Quadlet deployment of agentic-iam-controlplane (its ISSUE-021 and ADR-0022): the merge of PR #6, 717a78a1. Ports are the defaults of its render: 5680 hooks, 5681 the session API (mutual TLS), 5682 the console; health is 127.0.0.1:5683 inside the container. Onboarded in observe."
+      "updated": "2026-11-28",
+      "reason": "Initial pin at the release v0.1.0 (4bc09dbf), the version SSHadowForge requires; the first candidate was 717a78a1 (PR #6, its ISSUE-021 and ADR-0022, the Podman Quadlet deployment). The source is private, so the image builds on the private source path (ADR-013) into development-private/, quarantine-private/ and trusted-private/. Ports are the defaults of its render: 5680 hooks, 5681 the session API (mutual TLS), 5682 the console; health is 127.0.0.1:5683 inside the container. Onboarded in observe."
     },
     "oathkeeper": {
       "kind": "build",

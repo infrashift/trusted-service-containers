@@ -17,8 +17,9 @@
 #   acpctl         the operator CLI.
 #
 # The migrations, the catalog and the Quadlet templates are go:embed-ed, so
-# no runtime file ships. mcp-echo (a test upstream), egress-ep and ssh-ep
-# (Enforcement points beside the agents) are not built.
+# no runtime file ships. mcp-echo (a test upstream: a render with a test
+# inventory runs it from the image), egress-ep and ssh-ep (Enforcement points
+# beside the agents) are not built. A trusted image ships no test fixture.
 #
 # Three stages, and every one of them exists for a verified reason:
 #
@@ -53,10 +54,11 @@ ARG SOURCE_GIT_VERSION
 ARG TARGETARCH
 
 WORKDIR /src
-# Placed in the build context by scripts/fetch-source.sh, which fetches the
-# pinned COMMIT and KEEPS .git, so `go version -m` carries vcs.revision and
-# the module version. The control plane has no release tag yet (see
-# versions.json).
+# Placed in the build context by scripts/fetch-private.sh (the repository is
+# private, ADR-013), which fetches the pinned COMMIT with scripts/fetch-source.sh
+# and KEEPS .git, so `go version -m` carries vcs.revision and the module version
+# v0.1.0. go.mod requires no private module, so the build downloads its public
+# modules as every other Go image does; the credential never enters the build.
 COPY src/agentic-iam-controlplane/ /src/
 
 # GOTOOLCHAIN=local: build with the pinned toolchain image's compiler, never a

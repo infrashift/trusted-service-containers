@@ -8,7 +8,7 @@ tags:
   - "build"
   - "first-party"
 created: "2026-11-20T11:03:04-06:00"
-timestamp: "2026-11-20T11:03:04-06:00"
+timestamp: "2026-11-28T17:00:00-06:00"
 description: "The infrashift control plane for agent identity and access: control-plane, acp-deploy, ssh-bastion and acpctl, built first-party from a pinned infrashift commit onto ubi9-micro with the go1.27 toolchain."
 status: "draft"
 generated:
@@ -18,7 +18,7 @@ resource: "https://github.com/infrashift/trusted-service-containers/blob/main/ve
 sources:
   - resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/agentic-iam-controlplane.Containerfile"
     title: "agentic-iam-controlplane.Containerfile"
-  - resource: "https://github.com/infrashift/agentic-iam-controlplane/blob/717a78a18c6054146f138a98b8831b71511c9a6c/deploy/Containerfile"
+  - resource: "https://github.com/infrashift/agentic-iam-controlplane/blob/4bc09dbf47a360850b7d1b006b3105fe5d6ba0e0/deploy/Containerfile"
     title: "agentic-iam-controlplane deploy/Containerfile"
 ---
 
@@ -30,9 +30,16 @@ agentic-iam-controlplane is the infrashift control plane for agent identity and 
 
 Build track. We compile the four binaries from the pinned `sources.agentic-iam-controlplane` commit onto our `ubi9-micro` base, with `Containerfiles/agentic-iam-controlplane.Containerfile`. See [Build track](/architecture/build-track--01a18382f2d2.md).
 
-The control plane publishes no release tags. Thus `sources.agentic-iam-controlplane.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. A person bumps `commit` and `ref` together, in a reviewed pull request.
+The pin is the release tag `v0.1.0`: the annotated tag object `5468de8b` points to the commit `4bc09dbf`. SSHadowForge requires this version in its `go.mod`. The track admits the `v0.1` release line. The first candidate pin was `717a78a1`, the merge of pull request 6 of the control plane (its Podman Quadlet deployment, ISSUE-021 and ADR-0022). That candidate was never merged.
 
-The first pin is `717a78a1`, the merge of pull request 6 of the control plane. That pull request added its Podman Quadlet deployment (its ISSUE-021 and ADR-0022).
+## Private source
+
+The source repository is private. The entry sets `sources.agentic-iam-controlplane.private: true`, so the image uses the private source path of [ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md):
+
+* CI fetches the commit with the read-only token in the private fetch step. `go.mod` requires no private module, so the build downloads its public modules as the other Go images do.
+* The image goes only to `development-private/`, `quarantine-private/` and `trusted-private/`. Pull it with `podman login ghcr.io` and a credential with `read:packages`.
+* The owner must do [Set up the private source path](/operations/set-up-the-private-source-path--01a22453c3f7.md) before CI can build it.
+* `drift-upstream.sh` skips this source. A person bumps `commit` and `ref` together, in a reviewed pull request.
 
 ## Toolchain
 
@@ -63,7 +70,7 @@ See `versions.json` for the current value. On 2026-11-20 the value was `observe`
 | `/usr/bin/ssh-bastion` | The reference SSH bastion of ADR-0017 of the control plane. |
 | `/usr/bin/acpctl` | The operator CLI. It calls the session API over mutual TLS. |
 
-The binaries embed the database migrations, the catalog and the Quadlet templates. Thus the image needs no runtime file. We do not build `mcp-echo`, which is a test upstream. We do not build `egress-ep` and `ssh-ep` either. These Enforcement points run beside the agents, not in the control plane deployment.
+The binaries embed the database migrations, the catalog and the Quadlet templates. Thus the image needs no runtime file. We do not build `mcp-echo`, which is a test upstream. A render with a test inventory runs an echo container from the control plane image, so the stack test of SSHadowForge cannot use this image unchanged; it builds its own test image. A trusted image ships no test fixture. We do not build `egress-ep` and `ssh-ep` either. These Enforcement points run beside the agents, not in the control plane deployment.
 
 ## Runtime
 
@@ -73,9 +80,21 @@ The binaries embed the database migrations, the catalog and the Quadlet template
 * Build: `CGO_ENABLED=0`, `GOWORK=off`, `-trimpath`, `-s -w`, `GOTOOLCHAIN=local`.
 * The control plane has no version variable. The entry sets `noVersionSymbol` and an empty `ldflagsVars`, and the build passes no `-X`. The server reads the module version from the Go build info.
 
-## Smoke tests and scan on 2026-11-20
+## Smoke tests and scan on 2026-11-28
 
-We built the pin `717a78a1` for amd64 on the local machine:
+We fetched `v0.1.0` with `scripts/fetch-private.sh` and the git credential of the operator, and built it for amd64 on the local machine. This does not show that CI can fetch the source: CI needs the secret.
+
+1. In the builder stage, `control-plane` without its settings stopped with "ACP_API_ADDR is required".
+2. `acp-deploy images` listed the images of a render, `postgres` included.
+3. `ssh-bastion` without its settings stopped with "bad configuration".
+4. `acpctl` without a command printed its usage.
+5. In the image, the user is `uid=1001(acp) gid=0(root)`. `acp-deploy probe http://127.0.0.1:1/` exited 1.
+6. `go version -m` on `control-plane` shows go1.27.4, the module version `v0.1.0`, `vcs.revision=4bc09dbf…` and `vcs.modified=false`.
+7. `grype --fail-on critical` and `grype --only-fixed --fail-on high` both passed (grype 0.115.0, database built 2026-11-28). The image has no Critical, no High and no Go module finding. The 43 Low and Medium findings are in the RPMs of the base.
+
+## Smoke tests and scan on 2026-11-20 (first candidate)
+
+We built the candidate pin `717a78a1` for amd64 on the local machine:
 
 1. In the builder stage, `control-plane` without its settings stopped with "ACP_API_ADDR is required".
 2. `acp-deploy images` listed the 7 images of a render.

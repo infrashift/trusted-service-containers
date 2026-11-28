@@ -41,7 +41,9 @@ The local build of 2026-11-20 used the git credentials of the operator. It does 
 
 ## Status
 
-Open. The pull request that adds the entry waits for the decision of the owner.
+Decided on 2026-11-28: option 2. [ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md) (Proposed) adds the private source path, and the entry sets `private: true`.
+
+The issue stays open until the first CI build of the entry passes. That needs the secret `PRIVATE_SOURCE_READ_TOKEN` and the three private packages. See [Set up the private source path](/operations/set-up-the-private-source-path--01a22453c3f7.md).
 
 ## Related
 

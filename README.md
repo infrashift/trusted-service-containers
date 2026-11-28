@@ -50,11 +50,17 @@ pinned source **commit** onto our own `ubi9-micro`.
 | `daprd` `dapr-placement` `dapr-scheduler` | `github.com/dapr/dapr` | `v1.18.z`, lockstep |
 | `keto-cue` (first-party) | `github.com/infrashift/keto-cue` | pinned commit; no release tags yet |
 | `chit` (first-party: `chitd` + `chit-reconcile`) | `github.com/infrashift/chit` | pinned commit; no release tags yet |
+| `soft-serve` (on `ubi9-minimal` + `git-core`) | `github.com/charmbracelet/soft-serve` | `v0.12.z` |
 
 Our own `github.com/infrashift/*` services build on the same track, but no
 vendor binary exists to cross-check them against. Their entries declare
 `firstParty` with a reason instead
 ([ADR-008](./.okfw/decisions/adr-008-a-first-party-build-declares-that-no-vendor-binary-exists--01a1dbc581d4.md)).
+
+A Go service that runs an external program (soft-serve runs `git`) declares
+the RPM names in `build.runtimePackages`. Its runtime is `ubi9-minimal`, and the
+runtime stage installs exactly those names from the signed UBI repositories
+([ADR-013](./.okfw/decisions/adr-013-a-build-entry-can-install-runtime-packages-from-ubi--01a22338ac40.md), proposed).
 
 #### Package kind — signed RPMs, no compiler
 

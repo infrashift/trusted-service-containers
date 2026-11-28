@@ -35,6 +35,7 @@ The Ory services, NATS and Dapr publish only distroless, Alpine and Windows vari
 | Dapr, lockstep | [daprd](/images/daprd--01a183832e23.md), [dapr-placement](/images/dapr-placement--01a183832e48.md), [dapr-scheduler](/images/dapr-scheduler--01a183832e6e.md) | `sources.dapr` |
 | Observability | [prometheus](/images/prometheus--01a183832e94.md), [loki](/images/loki--01a183832eba.md) | `sources.prometheus`, `sources.loki` |
 | Storage | [seaweedfs](/images/seaweedfs--01a183832ee2.md) | `sources.seaweedfs` |
+| Source control, on `ubi9-minimal` | [soft-serve](/images/soft-serve--01a22338ac53.md) | `sources.soft-serve` |
 | infrashift, first-party | [keto-cue](/images/keto-cue--01a1dbce4e47.md), [chit](/images/chit--01a1dbd53dc3.md) | `sources.keto-cue`, `sources.chit` |
 
 "Lockstep" means that one source tag produces all the images of the group. A partial bump is a defect. The drift workflow must propose all images of the group together.
@@ -74,6 +75,15 @@ Some images are our own infrashift services. No vendor publishes them, so no ven
 The pipeline records the hash of our binary as the observation `FIRST_PARTY_BUILD`.
 
 A program without a version variable cannot get an `-X` stamp. The Go linker ignores `-X` for a symbol that does not exist. For such a program, set `build.noVersionSymbol` to the reason and set `ldflagsVars` to `{}`. The schema accepts an empty `ldflagsVars` only with that reason, and `scripts/lint-containerfiles.sh` then rejects any `-X`. Chit uses this. See [ADR-008: A first-party build declares that no vendor binary exists](/decisions/adr-008-a-first-party-build-declares-that-no-vendor-binary-exists--01a1dbc581d4.md).
+
+## Runtime packages
+
+Some Go programs run an external program. Soft Serve runs `git`. Such an entry declares the RPM names in `build.runtimePackages`. See [ADR-013: A build entry can install runtime packages from UBI](/decisions/adr-013-a-build-entry-can-install-runtime-packages-from-ubi--01a22338ac40.md).
+
+* The runtime base is `ubi9-minimal`, because `ubi9-micro` has no package manager.
+* `scripts/build-leg.sh` passes the names as `RUNTIME_PACKAGES`.
+* The runtime stage upgrades the base, then installs exactly `${RUNTIME_PACKAGES}` from the signed UBI repositories.
+* `scripts/lint-containerfiles.sh` rejects a signature bypass, an extra repository, a compiler and a second install. It also rejects a package install in an entry without `build.runtimePackages`.
 
 ## Smoke tests
 
@@ -119,3 +129,4 @@ Language `python` has no git source. Its pinned input is a hash lock in `locks/<
 * [Eight build Containerfiles say that fetch-source.sh removes .git](/issues/eight-build-containerfiles-say-that-fetch-source-sh-removes-git--01a18395b4ba.md)
 * [ADR-009: A package build installs signed RPMs at pinned NEVRAs](/decisions/adr-009-a-package-build-installs-signed-rpms-at-pinned-nevras--01a1dd2247a6.md)
 * [ADR-010: Valkey and LiteLLM build on UBI as the kind native](/decisions/adr-010-valkey-and-litellm-build-on-ubi-as-the-kind-native--01a1dee688b9.md)
+* [ADR-013: A build entry can install runtime packages from UBI](/decisions/adr-013-a-build-entry-can-install-runtime-packages-from-ubi--01a22338ac40.md)

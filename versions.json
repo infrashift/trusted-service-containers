@@ -108,6 +108,13 @@
       "commit": "efe75c93605a379af2abcb6f4490e95bce46c0b4",
       "note": "Initial pin, the newest release (2026-08-19). v0.20.2 is a lightweight tag on 6d32406b. No shortCommit: goreleaser passes -X main.commit={{.ShortCommit}}, but main.go declares only `version`, so the vendor binary stamps no commit and there is nothing to reproduce. Track is the 0.20 minor line."
     },
+    "soft-serve": {
+      "track": "^v0\\.12\\.[0-9]+$",
+      "ref": "v0.12.4",
+      "url": "https://github.com/charmbracelet/soft-serve",
+      "commit": "52ba4c852667ff464675b0876fcb1ca2da257dce",
+      "note": "Initial pin, the newest release (2026-10-23; v0.12.3 was 2026-10-05). v0.12.4 is an annotated tag (tag object e8c0cc90) on 52ba4c85. No shortCommit: goreleaser stamps the FULL commit (-X main.CommitSHA={{.Commit}}), and the binary prints its first 7 characters. go.mod asks for go 1.26.6 (toolchain line go1.26.10), which toolchains.go1.26 satisfies with GOTOOLCHAIN=local. Track is the 0.12 minor line. UPSTREAM IS ARCHIVED: Charm added a sunset notice and archived charmbracelet/soft-serve on 2026-10-26 (\"No further security updates will be applied\"), so v0.12.4 is the last release and drift will propose nothing; see the wiki issue on the archived upstream."
+    },
     "valkey": {
       "track": "^9\\.1\\.[0-9]+$",
       "ref": "9.1.3",
@@ -1240,6 +1247,76 @@
       },
       "updated": "2026-11-18",
       "reason": "Initial pin. No UBI-based exporter exists: the vendor image is Alpine and unsigned. Built from source onto ubi9-micro. Onboarded in observe per adding-an-upstream.md; moved to enforce 2026-10-14 after its first review on a pcre2-patched ubi9-micro (PR #32) came back clean on both arches: allow=true, blocking=0, waived=0, recorded=0, namespace trusted, so no exception was needed. Licence Apache-2.0. Consumer: infrashift/ansible-collection-infrashift-hashistack terraform/live/nats (a sidecar behind an mTLS metrics door; PLAN-SSHadowForge-Dashboards-20261012.md Part A/B, the deferred E5 of PLAN-SSHadowForge-Review-20261012.md)."
+    },
+    "soft-serve": {
+      "kind": "build",
+      "source": "soft-serve",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.26",
+      "base": "ubi9-minimal",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "archNote": "Upstream's index also carries arm/v7. We build linux/amd64 and linux/arm64 only.",
+      "containerfile": "Containerfiles/soft-serve.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "./cmd/soft",
+        "binary": "soft",
+        "installPath": "/usr/bin/soft",
+        "compatSymlink": "/usr/local/bin/soft",
+        "extraLdflags": "-s -w",
+        "commitForm": "full",
+        "ldflagsVars": {
+          "version": "main.Version",
+          "commit": "main.CommitSHA",
+          "date": "main.CommitDate"
+        },
+        "runtimePackages": [
+          "git-core"
+        ],
+        "note": "Flags are charmbracelet/meta goreleaser-soft-serve.yaml (included by soft-serve's .goreleaser.yml): CGO_ENABLED=0, -s -w, -X main.Version=v{{.Version}} (the ref WITH its v), -X main.CommitSHA={{.Commit}} (full), -X main.CommitDate={{.CommitDate}} (the commit date in UTC, RFC 3339 with Z). The vendor build does not pass -trimpath; ours does, as the other build entries do. The SQLite driver is modernc.org/sqlite, pure Go, so CGO stays off. runtimePackages: soft-serve runs `git` (pkg/git/service.go: exec.CommandContext(ctx, \"git\") for upload-pack, receive-pack and upload-archive), and the hooks it writes into each repository are `#!/usr/bin/env bash` scripts. ubi9-micro has no package manager, so this image runs on ubi9-minimal and installs git-core from the signed UBI repositories (the vendor image installs git, bash and openssh on Alpine). git-core and not git: RHEL's git pulls perl and the git-send-email/git-svn subcommands that the server never runs."
+      },
+      "crosscheck": {
+        "image": "docker.io/charmcli/soft-serve",
+        "binaryPath": "/usr/local/bin/soft",
+        "trustClass": "none",
+        "reproducibilityTier": "best-effort",
+        "amd64": {
+          "tag": "v0.12.4",
+          "digest": "sha256:8f3b8b2d962cdb0fa6c2e7d669296a0a32a41db2cd097dea5b7b80706af6cb18"
+        },
+        "arm64": {
+          "tag": "v0.12.4",
+          "digest": "sha256:fff32a503ae7353c9ed8975c9d84c3d666251200e87f3050dcca11ab1cfc15c5"
+        },
+        "note": "Upstream's own image (Alpine; ENTRYPOINT /usr/local/bin/soft serve), per-platform children of the v0.12.4 index sha256:740a313b... resolved 2026-11-28; ghcr.io/charmbracelet/soft-serve:v0.12.4 is the same index. The vendor DOES sign: `cosign verify` with issuer https://token.actions.githubusercontent.com verifies three keyless signatures on the index, certificate identity https://github.com/charmbracelet/meta/.github/workflows/goreleaser.yml@refs/heads/main, source repository charmbracelet/soft-serve, ref refs/tags/v0.12.4 (checked 2026-11-28). trustClass is still none: the crosscheck enum has no sigstore class, and the reference image is an observation, never an input. best-effort: the vendor binary reports go1.27.3, no -trimpath and no vcs stamp (goreleaser builds from the module proxy), so a byte mismatch proves nothing."
+      },
+      "runtime": {
+        "ports": [
+          23231,
+          23232,
+          23233,
+          9418
+        ],
+        "volumes": [
+          "/soft-serve"
+        ],
+        "entrypoint": [
+          "soft",
+          "serve"
+        ],
+        "user": 1001,
+        "tzdata": true,
+        "configNote": "Upstream's runtime contract: data path /soft-serve (SOFT_SERVE_DATA_PATH), ENTRYPOINT `soft serve`, ports 23231 SSH, 23232 HTTP, 23233 stats, 9418 git daemon, and CI=1 (upstream's workaround for slow TTY detection in containers). No config file of ours: `soft serve` writes config.yaml, the SSH host key and the SQLite database into the data path on first start, so the data path must be a writable volume (UID 1001 or group 0). All four ports are above 1024, so UID 1001 binds them without a capability. SOFT_SERVE_INITIAL_ADMIN_KEYS is the deployment's to set."
+      },
+      "updated": "2026-11-28",
+      "reason": "Initial pin. Consumer: infrashift/sshadowforge, whose compose stack (Docker and Podman) runs soft-serve as its repository server and whose ADR-0011 requires every service image from this repository pinned by digest (its ISSUE-002). It ran docker.io/charmcli/soft-serve:v0.12.1 before. No UBI-based soft-serve exists: the vendor image is Alpine. Built from source; the runtime is ubi9-minimal with git-core from the signed UBI repositories, because soft-serve runs git. Onboarded in observe per Add an upstream image. Licence MIT; unmodified and run internally."
     },
     "postgresql17": {
       "kind": "package",

@@ -55,6 +55,7 @@ The [Roadmap](/plans/roadmap--01a18396ce3c.md) puts the open issues in time orde
 * [The whoami mirror has 54 blocking findings and no triage](/issues/the-whoami-mirror-has-54-blocking-findings-and-no-triage--01a1839ccc1d.md) (new)
 * [The keto-cue pin has a Critical and 13 fixable High Go module findings](/issues/the-keto-cue-pin-has-a-critical-and-13-fixable-high-go-module-findings--01a1dbce4e57.md) (new). keto-cue pull request 3 has the fix.
 * [The Chit pin has 9 Critical and 24 fixable High Go module findings](/issues/the-chit-pin-has-9-critical-and-24-fixable-high-go-module-findings--01a1dbd53dd3.md) (new). A Chit dependency bump clears them.
+* [Soft Serve is archived upstream and v0.12.4 has a fixable High in golang.org/x/net](/issues/soft-serve-is-archived-upstream-and-v0-12-4-has-a-fixable-high-in-golang-org-x-net--01a223409e23.md) (new). No upstream release can clear it.
 
 ### Open: drift and pins
 

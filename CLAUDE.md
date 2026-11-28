@@ -135,6 +135,15 @@ Language `python` (`litellm`) pins a hash lock instead of a commit. Never edit
 venv is created `--without-pip`, so any distribution outside the lock --
 including pip itself -- fails the review.
 
+## A build entry installs only the runtime packages it declares
+
+A Go service that runs an external program (`soft-serve` runs `git`) lists the
+RPM names in `build.runtimePackages` (ADR-013, proposed). Its base must be
+`ubi9-minimal`; the runtime stage upgrades the base and installs exactly
+`${RUNTIME_PACKAGES}` from the signed UBI repositories. Every other build entry
+installs nothing: the Containerfile lint rejects a package install in a runtime
+stage that `versions.json` does not declare.
+
 ## Workflow conventions
 
 - Every `uses:` pinned to a 40-char SHA; every tool version pinned in `tools.lock`.

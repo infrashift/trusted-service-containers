@@ -57,6 +57,7 @@ The enforcement column shows a state that can change. See `versions.json` for th
 | [prometheus](/images/prometheus--01a183832e94.md) | build | `internal` | `enforce` | Observability |
 | [loki](/images/loki--01a183832eba.md) | build | `internal` | `observe` | Observability |
 | [seaweedfs](/images/seaweedfs--01a183832ee2.md) | build | `internal` | `observe` | Storage |
+| [soft-serve](/images/soft-serve--01a22338ac53.md) | build, `runtimePackages` (ADR-013) | `internal` | `observe` (2026-11-28) | Source control |
 | [keto-cue](/images/keto-cue--01a1dbce4e47.md) | build, first-party | `internal` | `observe` (2026-11-14) | infrashift |
 | [chit](/images/chit--01a1dbd53dc3.md) | build, first-party | `internal` | `observe` (2026-11-14) | infrashift |
 | [postgresql17](/images/postgresql17--01a1dd2247ba.md) | package (ADR-009) | `internal` | `enforce` (2026-11-14) | Database |

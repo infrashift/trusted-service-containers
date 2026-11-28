@@ -27,6 +27,7 @@ base_mirror := {
 	"image": {
 		"key": "nexus3", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/nexus3",
+		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "nexus", "labels": {},
 	},
 	"upstream": {
@@ -55,6 +56,7 @@ base_build := {
 	"image": {
 		"key": "kratos", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/kratos",
+		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "1001",
 		"labels": {
 			"org.opencontainers.image.source": "https://github.com/ory/kratos",
@@ -1481,6 +1483,7 @@ base_package := {
 	"image": {
 		"key": "postgresql17", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/postgresql17",
+		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "26",
 		"labels": {
 			"org.opencontainers.image.source": PG_URL,
@@ -1974,6 +1977,7 @@ base_native := {
 	"image": {
 		"key": "valkey", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/valkey",
+		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "1001",
 		"labels": {
 			"org.opencontainers.image.source": VK_URL,
@@ -2398,6 +2402,7 @@ base_native_python := {
 	"image": {
 		"key": "litellm", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/litellm",
+		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "1001",
 		"labels": {
 			"org.opencontainers.image.source": LL_URL,
@@ -2758,4 +2763,156 @@ test_register_krb5_waiver_expires if {
 		d.counts.waived == 0
 		d.namespace == "quarantine"
 	}
+}
+
+# ===========================================================================
+# The private source path (ADR-013)
+#
+# The review actor states, for every leg, whether versions.json declares the
+# source private and what GHCR reports as the package visibility. A private
+# image goes only to a -private namespace and only into a private package; a
+# public image never goes there.
+# ===========================================================================
+
+PRIVATE_DEV := "ghcr.io/infrashift/trusted-service-containers/development-private/keto-cue"
+
+base_private := patch(base_first_party, [
+	{"op": "replace", "path": "/image/private_source", "value": true},
+	{"op": "replace", "path": "/image/package_visibility", "value": "private"},
+	{"op": "replace", "path": "/image/destination_repo", "value": PRIVATE_DEV},
+])
+
+# The baseline must pass, or every negative test below is vacuous.
+test_base_private_allows if {
+	d := pdp.decision with input as base_private
+	d.allow
+	d.namespace == "trusted"
+}
+
+test_private_flag_absent_or_malformed_denies if {
+	every op in [
+		{"op": "remove", "path": "/image/private_source"},
+		{"op": "replace", "path": "/image/private_source", "value": "true"},
+		{"op": "replace", "path": "/image/private_source", "value": null},
+	] {
+		d := pdp.decision with input as patch(base_private, [op])
+		not d.allow
+		"PRIVATE_SOURCE_FLAG_INVALID" in codes(d)
+	}
+}
+
+test_private_source_in_public_namespace_denies if {
+	every dest in [
+		"ghcr.io/infrashift/trusted-service-containers/development/keto-cue",
+		"ghcr.io/infrashift/trusted-service-containers/trusted/keto-cue",
+		"ghcr.io/infrashift/trusted-service-containers/quarantine/keto-cue",
+		"ghcr.io/infrashift/trusted-service-containers/development-private-evil/keto-cue",
+	] {
+		d := pdp.decision with input as patch(base_private, [{"op": "replace", "path": "/image/destination_repo", "value": dest}])
+		not d.allow
+		"PRIVATE_SOURCE_PUBLIC_DESTINATION" in codes(d)
+	}
+}
+
+test_private_package_not_private_denies if {
+	every op in [
+		{"op": "replace", "path": "/image/package_visibility", "value": "public"},
+		{"op": "replace", "path": "/image/package_visibility", "value": "internal"},
+		{"op": "replace", "path": "/image/package_visibility", "value": "not-checked"},
+		{"op": "remove", "path": "/image/package_visibility"},
+	] {
+		d := pdp.decision with input as patch(base_private, [op])
+		not d.allow
+		"PRIVATE_PACKAGE_NOT_PRIVATE" in codes(d)
+	}
+}
+
+test_public_source_in_private_namespace_denies if {
+	d := pdp.decision with input as patch(base_build, [{"op": "replace", "path": "/image/destination_repo", "value": "ghcr.io/infrashift/trusted-service-containers/trusted-private/kratos"}])
+	not d.allow
+	"PUBLIC_SOURCE_PRIVATE_DESTINATION" in codes(d)
+}
+
+# A public leg is not asked about its package: the visibility is not checked.
+test_public_source_needs_no_visibility if {
+	d := pdp.decision with input as patch(base_build, [{"op": "remove", "path": "/image/package_visibility"}])
+	d.allow
+}
+
+# --- the repo gate -----------------------------------------------------------
+
+base_repo_private := patch(base_repo, [
+	{"op": "add", "path": "/versions/sources/keto-cue/private", "value": true},
+	{"op": "add", "path": "/versions/sources/keto-cue/privateGoModules", "value": ["github.com/infrashift/agentic-iam-controlplane"]},
+])
+
+test_base_repo_private_allows if {
+	d := pdp.repo_decision with input as base_repo_private with data.exceptions as []
+	d.allow
+}
+
+test_private_flag_not_boolean_denies if {
+	every val in ["true", 1, null, {}] {
+		i := patch(base_repo_private, [{"op": "replace", "path": "/versions/sources/keto-cue/private", "value": val}])
+		repo_denied_with(i, "VERSIONS_PRIVATE_FLAG_INVALID")
+	}
+}
+
+test_private_source_outside_infrashift_denies if {
+	every url in [
+		"https://github.com/ory/keto",
+		"https://github.com/infrashift.evil/keto-cue",
+		"https://github.com/infrashift/../ory/keto",
+		"http://github.com/infrashift/keto-cue",
+		"https://gitlab.com/infrashift/keto-cue",
+	] {
+		i := patch(base_repo_private, [{"op": "replace", "path": "/versions/sources/keto-cue/url", "value": url}])
+		repo_denied_with(i, "VERSIONS_PRIVATE_SOURCE_NOT_INFRASHIFT")
+	}
+}
+
+test_private_source_without_url_denies if {
+	i := patch(base_repo_private, [{"op": "remove", "path": "/versions/sources/keto-cue/url"}])
+	repo_denied_with(i, "VERSIONS_PRIVATE_SOURCE_NOT_INFRASHIFT")
+}
+
+# A repo-keyed vendor source marked private: the url check, the repos check and
+# the first-party check each deny on their own.
+test_private_repo_keyed_source_denies if {
+	i := patch(base_repo, [{"op": "add", "path": "/versions/sources/ory/private", "value": true}])
+	repo_denied_with(i, "VERSIONS_PRIVATE_SOURCE_NOT_INFRASHIFT")
+	repo_denied_with(i, "VERSIONS_PRIVATE_SOURCE_REPOS")
+	repo_denied_with(i, "VERSIONS_PRIVATE_IMAGE_NOT_FIRST_PARTY")
+}
+
+test_private_module_invalid_denies if {
+	every mods in [
+		["github.com/ory/x"],
+		["github.com/infrashift"],
+		["github.com/infrashift/a/b"],
+		["https://github.com/infrashift/agentic-iam-controlplane"],
+		[42],
+		"github.com/infrashift/agentic-iam-controlplane",
+	] {
+		i := patch(base_repo_private, [{"op": "replace", "path": "/versions/sources/keto-cue/privateGoModules", "value": mods}])
+		repo_denied_with(i, "VERSIONS_PRIVATE_MODULE_INVALID")
+	}
+}
+
+test_private_modules_on_public_source_denies if {
+	i := patch(base_repo_private, [{"op": "remove", "path": "/versions/sources/keto-cue/private"}])
+	repo_denied_with(i, "VERSIONS_PRIVATE_MODULES_NEED_PRIVATE_SOURCE")
+}
+
+test_private_source_on_non_build_kind_denies if {
+	i := patch(base_repo_private, [{"op": "replace", "path": "/versions/images/keto-cue/kind", "value": "native"}])
+	repo_denied_with(i, "VERSIONS_PRIVATE_IMAGE_KIND_INVALID")
+}
+
+test_private_source_without_first_party_denies if {
+	i := patch(base_repo_private, [
+		{"op": "remove", "path": "/versions/images/keto-cue/firstParty"},
+		{"op": "add", "path": "/versions/images/keto-cue/crosscheck", "value": {"amd64": {"digest": D}, "arm64": {"digest": D}}},
+	])
+	repo_denied_with(i, "VERSIONS_PRIVATE_IMAGE_NOT_FIRST_PARTY")
 }

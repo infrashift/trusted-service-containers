@@ -21,8 +21,17 @@
 # scripts/provenance-mode.sh decides the mode from versions.json and refuses
 # an absent, double or non-infrashift declaration before anything is built.
 #
+# A private-source entry (versions.json `sources.<s>.private`, ADR-013) is
+# fetched before this script runs, by scripts/fetch-private.sh in a step of its
+# own that holds the read-only credential. This script refuses to run while
+# that credential is in its environment, builds from the fetched checkout,
+# pushes only into a -private namespace whose package GHCR reports private,
+# and keeps the evidence in that package instead of the public workflow
+# artifact (scripts/private-evidence.sh).
+#
 # Required env: SERVICE VARIANT LEG ARCH TRUST_CLASS PR_NUM GITHUB_REPOSITORY
 #               GITHUB_SHA COSIGN_PRIVATE_KEY COSIGN_PASSWORD
+#               GH_TOKEN (a private-source leg only: the package visibility)
 set -euo pipefail
 
 : "${SERVICE:?}" "${LEG:?}" "${ARCH:?}" "${PR_NUM:?}" "${GITHUB_REPOSITORY:?}"
@@ -54,7 +63,24 @@ lookup() { jq -r --arg k "$1" --arg a "$ARCH" "$2" versions.json; }
 BASE_IMG=$(lookup "$BASE_KEY" '.bases[$k].image')
 BASE_DIGEST=$(lookup "$BASE_KEY" '.bases[$k][$a].digest')
 BASE_KEYFILE=$(lookup "$BASE_KEY" '.bases[$k].verifyKey')
-DEST_REPO="ghcr.io/${GITHUB_REPOSITORY}/development/${SERVICE}"
+
+# ---------------------------------------------------------------------------
+# 1a. Public or private source (ADR-013). Decided from versions.json only.
+# ---------------------------------------------------------------------------
+PRIVATE=$(./scripts/private-source.sh is-private "$SERVICE") || fail "the private declaration of ${SERVICE} does not validate"
+DEV_NS=$(./scripts/private-source.sh namespace "$SERVICE" development)
+DEST_REPO="ghcr.io/${GITHUB_REPOSITORY}/${DEV_NS}/${SERVICE}"
+if [[ "$PRIVATE" == true ]]; then
+  # The credential belongs to the fetch step alone. This step runs code of the
+  # source (the smoke tests), so it must not hold it.
+  [[ -z "${PRIVATE_SOURCE_READ_TOKEN:-}" && -z "${GIT_CONFIG_COUNT:-}" && -z "${GIT_CONFIG_GLOBAL:-}" ]] \
+    || fail "the build step of a private source holds a git credential or git config override; only scripts/fetch-private.sh may"
+  [[ "$DEV_NS" == development-private ]] || fail "a private source resolved to the namespace ${DEV_NS}"
+  # The public workflow artifact gets only a pointer (step 11).
+  EVIDENCE=evidence-private
+  rm -rf "$EVIDENCE"; mkdir -p "$EVIDENCE"
+  echo "private source: ${SERVICE} builds into ${DEST_REPO}; its evidence stays in that package"
+fi
 
 if [[ "$KIND" == build ]]; then
 SRC_KEY=$(jq -r '.source' <<<"$IMG")
@@ -253,7 +279,21 @@ if [[ "$KIND" == build ]]; then
 # ---------------------------------------------------------------------------
 # 2. Fetch the source at the pinned COMMIT. (build kind only)
 # ---------------------------------------------------------------------------
+if [[ "$PRIVATE" == true ]]; then
+  # Fetched by scripts/fetch-private.sh in the step before this one. Require
+  # its marker and the exact commit; never fall back to an anonymous fetch.
+  MARK="src/.meta/${SERVICE}.private-fetch"
+  [[ -f "$MARK" ]] || fail "${SERVICE} is a private source, but the private fetch step did not run (no ${MARK})"
+  [[ "$(jq -r '.commit' "$MARK")" == "$SRC_REF" ]] || fail "the private fetch fetched $(jq -r '.commit' "$MARK"), versions.json pins ${SRC_REF}"
+  [[ "$(git -C "src/${SERVICE}" rev-parse HEAD 2>/dev/null)" == "$SRC_REF" ]] \
+    || fail "src/${SERVICE} is not at the pinned commit ${SRC_REF}"
+  if [[ "$(jq '.modules | length' "$MARK")" -gt 0 ]]; then
+    [[ -d "src/.gomodcache/${SERVICE}/cache/download" ]] \
+      || fail "the private Go modules of ${SERVICE} were not downloaded into src/.gomodcache/${SERVICE}/"
+  fi
+else
 ./scripts/fetch-source.sh "$SERVICE" "$SRC_URL" "$SRC_REF" "$SRC_VERSION"
+fi
 # Pinned vendor release assets the source build needs (Prometheus's web UI).
 # A no-op for sources that declare none.
 ./scripts/fetch-assets.sh "$SERVICE" "$SRC_KEY"
@@ -391,6 +431,12 @@ buildah bud \
   -t "${DEST_REPO}:${DEST_TAG}" -f "$CONTAINERFILE" .
 fi
 
+# A private-source image goes only into a package that already exists and that
+# GHCR reports private. GHCR would create a missing package on this push, with a
+# visibility this workflow does not control, so a missing package also fails.
+if [[ "$PRIVATE" == true ]]; then
+  ./scripts/private-source.sh visibility "$DEST_REPO" || fail "refusing to push ${SERVICE} into ${DEST_REPO}"
+fi
 buildah push --digestfile /tmp/pushed-digest.txt "${DEST_REPO}:${DEST_TAG}"
 PUSHED=$(cat /tmp/pushed-digest.txt)
 buildah push "${DEST_REPO}:${DEST_TAG}" "oci:./oci-image"
@@ -808,6 +854,20 @@ elif [[ "$KIND" == native ]]; then
 else
   attest --type https://infrashift.io/attestation/package-verification/v1 \
          --predicate "$EVIDENCE/package-verification.json" "$URI"
+fi
+
+# ---------------------------------------------------------------------------
+# 11. A private source: check the package again, after every push, and move the
+#     evidence into it. The workflow artifact carries the pointer only.
+# ---------------------------------------------------------------------------
+if [[ "$PRIVATE" == true ]]; then
+  ./scripts/private-source.sh visibility "$DEST_REPO" \
+    || fail "the package ${DEST_REPO} is no longer private after the push. Make it private or delete the version now."
+  rm -rf evidence; mkdir -p evidence
+  ./scripts/private-evidence.sh push "$EVIDENCE" "$DEST_REPO" "${DEST_TAG}-evidence" > evidence/private-evidence.json \
+    || fail "could not store the private evidence in ${DEST_REPO}"
+  rm -rf "$EVIDENCE"
+  echo "private evidence: ${DEST_REPO}@$(jq -r '.digest' evidence/private-evidence.json)"
 fi
 
 echo "OK: ${LEG} (${ARCH}) built -> ${URI}"

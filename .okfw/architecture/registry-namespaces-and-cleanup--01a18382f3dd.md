@@ -30,6 +30,8 @@ The registry has three namespaces under `ghcr.io/infrashift/trusted-service-cont
 | `trusted/` | Images that have no violations, in `enforce` or `observe` mode | Permanent |
 | `quarantine/` | Images that have violations, with full evidence. In `enforce` mode the verdict is `FAIL`. In `observe` mode the verdict is `PASS`. | Permanent |
 
+An image from a private source ([ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md)) uses `development-private/`, `quarantine-private/` and `trusted-private/` in place of these three. The owner makes those packages private before the first push. The pipeline checks that each one is private before and after each push, and stops if it is not. A public image never goes there, and a private image never goes to the three public namespaces.
+
 The PDP sets the namespace from the count of violations only. The enforcement value does not change the namespace. See `.github/pdp/policies.rego` (`target_namespace`).
 
 There is one package for each image. The tag identifies the variant, because the upstream tag already identifies it clearly.

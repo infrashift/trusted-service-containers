@@ -25,6 +25,8 @@ The release actor signs each promoted image twice. The first signature is keyed 
 1. **Keyed, with `--tlog-upload=false`.** This is the sovereign signature. It tells a public log nothing about the release cadence.
 2. **Keyless, with the transparency log on.** Then a third party can confirm independently that the release occurred.
 
+For an image from a private source, the second pass is a plain keyless signature, not an attestation. Rekor keeps the envelope of an attestation, with its predicate. A plain signature puts only the certificate and a hash in the log. See [ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md).
+
 To verify our review verdict on a promoted image, use the review key:
 
 ```bash

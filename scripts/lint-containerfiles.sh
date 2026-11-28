@@ -477,6 +477,36 @@ for svc, img in sorted(native_imgs.items()):
         err(p, f"versions.json runtime.configFile {cf} is not under rootfs/{svc}/")
     runtime_checks(p, ins, rt)
 
+# ===========================================================================
+# The private source path (ADR-013), every Containerfile. The credential
+# belongs to scripts/fetch-private.sh, outside the build: no Containerfile
+# names it or mounts a secret. A source with privateGoModules builds from the
+# module cache that step downloaded, offline, and verifies it against go.sum;
+# no other Containerfile may read that cache.
+# ===========================================================================
+all_imgs = {**build_imgs, **package_imgs, **native_imgs}
+for svc, img in sorted(all_imgs.items()):
+    p = img['containerfile']
+    if p not in on_disk:
+        continue
+    code = "\n".join(instructions(open(p).read()))
+    for bad in ('PRIVATE_SOURCE_READ_TOKEN', 'type=secret', 'x-access-token', 'extraheader'):
+        if bad in code:
+            err(p, f"references `{bad}`; the private source credential never enters a build (ADR-013)")
+    src = V['sources'].get(img.get('source') or '', {})
+    mods = src.get('privateGoModules') or []
+    if mods:
+        if f"COPY src/.gomodcache/{svc}/ /go/pkg/mod/" not in code:
+            err(p, f"sources.{img['source']} declares privateGoModules but the builder does not "
+                   f"`COPY src/.gomodcache/{svc}/ /go/pkg/mod/`")
+        if 'GOPROXY=off' not in code:
+            err(p, "a build with privateGoModules must set GOPROXY=off: every module comes from the "
+                   "downloaded cache, none from the network")
+        if not re.search(r'\bgo mod verify\b', code):
+            err(p, "a build with privateGoModules must run `go mod verify` on the downloaded cache")
+    elif 'src/.gomodcache' in code:
+        err(p, "reads src/.gomodcache but its source declares no privateGoModules")
+
 if fail:
     for m in fail:
         print(f"error: {m}", file=sys.stderr)

@@ -128,6 +128,30 @@ cosign verify-attestation \
 regctl artifact list ghcr.io/infrashift/trusted-service-containers/trusted/traefik:3-debian13
 ```
 
+### Images built from a private source
+
+An image whose source repository is private (`sources.<name>.private` in
+`versions.json`, ADR-013) is never published to the public packages above. It
+lives under the `-private` namespaces, in packages that the pipeline checks are
+private before and after every push:
+
+```
+ghcr.io/infrashift/trusted-service-containers/trusted-private/<service>:<tag>
+ghcr.io/infrashift/trusted-service-containers/quarantine-private/<service>:<tag>-<shortsha>-<arch>
+```
+
+Pulling one needs a GitHub credential with `read:packages` and access to the
+package. Log in first:
+
+```bash
+echo "$GHCR_READ_TOKEN" | podman login ghcr.io -u <github-user> --password-stdin
+# or: docker login ghcr.io -u <github-user> --password-stdin
+```
+
+Verify it with the keyed attestations exactly as above. Its keyless Rekor entry
+is a plain signature, not the release attestation: the public log records that
+the release workflow signed the digest, and nothing about the image.
+
 ### `quarantine/` is a documented state, not a bin
 
 An image that fails policy is still mirrored, scanned, signed, and carries a

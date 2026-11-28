@@ -101,6 +101,13 @@ done < <(jq -r '.images | to_entries[] | select(.value.kind=="mirror")
 # Build track
 # ===========================================================================
 while read -r key; do
+  # A private source (ADR-013) cannot be listed anonymously, and this job
+  # holds no credential. Its bumps are reviewed manual edits; say so once
+  # instead of raising a "could not list tags" alarm on every run.
+  if [[ "$(jq -r --arg k "$key" '.sources[$k].private // false' "$VERSIONS")" == true ]]; then
+    echo "skip: source ${key} is private (ADR-013); bump it by hand in a reviewed PR" >&2
+    continue
+  fi
   url=$(jq -r   --arg k "$key" '.sources[$k].url // ""'  "$VERSIONS")
   track=$(jq -r --arg k "$key" '.sources[$k].track'      "$VERSIONS")
   ref=$(jq -r   --arg k "$key" '.sources[$k].ref'        "$VERSIONS")

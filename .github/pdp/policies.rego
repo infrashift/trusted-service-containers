@@ -204,11 +204,25 @@ required_build_labels := {
 	"io.infrashift.image.upstream.source",
 }
 
-allowed_destination_prefixes := {
+public_destination_prefixes := {
 	"ghcr.io/infrashift/trusted-service-containers/development/",
 	"ghcr.io/infrashift/trusted-service-containers/trusted/",
 	"ghcr.io/infrashift/trusted-service-containers/quarantine/",
 }
+
+# ADR-013. An image built from a private source goes only here, into packages
+# that GHCR reports private; a public image never goes here.
+private_destination_prefixes := {
+	"ghcr.io/infrashift/trusted-service-containers/development-private/",
+	"ghcr.io/infrashift/trusted-service-containers/trusted-private/",
+	"ghcr.io/infrashift/trusted-service-containers/quarantine-private/",
+}
+
+allowed_destination_prefixes := public_destination_prefixes | private_destination_prefixes
+
+# A private Go module that a private source requires (ADR-013). Keep in step
+# with PRIVATE_MODULE_RE in scripts/private-source.sh.
+private_module_pattern := `^github\.com/infrashift/[A-Za-z0-9][A-Za-z0-9._-]*$`
 
 # Uniform for every image. Trust class does not lengthen or shorten it.
 max_exception_days := 90
@@ -625,6 +639,47 @@ violations contains v if {
 	dest := object.get(input, ["image", "destination_repo"], missing)
 	not destination_allowed(dest)
 	v := {"code": "DESTINATION_NAMESPACE_INVALID", "value": dest, "message": sprintf("Destination %q is not under a permitted namespace %v. Denying.", [dest, allowed_destination_prefixes])}
+}
+
+# ===========================================================================
+# LEG GATE -- the private source path (ADR-013)
+#
+# The review actor reads `private_source` from the checked-out versions.json
+# and `package_visibility` live from the GHCR API, never from the evidence.
+# Both are closed: an absent or unknown value denies.
+# ===========================================================================
+
+private_source := object.get(input, ["image", "private_source"], missing)
+
+private_destination(dest) if {
+	some p in private_destination_prefixes
+	startswith(dest, p)
+}
+
+violations contains v if {
+	not private_source in {true, false}
+	v := {"code": "PRIVATE_SOURCE_FLAG_INVALID", "value": private_source, "message": "image.private_source is missing or not a boolean. The review actor must say whether versions.json declares the source private. Denying."}
+}
+
+violations contains v if {
+	private_source == true
+	dest := object.get(input, ["image", "destination_repo"], missing)
+	not private_destination(dest)
+	v := {"code": "PRIVATE_SOURCE_PUBLIC_DESTINATION", "value": dest, "message": sprintf("The source is private, but the image is in %q, which is not under a -private namespace %v. A private image never goes to a public package. Denying.", [dest, private_destination_prefixes])}
+}
+
+violations contains v if {
+	private_source == false
+	dest := object.get(input, ["image", "destination_repo"], missing)
+	private_destination(dest)
+	v := {"code": "PUBLIC_SOURCE_PRIVATE_DESTINATION", "value": dest, "message": sprintf("The source is public, but the image is in the private namespace %q. Public images go to the public namespaces. Denying.", [dest])}
+}
+
+violations contains v if {
+	private_source == true
+	vis := object.get(input, ["image", "package_visibility"], missing)
+	vis != "private"
+	v := {"code": "PRIVATE_PACKAGE_NOT_PRIVATE", "value": vis, "message": sprintf("The source is private, but GHCR reports the package visibility %q, not \"private\". Make the package private before the image is reviewed. Denying.", [vis])}
 }
 
 violations contains v if {
@@ -2141,6 +2196,77 @@ repo_violations contains v if {
 	url := versions_source_url(img)
 	not regex.match(first_party_source_pattern, url)
 	v := {"code": "VERSIONS_FIRST_PARTY_SOURCE_NOT_INFRASHIFT", "image": key, "source_url": url, "message": sprintf("images.%v declares firstParty but builds from %q, which is not a repository under https://github.com/infrashift/. Only our own sources have no vendor binary to compare against. Denying.", [key, url])}
+}
+
+# --- private sources (ADR-013) ----------------------------------------------
+# A private source is fetched with the read-only credential and published only
+# to the -private namespaces. The credential goes only to our own repositories,
+# so the URL is held to the first-party pattern; only kind build has the
+# private fetch; and a private source is ours, so its image is first-party.
+
+source_private_true(src) if object.get(src, "private", false) == true
+
+private_module_valid(m) if {
+	is_string(m)
+	regex.match(private_module_pattern, m)
+}
+
+repo_violations contains v if {
+	some key, src in versions_sources
+	"private" in object.keys(src)
+	not is_boolean(src.private)
+	v := {"code": "VERSIONS_PRIVATE_FLAG_INVALID", "source": key, "value": src.private, "message": sprintf("sources.%v.private must be the boolean true or false. Denying.", [key])}
+}
+
+repo_violations contains v if {
+	some key, src in versions_sources
+	source_private_true(src)
+	url := object.get(src, "url", missing)
+	not regex.match(first_party_source_pattern, url)
+	v := {"code": "VERSIONS_PRIVATE_SOURCE_NOT_INFRASHIFT", "source": key, "source_url": url, "message": sprintf("sources.%v is private, but its url %q is not a repository under https://github.com/infrashift/. The read-only credential goes to no other host or owner. Denying.", [key, url])}
+}
+
+repo_violations contains v if {
+	some key, src in versions_sources
+	source_private_true(src)
+	"repos" in object.keys(src)
+	v := {"code": "VERSIONS_PRIVATE_SOURCE_REPOS", "source": key, "message": sprintf("sources.%v is private and declares `repos`. A private source pins exactly one repository in `url`. Denying.", [key])}
+}
+
+repo_violations contains v if {
+	some key, src in versions_sources
+	"privateGoModules" in object.keys(src)
+	mods := src.privateGoModules
+	not is_array(mods)
+	v := {"code": "VERSIONS_PRIVATE_MODULE_INVALID", "source": key, "value": mods, "message": sprintf("sources.%v.privateGoModules must be an array of modules under github.com/infrashift/. Denying.", [key])}
+}
+
+repo_violations contains v if {
+	some key, src in versions_sources
+	some m in object.get(src, "privateGoModules", [])
+	not private_module_valid(m)
+	v := {"code": "VERSIONS_PRIVATE_MODULE_INVALID", "source": key, "value": m, "message": sprintf("sources.%v.privateGoModules entry %v is not a module under github.com/infrashift/. The credential reads no other repository. Denying.", [key, m])}
+}
+
+repo_violations contains v if {
+	some key, src in versions_sources
+	count(object.get(src, "privateGoModules", [])) > 0
+	not source_private_true(src)
+	v := {"code": "VERSIONS_PRIVATE_MODULES_NEED_PRIVATE_SOURCE", "source": key, "message": sprintf("sources.%v declares privateGoModules but not private: true. An image that embeds a private module is private. Denying.", [key])}
+}
+
+repo_violations contains v if {
+	some key, img in versions_images
+	source_private_true(object.get(versions_sources, [object.get(img, "source", missing)], {}))
+	object.get(img, "kind", missing) != "build"
+	v := {"code": "VERSIONS_PRIVATE_IMAGE_KIND_INVALID", "image": key, "message": sprintf("images.%v is kind %q and uses a private source; only kind build has the private fetch. Denying.", [key, object.get(img, "kind", missing)])}
+}
+
+repo_violations contains v if {
+	some key, img in versions_images
+	source_private_true(object.get(versions_sources, [object.get(img, "source", missing)], {}))
+	object.get(img, ["firstParty", "noVendorBinary"], false) != true
+	v := {"code": "VERSIONS_PRIVATE_IMAGE_NOT_FIRST_PARTY", "image": key, "message": sprintf("images.%v uses a private source but does not declare firstParty. A private source is ours, so no vendor binary exists. Denying.", [key])}
 }
 
 # --- package entries (ADR-009) ---------------------------------------------

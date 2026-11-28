@@ -5,8 +5,15 @@
 # from a workflow artifact: an artifact is mutable by anyone who can re-run a
 # job, an attestation is not.
 #
+# A private-source image (ADR-013) is promoted from development-private/ into
+# trusted-private/ or quarantine-private/, only when GHCR reports the
+# destination package private, and its keyless pass is a plain signature: the
+# release predicate (waivers, verification result) is not written to the
+# public Rekor log.
+#
 # Required env: LEG SERVICE VARIANT KIND [ARCH] PR_NUM HEAD_SHA SHORT_SHA
 #               DATE_TAG GITHUB_REPOSITORY COSIGN_PRIVATE_KEY COSIGN_PASSWORD
+#               GH_TOKEN (a private-source leg only: the package visibility)
 set -euo pipefail
 
 : "${LEG:?}" "${SERVICE:?}" "${VARIANT:?}" "${KIND:?}" "${PR_NUM:?}" \
@@ -17,7 +24,13 @@ REVIEW_PUB=.github/pdp/public-keys/review.pub
 fail() { echo "::error::$*"; exit 1; }
 
 IMG=$(jq -ce --arg s "$SERVICE" '.images[$s]' versions.json)
-DEV_REPO="ghcr.io/${GITHUB_REPOSITORY}/development/${SERVICE}"
+# Public or private source, from the checked-out versions.json only.
+PRIVATE=false
+if [[ "$(jq -r '.kind' <<<"$IMG")" != mirror ]]; then
+  PRIVATE=$(./scripts/private-source.sh is-private "$SERVICE") || fail "the private declaration of ${SERVICE} does not validate"
+fi
+ns_for() { if [[ "$PRIVATE" == true ]]; then echo "${1}-private"; else echo "$1"; fi; }
+DEV_REPO="ghcr.io/${GITHUB_REPOSITORY}/$(ns_for development)/${SERVICE}"
 
 # The kind comes from versions.json and must agree with the matrix: it decides
 # which tag the development image carries.
@@ -130,7 +143,10 @@ else
     TAGS=("${BASE_TAG}-${SHORT_SHA}-${ARCH}")
   fi
 fi
-DEST_REPO="ghcr.io/${GITHUB_REPOSITORY}/${NAMESPACE}/${SERVICE}"
+DEST_REPO="ghcr.io/${GITHUB_REPOSITORY}/$(ns_for "$NAMESPACE")/${SERVICE}"
+if [[ "$PRIVATE" == true ]]; then
+  ./scripts/private-source.sh visibility "$DEST_REPO" || fail "refusing to promote ${SERVICE} into ${DEST_REPO}"
+fi
 
 # ===========================================================================
 # 3. Promote. NEVER rebuild.
@@ -192,10 +208,21 @@ cosign attest --yes --tlog-upload=false --key env://COSIGN_PRIVATE_KEY \
   --type https://infrashift.io/attestation/release/v1 \
   --predicate release-attestation.json "${DEST_REPO}@${PROMOTED}" >/dev/null
 
+if [[ "$PRIVATE" == true ]]; then
+  # Rekor stores an in-toto attestation with its predicate, and the log is
+  # public. For a private image, record only that the release workflow signed
+  # this digest: a hashedrekord entry carries the certificate and a hash, not
+  # the predicate (ADR-013).
+  echo "Pass 2: keyless OIDC signature, no predicate (tlog on -> Rekor; private source)"
+  cosign sign --yes "${DEST_REPO}@${PROMOTED}" >/dev/null
+  ./scripts/private-source.sh visibility "$DEST_REPO" \
+    || fail "the package ${DEST_REPO} is no longer private after the promotion. Make it private or delete the version now."
+else
 echo "Pass 2: keyless OIDC signature (tlog on -> Rekor)"
 cosign attest --yes \
   --type https://infrashift.io/attestation/release/v1 \
   --predicate release-attestation.json "${DEST_REPO}@${PROMOTED}" >/dev/null
+fi
 
 jq -n --arg leg "$LEG" --arg svc "$SERVICE" --arg kind "$KIND" --arg arch "$ARCH" \
       --arg ns "$NAMESPACE" --arg verdict "$VERDICT" --arg repo "$DEST_REPO" \

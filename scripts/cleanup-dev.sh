@@ -2,7 +2,8 @@
 # Delete the development-namespace image versions for one PR.
 #
 # Scoped deliberately narrowly:
-#   * development/ ONLY. trusted/ and quarantine/ hold signed, referenced
+#   * development/ (and development-private/ for a private source, ADR-013)
+#     ONLY. trusted/ and quarantine/ hold signed, referenced
 #     artifacts; quarantine especially is a documented state carrying full
 #     evidence, not a wastebasket.
 #   * Individual package VERSIONS matching this PR's tag prefix, never whole
@@ -31,7 +32,12 @@ TOTAL_DELETED=0
 TOTAL_KEPT=0
 
 for svc in "${SERVICES[@]}"; do
-  PKG="${REPO}%2Fdevelopment%2F${svc}"
+  # A private source (ADR-013) builds into development-private/.
+  if ! NS=$(./scripts/private-source.sh namespace "$svc" development); then
+    echo "::warning::${svc}: the private declaration does not validate; skipping it"
+    continue
+  fi
+  PKG="${REPO}%2F${NS}%2F${svc}"
 
   if ! gh api "orgs/${ORG}/packages/container/${PKG}" --jq '.name' >/dev/null 2>&1; then
     continue   # nothing published for this service yet

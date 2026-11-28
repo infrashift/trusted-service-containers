@@ -40,6 +40,7 @@ sources:
 | 9 | No `cosign attest` call passes `--replace`. | Deleted vendor attestations, and an `amd64` SBOM replaced by the `arm64` SBOM. |
 | 10 | No file uses `cosign-installer` or `cosign-release:`, and every signing job installs `cosign` with `scripts/install-tools.sh`. | A `cosign` version that differs from `tools.lock`, and `cosign: command not found`. |
 | 11 | The `CHANGED` expression in `build.yml` selects the correct images for five fixture cases. | A toolchain or base bump that rebuilds only some images. |
+| 13 | The secret `PRIVATE_SOURCE_READ_TOKEN` is in exactly one place: the `env:` of the "Fetch the private source" step of `build.yml`, which runs only `scripts/fetch-private.sh` and only for a private source (ADR-013). | The read-only source credential in a step that runs code of the source, in a job or workflow env, or in another workflow. |
 
 ## How the checks avoid false passes
 

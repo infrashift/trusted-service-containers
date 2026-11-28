@@ -259,5 +259,54 @@ else
   ok "no per-artifact glob over a pattern download"
 fi
 
+# --- 13. The private source credential reaches one step only (ADR-013) ----
+# PRIVATE_SOURCE_READ_TOKEN reads private infrashift repositories. It may
+# appear in exactly one place: the `env:` of build.yml's "Fetch the private
+# source" step, which runs only scripts/fetch-private.sh and only for a leg the
+# classify step found private. Never in a job or workflow env, never in the
+# build step that runs the source's smoke tests, never in another workflow.
+python3 - <<'PY4' || fail=1
+import glob, sys, yaml
+SECRET = 'secrets.PRIVATE_SOURCE_READ_TOKEN'
+bad = []
+hits = []
+for f in sorted(glob.glob('.github/workflows/*.yml')):
+    raw = open(f).read()
+    n = raw.count(SECRET)
+    d = yaml.safe_load(raw) or {}
+    if SECRET in yaml.dump(d.get('env') or {}):
+        bad.append(f"{f}: the credential is in the workflow env")
+    for jname, job in (d.get('jobs') or {}).items():
+        if SECRET in yaml.dump(job.get('env') or {}):
+            bad.append(f"{f}:{jname}: the credential is in the job env")
+        for st in job.get('steps') or []:
+            dumped = yaml.dump(st)
+            if 'fetch-private.sh' in (st.get('run') or '') or SECRET in dumped:
+                hits.append((f, jname, st))
+    if n and not hits:
+        bad.append(f"{f}: names the credential outside any step")
+if len(hits) != 1:
+    bad.append(f"expected exactly one step with the private source credential or fetch-private.sh, found {len(hits)}")
+else:
+    f, jname, st = hits[0]
+    env = st.get('env') or {}
+    if f != '.github/workflows/build.yml' or jname != 'build-and-audit':
+        bad.append(f"{f}:{jname}: the private fetch belongs to build.yml:build-and-audit")
+    if env.get('PRIVATE_SOURCE_READ_TOKEN') != '${{ ' + SECRET + ' }}':
+        bad.append(f"{f}:{jname}: the fetch step must pass the credential as env PRIVATE_SOURCE_READ_TOKEN")
+    if (st.get('run') or '').strip() != './scripts/fetch-private.sh "$SERVICE"':
+        bad.append(f"{f}:{jname}: the fetch step must run only ./scripts/fetch-private.sh \"$SERVICE\"")
+    if (st.get('if') or '').strip() != "steps.source.outputs.private == 'true'":
+        bad.append(f"{f}:{jname}: the fetch step must run only when steps.source.outputs.private == 'true'")
+    total = sum(open(x).read().count(SECRET) for x in glob.glob('.github/workflows/*.yml'))
+    if total != 1:
+        bad.append(f"the credential is named {total} times across the workflows; exactly once is allowed")
+for b in bad:
+    print(f"error: {b}", file=sys.stderr)
+if not bad:
+    print("  %-52s %s" % ("private source credential in one step only", "OK"))
+sys.exit(1 if bad else 0)
+PY4
+
 [[ "$fail" -eq 0 ]] && echo "OK: workflow lint passed"
 exit "$fail"

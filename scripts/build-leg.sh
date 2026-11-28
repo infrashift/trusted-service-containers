@@ -136,6 +136,12 @@ case "$XC_MODE" in
 esac
 
 INSTALL_PATH=$(jq -r '.build.installPath' <<<"$IMG")
+# RPMs the runtime stage installs by name from the signed UBI repositories of
+# its base (build.runtimePackages, sshadowforge-git). Names only.
+mapfile -t RUNTIME_PKGS < <(jq -r '.build.runtimePackages[]?' <<<"$IMG")
+for b in "${RUNTIME_PKGS[@]}"; do
+  [[ "$b" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]] || fail "runtime package '${b}' is not an RPM name"
+done
 
 for v in SRC_URL SRC_REF BASE_IMG BASE_DIGEST CA_DIGEST TC_DIGEST INSTALL_PATH "${MUST_RESOLVE[@]}"; do
   val="${!v}"
@@ -414,6 +420,9 @@ else
 XC_ARGS=()
 if [[ "$XC_MODE" == "vendor-crosscheck" ]]; then
   XC_ARGS=(--build-arg CROSSCHECK_IMAGE="$XC_IMG" --build-arg CROSSCHECK_DIGEST="$XC_DIGEST")
+fi
+if [[ ${#RUNTIME_PKGS[@]} -gt 0 ]]; then
+  XC_ARGS+=(--build-arg RUNTIME_PACKAGES="${RUNTIME_PKGS[*]}")
 fi
 
 buildah bud \

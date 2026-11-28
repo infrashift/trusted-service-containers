@@ -36,6 +36,7 @@ The Ory services, NATS and Dapr publish only distroless, Alpine and Windows vari
 | Observability | [prometheus](/images/prometheus--01a183832e94.md), [loki](/images/loki--01a183832eba.md) | `sources.prometheus`, `sources.loki` |
 | Storage | [seaweedfs](/images/seaweedfs--01a183832ee2.md) | `sources.seaweedfs` |
 | infrashift, first-party | [keto-cue](/images/keto-cue--01a1dbce4e47.md), [chit](/images/chit--01a1dbd53dc3.md) | `sources.keto-cue`, `sources.chit` |
+| infrashift, first-party, private source (ADR-013) | [sshadowforge](/images/sshadowforge--01a2246860da.md), [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md) | `sources.sshadowforge` |
 
 "Lockstep" means that one source tag produces all the images of the group. A partial bump is a defect. The drift workflow must propose all images of the group together.
 
@@ -58,6 +59,8 @@ The runtime stage does these steps:
 5. Set group 0 on the writable paths.
 6. Run `chmod g=u` on the writable paths. Then the image runs under the OpenShift arbitrary-UID SCC.
 7. Run as `USER 1001`. Each port is above 1024, so the user needs no capability to bind it.
+
+An image that needs RPMs at run time, for example git and ssh for [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md), uses the pinned `ubi9-minimal` as its runtime base and lists the RPM names in `build.runtimePackages`. `scripts/build-leg.sh` passes them as `RUNTIME_PACKAGES`. `scripts/lint-containerfiles.sh` requires that the runtime stage installs exactly `${RUNTIME_PACKAGES}` with `microdnf`, on a `ubi9-minimal` base, and it refuses each signature bypass. It also refuses an RPM install in a runtime stage without `build.runtimePackages`.
 
 ## First-party images
 
@@ -106,6 +109,8 @@ Language `python` has no git source. Its pinned input is a hash lock in `locks/<
 ## Source fetch
 
 `scripts/fetch-source.sh` fetches the pinned commit, not the tag, and asserts that the tag resolves to that commit. Some upstreams stamp a short commit whose length git chooses dynamically. A shallow clone gives a shorter value, so `versions.json` pins `shortCommit` as data.
+
+A private source does not use the anonymous fetch. `scripts/fetch-private.sh` fetches it, and its private Go modules, with a read-only token in a step of its own. See [ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md).
 
 ## Related
 

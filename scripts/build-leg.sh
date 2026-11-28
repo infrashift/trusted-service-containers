@@ -111,6 +111,20 @@ esac
 
 INSTALL_PATH=$(jq -r '.build.installPath' <<<"$IMG")
 
+# Runtime packages (soft-serve runs git): RPM names from versions.json
+# build.runtimePackages, installed by the runtime stage from the signed UBI
+# repositories of the base. Usually none. scripts/lint-containerfiles.sh holds
+# the Containerfile to exactly this argument.
+mapfile -t RUNTIME_PKGS < <(jq -r '.build.runtimePackages[]?' <<<"$IMG")
+for b in "${RUNTIME_PKGS[@]}"; do
+  [[ "$b" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]] || fail "runtime package '${b}' is not an RPM name"
+done
+RT_ARGS=()
+if [[ ${#RUNTIME_PKGS[@]} -gt 0 ]]; then
+  [[ "$BASE_KEY" == ubi9-minimal ]] || fail "images.${SERVICE}.build.runtimePackages needs the ubi9-minimal base; ${BASE_KEY} has no package manager"
+  RT_ARGS=(--build-arg RUNTIME_PACKAGES="${RUNTIME_PKGS[*]}")
+fi
+
 for v in SRC_URL SRC_REF BASE_IMG BASE_DIGEST CA_DIGEST TC_DIGEST INSTALL_PATH "${MUST_RESOLVE[@]}"; do
   val="${!v}"
   [[ -n "$val" && "$val" != "null" ]] || { echo "::error::${v} unresolved for ${LEG}"; exit 1; }
@@ -308,8 +322,10 @@ fi
 
 # Written on EVERY path -- a missing file is a hole, a file saying failed is a
 # finding. Covered by checksums.sha256 so it cannot be quietly removed.
-if [[ "$KIND" == build ]]; then
+if [[ "$KIND" == build && "$BASE_KEY" == ubi9-micro ]]; then
   CA_TRUST='{"injected": true, "reason": "ubi9-micro ships no CA trust bundle (verified by layer listing); every service here makes outbound TLS calls"}'
+elif [[ "$KIND" == build ]]; then
+  CA_TRUST='{"injected": true, "reason": "the build-track shape copies the ubi9-minimal bundle; this runtime base is ubi9-minimal itself, so the copy equals its own bundle, and an upgrade of ca-certificates regenerates it"}'
 else
   CA_TRUST='{"injected": false, "reason": "the package-track and native-track base is ubi9-minimal, which ships its own CA trust bundle"}'
 fi
@@ -384,7 +400,7 @@ buildah bud \
   --build-arg SOURCE_URL="$SRC_URL"         --build-arg SOURCE_VERSION="$SRC_VERSION" \
   --build-arg SOURCE_REF="$SRC_REF"         --build-arg SOURCE_SHORT_REF="$SRC_SHORT" \
   --build-arg SOURCE_DATE="$SOURCE_DATE"    --build-arg SOURCE_GIT_VERSION="$SOURCE_GIT_VERSION" \
-  "${XC_ARGS[@]}" \
+  "${XC_ARGS[@]}" "${RT_ARGS[@]}" \
   --build-arg IMAGE_VERSION="$SRC_VERSION"  --build-arg GIT_COMMIT="${GITHUB_SHA:-unknown}" \
   --build-arg BUILD_DATE="$(date -u +'%Y-%m-%dT%H:%M:%SZ')" \
   --build-arg TARGETARCH="$ARCH" \

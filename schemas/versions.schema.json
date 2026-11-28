@@ -301,6 +301,9 @@
                       "description": "Symbols the build stamps with -X. At least one, unless `noVersionSymbol` explains why the program has none; then it must be empty." },
                     "noVersionSymbol": { "type": "string", "minLength": 40,
                       "description": "Why the program has no version variable to stamp (Chit). An explicit, reasoned exception to a non-empty ldflagsVars: the Go linker silently ignores -X for a symbol that does not exist, so inventing one would claim a stamp that never happens. scripts/lint-containerfiles.sh then rejects any -X in the build." },
+                    "runtimePackages": { "type": "array", "minItems": 1, "uniqueItems": true,
+                      "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$" },
+                      "description": "RPM names the runtime stage installs from the signed UBI repositories, for a program that runs an external tool (soft-serve runs git). Only on the ubi9-minimal base: ubi9-micro has no package manager. scripts/build-leg.sh passes them as RUNTIME_PACKAGES, and scripts/lint-containerfiles.sh requires the runtime stage to upgrade the base and install exactly ${RUNTIME_PACKAGES}, with no signature bypass, no extra repository and no compiler. A build entry without this field may install no package." },
                     "note": { "type": "string" }
                   }
                 },

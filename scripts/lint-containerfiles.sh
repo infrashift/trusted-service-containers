@@ -25,6 +25,14 @@ REQUIRED_LABELS = [
     "io.infrashift.image.upstream.source",
 ]
 
+# Every spelling that turns RPM signature checking off, and every way to add
+# or enable a repository. Shared by the build kind (runtimePackages) and the
+# native kind; the package kind adds its own pinned repository and keeps its
+# own list.
+SIG_BYPASS = (r'--nogpgcheck', r'gpgcheck\s*=\s*0', r'--setopt=\S*gpgcheck=(0|False|false)', r'--no-gpg',
+              r'rpm\s+(-i|-U|--install|--upgrade)\b.*--nosignature')
+REPO_ADD = (r'/etc/yum\.repos\.d', r'\bbaseurl=', r'rpm\s+--import', r'--repofrompath', r'--enablerepo')
+
 build_imgs = {k: v for k, v in V['images'].items() if v['kind'] == 'build'}
 package_imgs = {k: v for k, v in V['images'].items() if v['kind'] == 'package'}
 native_imgs = {k: v for k, v in V['images'].items() if v['kind'] == 'native'}
@@ -210,6 +218,46 @@ for svc, img in sorted(build_imgs.items()):
         if f"/out/{x['binary']} {x['installPath']}" not in code:
             err(p, f"extra binary {x['binary']} is not installed to {x['installPath']}")
 
+    # --- Runtime packages: declared in versions.json, or none at all ----
+    # soft-serve runs `git`, so its runtime stage installs git-core. A build
+    # entry declares that as build.runtimePackages; build-leg.sh passes it as
+    # RUNTIME_PACKAGES. The install takes exactly that argument and nothing
+    # else, from the signed UBI repositories of a base that has a package
+    # manager. An entry without the field installs nothing: a package that
+    # versions.json does not name is an input no reviewer saw.
+    rpkgs = b.get('runtimePackages')
+    rt_stage = "\n".join(ins[last_from:])
+    pm_install = r'\b(microdnf|dnf|yum)\b[^;&|]*\binstall\b|\brpm\s+(-i|-U|--install|--upgrade)\b'
+    if rpkgs:
+        if img.get('base') != 'ubi9-minimal':
+            err(p, f"versions.json declares build.runtimePackages, but the base is {img.get('base')!r}; "
+                   f"only ubi9-minimal has a package manager (ubi9-micro has none)")
+        for n in rpkgs:
+            if re.fullmatch(r'gcc|gcc-c\+\+|make|binutils|golang|go-toolset|[A-Za-z0-9_.+-]+-devel', n):
+                err(p, f"versions.json build.runtimePackages names {n!r}, a compiler or a -devel package; "
+                       f"the Go compiler stays in the toolchain stage")
+        if 'ARG RUNTIME_PACKAGES' not in rt_stage:
+            err(p, "the runtime stage does not declare `ARG RUNTIME_PACKAGES`")
+        if not re.search(r'\bmicrodnf\b[^;&|]*\bupgrade\b', rt_stage):
+            err(p, "the runtime stage does not upgrade its base from the signed UBI repositories")
+        installs = re.findall(r'\b(?:microdnf|dnf|yum)\b[^;&|]*\binstall\b([^;&|]*)', rt_stage)
+        if len(installs) != 1:
+            err(p, f"the runtime stage must run exactly one package install, of ${{RUNTIME_PACKAGES}}; found {len(installs)}")
+        for args in installs:
+            names = [t for t in args.split() if not t.startswith('-')]
+            if names != ['${RUNTIME_PACKAGES}']:
+                err(p, f"the runtime install must name exactly ${{RUNTIME_PACKAGES}} (versions.json build.runtimePackages); it names {names}")
+        if re.search(r'\brpm\s+(-i|-U|--install|--upgrade)\b', rt_stage):
+            err(p, "the runtime stage installs an RPM file with rpm; packages come from the signed UBI repositories only")
+        for bad in SIG_BYPASS:
+            if re.search(bad, code):
+                err(p, f"disables signature checking ({bad}); every RPM must verify against the Red Hat key")
+        for bad in REPO_ADD:
+            if re.search(bad, code):
+                err(p, f"adds or enables a repository ({bad}); runtime packages come from the signed UBI repositories of the base only")
+    elif re.search(pm_install, rt_stage) or 'RUNTIME_PACKAGES' in code:
+        err(p, "the runtime stage installs packages, but versions.json declares no build.runtimePackages")
+
     # --- A first-party image claims no vendor comparison ----------------
     # versions.json `firstParty` (ADR-008) means no vendor binary exists.
     # build-leg.sh passes no CROSSCHECK_* build args for it, so a crosscheck
@@ -343,9 +391,6 @@ for svc, img in sorted(package_imgs.items()):
 # UBI builder, with the compiler from the signed UBI repositories, onto our
 # base. Two stages, `AS builder` and the runtime.
 # ===========================================================================
-SIG_BYPASS = (r'--nogpgcheck', r'gpgcheck\s*=\s*0', r'--setopt=\S*gpgcheck=(0|False|false)', r'--no-gpg',
-              r'rpm\s+(-i|-U|--install|--upgrade)\b.*--nosignature')
-
 for svc, img in sorted(native_imgs.items()):
     p = img['containerfile']
     if p not in on_disk:
@@ -396,7 +441,7 @@ for svc, img in sorted(native_imgs.items()):
     for bad in SIG_BYPASS:
         if re.search(bad, code):
             err(p, f"disables signature checking ({bad}); every RPM must verify against the Red Hat key")
-    for bad in (r'/etc/yum\.repos\.d', r'\bbaseurl=', r'rpm\s+--import', r'--repofrompath', r'--enablerepo'):
+    for bad in REPO_ADD:
         if re.search(bad, code):
             err(p, f"adds or enables a repository ({bad}); a native build uses only the signed UBI repositories of its base")
 

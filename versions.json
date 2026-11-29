@@ -48,6 +48,14 @@
       "commit": "5b026fa9da967b70b9dca05cf3a4498be25e67b0",
       "note": "First-party (ADR-008). Chit publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix). The track admits only that shape, so drift-upstream.sh finds no tag to propose and every bump is a reviewed manual edit of commit and ref together. When Chit starts tagging releases, replace the track with one for its release line in its own reviewed PR."
     },
+    "agentic-iam-controlplane": {
+      "track": "^v0\\.1\\.[0-9]+$",
+      "ref": "v0.1.0",
+      "url": "https://github.com/infrashift/agentic-iam-controlplane",
+      "commit": "4bc09dbf47a360850b7d1b006b3105fe5d6ba0e0",
+      "private": true,
+      "note": "First-party (ADR-008) and private (ADR-013): the repository is private, so CI fetches it with PRIVATE_SOURCE_READ_TOKEN in the private fetch step; the image is published to the public namespaces like every other image. The pin is the release tag v0.1.0 (annotated tag object 5468de8b0e185f63e7572814a286cd7eb5189e12, commit 4bc09dbf, committed 2026-11-28T22:02:13Z). It is the version SSHadowForge's go.mod requires, and it adds the OpenBao Agent (#7), the passthrough Enforcement point of its ADR-0023 (#9) and the compose deployment of its ISSUE-023 (#10) to the first candidate pin 717a78a1 (PR #6, the Podman Quadlet deployment). Of the four shipped binaries only cmd/acp-deploy changed. The track admits the v0.1 release line; the pseudo-version track of the first candidate was never merged. drift-upstream.sh skips a private source, so every bump is a reviewed manual edit of commit and ref together."
+    },
     "nats": {
       "track": "^v2\\.14\\.[0-9]+$",
       "ref": "v2.14.10",
@@ -654,6 +662,68 @@
       },
       "updated": "2026-11-18",
       "reason": "Bump for HALO to Chit main 5b026fa9 (PR #10 merge, P-CHIT-8): rate limits per principal for on-behalf-of requests and an aggregate bucket per allowlisted client, set by CHIT_RATE_LIMIT_USER_PER_SECOND/_BURST and CHIT_RATE_LIMIT_CLIENT_PER_SECOND/_BURST, with Retry-After on 429; no go.mod, migration, port or file change. Previous bump to 1af19e66 (PR #9 merge): file attachments stored in S3-compatible SeaweedFS (P-CHIT-5, migration 000009) and the membership policy hook (P-CHIT-2), plus scoped tags (migration 000008). Initial pin for HALO (P-TSC-3): Chit holds HALO's Channels and Messages. Onboarded in observe."
+    },
+    "agentic-iam-controlplane": {
+      "kind": "build",
+      "source": "agentic-iam-controlplane",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.27",
+      "base": "ubi9-micro",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "containerfile": "Containerfiles/agentic-iam-controlplane.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "./cmd/control-plane",
+        "binary": "control-plane",
+        "installPath": "/usr/bin/control-plane",
+        "extraBinaries": [
+          {
+            "binary": "acp-deploy",
+            "mainPackage": "./cmd/acp-deploy",
+            "installPath": "/usr/bin/acp-deploy"
+          },
+          {
+            "binary": "ssh-bastion",
+            "mainPackage": "./cmd/ssh-bastion",
+            "installPath": "/usr/bin/ssh-bastion"
+          },
+          {
+            "binary": "acpctl",
+            "mainPackage": "./cmd/acpctl",
+            "installPath": "/usr/bin/acpctl"
+          }
+        ],
+        "extraLdflags": "-s -w",
+        "ldflagsVars": {},
+        "noVersionSymbol": "The control plane declares no version variable in any package: internal/app/health.go reads the module version from debug.ReadBuildInfo for its metrics and returns \"devel\" without one. The module version and vcs.revision are in the Go build info, and the image labels carry the pinned commit.",
+        "note": "One image, as the control plane's own deploy/Containerfile ships it: control-plane (the server), acp-deploy (the oneshot init-db and init units of the Quadlet render, and the health probe of each unit: `acp-deploy probe`), ssh-bastion (the reference bastion of its ADR-0017) and acpctl (the operator CLI over mutual TLS). The database migrations, the catalog and the Quadlet templates are go:embed-ed, so the image needs no runtime file. mcp-echo is a test upstream and is not built: a render with a test inventory (SSHadowForge's stack test) adds an echo container from this image, so that test stack keeps building its own image from the control plane's deploy/Containerfile; a trusted image ships no test fixture; the egress-ep and ssh-ep Enforcement points run beside the agents, not in the control plane deployment, and are not built either. CGO_ENABLED=0 and -trimpath as the reference build; the repo has no go.work. go.mod asks for go 1.27.3 with no toolchain line, so it needs the go1.27 toolchain: GOTOOLCHAIN=local with go1.26 refuses to build it."
+      },
+      "firstParty": {
+        "noVendorBinary": true,
+        "reason": "agentic-iam-controlplane is infrashift's own control plane for agent identity and access. infrashift is its only publisher and releases no container image of it, so no vendor binary exists to cross-check against."
+      },
+      "runtime": {
+        "ports": [
+          5680,
+          5681,
+          5682
+        ],
+        "volumes": [],
+        "entrypoint": [
+          "control-plane"
+        ],
+        "user": 1001,
+        "tzdata": true
+      },
+      "updated": "2026-11-28",
+      "reason": "Initial pin at the release v0.1.0 (4bc09dbf), the version SSHadowForge requires; the first candidate was 717a78a1 (PR #6, its ISSUE-021 and ADR-0022, the Podman Quadlet deployment). The source is private, so CI fetches it on the private source path (ADR-013); the image is published to the public namespaces like every other image. Ports are the defaults of its render: 5680 hooks, 5681 the session API (mutual TLS), 5682 the console; health is 127.0.0.1:5683 inside the container. Onboarded in observe."
     },
     "oathkeeper": {
       "kind": "build",

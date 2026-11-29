@@ -38,6 +38,10 @@ A `stdlib` finding on a build leg comes from our compiler. It does not come from
 1. Set the new toolchain digests in `versions.json`.
 2. Record the new patch version in `goVersion`.
 
+## More than one toolchain
+
+The `toolchains` map has two pins: `go1.26` and `go1.27`. Each build entry names its toolchain. Most Go images use `go1.26`. [agentic-iam-controlplane](/images/agentic-iam-controlplane--01a1f9e962c2.md) uses `go1.27`, because its `go.mod` asks for go 1.27.3, and `GOTOOLCHAIN=local` with go 1.26 refuses that build. The drift script re-pins each toolchain on its own. To move an image to another toolchain is a separate change, with its own rebuild and scan.
+
 ## Never set GOTOOLCHAIN to a version
 
 WARNING: Do not set `GOTOOLCHAIN` to a version string. If you do, Go downloads that compiler and ignores the new toolchain image.

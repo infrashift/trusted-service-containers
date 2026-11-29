@@ -25,7 +25,7 @@ sources:
 
 # sshadowforge-git
 
-sshadowforge-git is the git image of SSHadowForge. It has the git daemon, the dispatcher, the two hooks and the probe, and the RPMs `git-core` and `openssh-clients`. It uses the same source pin as [sshadowforge](/images/sshadowforge--01a2246860da.md), and the same private source path. A `versions.json` entry is one image, so the two images are two entries.
+sshadowforge-git is the git image of SSHadowForge. It has the git daemon, the dispatcher, the two hooks and the probe, and the RPMs `git-core` and `openssh-clients`. It uses the same source pin as [sshadowforge](/images/sshadowforge--01a2246860da.md), and the same private source path: only the fetch needs the read-only token, and the image goes to the public `development/`, `quarantine/` and `trusted/` with its public evidence. A `versions.json` entry is one image, so the two images are two entries.
 
 ## Base and RPMs
 

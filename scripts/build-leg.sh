@@ -24,14 +24,13 @@
 # A private-source entry (versions.json `sources.<s>.private`, ADR-013) is
 # fetched before this script runs, by scripts/fetch-private.sh in a step of its
 # own that holds the read-only credential. This script refuses to run while
-# that credential is in its environment, builds from the fetched checkout,
-# pushes only into a -private namespace whose package GHCR reports private,
-# and keeps the evidence in that package instead of the public workflow
-# artifact (scripts/private-evidence.sh).
+# that credential is in its environment and builds from the fetched checkout.
+# Everything after the fetch is the public path: the image goes to
+# development/ like every other image, with the same signatures, attestations
+# and public evidence.
 #
 # Required env: SERVICE VARIANT LEG ARCH TRUST_CLASS PR_NUM GITHUB_REPOSITORY
 #               GITHUB_SHA COSIGN_PRIVATE_KEY COSIGN_PASSWORD
-#               GH_TOKEN (a private-source leg only: the package visibility)
 set -euo pipefail
 
 : "${SERVICE:?}" "${LEG:?}" "${ARCH:?}" "${PR_NUM:?}" "${GITHUB_REPOSITORY:?}"
@@ -68,18 +67,15 @@ BASE_KEYFILE=$(lookup "$BASE_KEY" '.bases[$k].verifyKey')
 # 1a. Public or private source (ADR-013). Decided from versions.json only.
 # ---------------------------------------------------------------------------
 PRIVATE=$(./scripts/private-source.sh is-private "$SERVICE") || fail "the private declaration of ${SERVICE} does not validate"
-DEV_NS=$(./scripts/private-source.sh namespace "$SERVICE" development)
-DEST_REPO="ghcr.io/${GITHUB_REPOSITORY}/${DEV_NS}/${SERVICE}"
+# A private source changes only how its code is fetched. Its image goes to
+# development/ as every other image does.
+DEST_REPO="ghcr.io/${GITHUB_REPOSITORY}/development/${SERVICE}"
 if [[ "$PRIVATE" == true ]]; then
   # The credential belongs to the fetch step alone. This step runs code of the
   # source (the smoke tests), so it must not hold it.
   [[ -z "${PRIVATE_SOURCE_READ_TOKEN:-}" && -z "${GIT_CONFIG_COUNT:-}" && -z "${GIT_CONFIG_GLOBAL:-}" ]] \
     || fail "the build step of a private source holds a git credential or git config override; only scripts/fetch-private.sh may"
-  [[ "$DEV_NS" == development-private ]] || fail "a private source resolved to the namespace ${DEV_NS}"
-  # The public workflow artifact gets only a pointer (step 11).
-  EVIDENCE=evidence-private
-  rm -rf "$EVIDENCE"; mkdir -p "$EVIDENCE"
-  echo "private source: ${SERVICE} builds into ${DEST_REPO}; its evidence stays in that package"
+  echo "private source: ${SERVICE} was fetched with the read-only credential; it builds into ${DEST_REPO}"
 fi
 
 if [[ "$KIND" == build ]]; then
@@ -440,12 +436,6 @@ buildah bud \
   -t "${DEST_REPO}:${DEST_TAG}" -f "$CONTAINERFILE" .
 fi
 
-# A private-source image goes only into a package that already exists and that
-# GHCR reports private. GHCR would create a missing package on this push, with a
-# visibility this workflow does not control, so a missing package also fails.
-if [[ "$PRIVATE" == true ]]; then
-  ./scripts/private-source.sh visibility "$DEST_REPO" || fail "refusing to push ${SERVICE} into ${DEST_REPO}"
-fi
 buildah push --digestfile /tmp/pushed-digest.txt "${DEST_REPO}:${DEST_TAG}"
 PUSHED=$(cat /tmp/pushed-digest.txt)
 buildah push "${DEST_REPO}:${DEST_TAG}" "oci:./oci-image"
@@ -863,20 +853,6 @@ elif [[ "$KIND" == native ]]; then
 else
   attest --type https://infrashift.io/attestation/package-verification/v1 \
          --predicate "$EVIDENCE/package-verification.json" "$URI"
-fi
-
-# ---------------------------------------------------------------------------
-# 11. A private source: check the package again, after every push, and move the
-#     evidence into it. The workflow artifact carries the pointer only.
-# ---------------------------------------------------------------------------
-if [[ "$PRIVATE" == true ]]; then
-  ./scripts/private-source.sh visibility "$DEST_REPO" \
-    || fail "the package ${DEST_REPO} is no longer private after the push. Make it private or delete the version now."
-  rm -rf evidence; mkdir -p evidence
-  ./scripts/private-evidence.sh push "$EVIDENCE" "$DEST_REPO" "${DEST_TAG}-evidence" > evidence/private-evidence.json \
-    || fail "could not store the private evidence in ${DEST_REPO}"
-  rm -rf "$EVIDENCE"
-  echo "private evidence: ${DEST_REPO}@$(jq -r '.digest' evidence/private-evidence.json)"
 fi
 
 echo "OK: ${LEG} (${ARCH}) built -> ${URI}"

@@ -1513,7 +1513,7 @@
         "tzdata": true
       },
       "updated": "2026-11-28",
-      "reason": "Initial pin: sshadowforge main cbaab9ae. Private source (ADR-013): the image goes only to development-private/, quarantine-private/ and trusted-private/. Port 8080 is HTTP_ADDR of every service (the gateway's HTTP and the /healthz that sfd-probe reads), 9464 is METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
+      "reason": "Initial pin: sshadowforge main cbaab9ae. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 8080 is HTTP_ADDR of every service (the gateway's HTTP and the /healthz that sfd-probe reads), 9464 is METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
     },
     "sshadowforge-git": {
       "kind": "build",
@@ -1584,7 +1584,7 @@
         "tzdata": true
       },
       "updated": "2026-11-28",
-      "reason": "Initial pin: sshadowforge main cbaab9ae. Private source (ADR-013): the image goes only to development-private/, quarantine-private/ and trusted-private/. Port 23231 is SFD_GITD_ADDR, 8080 HTTP_ADDR (health), 9464 METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
+      "reason": "Initial pin: sshadowforge main cbaab9ae. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 23231 is SFD_GITD_ADDR, 8080 HTTP_ADDR (health), 9464 METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
     }
   }
 }

@@ -7,7 +7,6 @@ cosign.key
 
 # Local evidence / scratch output
 evidence/
-evidence-private/
 oci-image/
 src/
 *.sig

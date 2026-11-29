@@ -26,7 +26,7 @@ The `go.mod` of SSHadowForge at `883c3c75` requires `github.com/klauspost/compre
 * GO-2026-6865, fixed in 1.20.2.
 * GHSA-259r-337f-4rfw, fixed in 1.18.7.
 
-A fixable High is blocking. Both entries are in `observe`, so the images go to `quarantine-private/`, not `trusted-private/`.
+A fixable High is blocking. Both entries are in `observe`, so the images would go to `quarantine/`, not `trusted/`.
 
 ## Context
 

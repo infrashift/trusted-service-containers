@@ -35,11 +35,11 @@ SSHadowForge publishes no release tags. Thus `sources.sshadowforge.ref` is the G
 
 ## Private source
 
-The source repository is private, and `go.mod` requires the private module `github.com/infrashift/agentic-iam-controlplane` v0.1.0. The source sets `private: true` and lists that module in `privateGoModules`. See [ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md).
+The source repository is private, and `go.mod` requires the private module `github.com/infrashift/agentic-iam-controlplane` v0.1.0. The source sets `private: true` and lists that module in `privateGoModules`. See [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md).
 
 * The private fetch step fetches the commit and runs `go mod download` with the read-only token. The token must read both repositories.
 * The build runs with `GOPROXY=off` from that module cache, after `go mod verify`.
-* The image goes only to `development-private/`, `quarantine-private/` and `trusted-private/`.
+* Only the fetch differs. The image goes to `development/`, `quarantine/` and `trusted/`, with the same signatures, attestations and public evidence (SBOM, scan, provenance, the full review verdict) as every other image. The binaries and the SBOM are public; the source is not.
 
 ## Toolchain
 

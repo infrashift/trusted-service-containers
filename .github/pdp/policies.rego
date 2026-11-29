@@ -204,21 +204,13 @@ required_build_labels := {
 	"io.infrashift.image.upstream.source",
 }
 
-public_destination_prefixes := {
+# Every image, an image from a private source included (ADR-013), goes to these
+# three public namespaces.
+allowed_destination_prefixes := {
 	"ghcr.io/infrashift/trusted-service-containers/development/",
 	"ghcr.io/infrashift/trusted-service-containers/trusted/",
 	"ghcr.io/infrashift/trusted-service-containers/quarantine/",
 }
-
-# ADR-013. An image built from a private source goes only here, into packages
-# that GHCR reports private; a public image never goes here.
-private_destination_prefixes := {
-	"ghcr.io/infrashift/trusted-service-containers/development-private/",
-	"ghcr.io/infrashift/trusted-service-containers/trusted-private/",
-	"ghcr.io/infrashift/trusted-service-containers/quarantine-private/",
-}
-
-allowed_destination_prefixes := public_destination_prefixes | private_destination_prefixes
 
 # A private Go module that a private source requires (ADR-013). Keep in step
 # with PRIVATE_MODULE_RE in scripts/private-source.sh.
@@ -639,47 +631,6 @@ violations contains v if {
 	dest := object.get(input, ["image", "destination_repo"], missing)
 	not destination_allowed(dest)
 	v := {"code": "DESTINATION_NAMESPACE_INVALID", "value": dest, "message": sprintf("Destination %q is not under a permitted namespace %v. Denying.", [dest, allowed_destination_prefixes])}
-}
-
-# ===========================================================================
-# LEG GATE -- the private source path (ADR-013)
-#
-# The review actor reads `private_source` from the checked-out versions.json
-# and `package_visibility` live from the GHCR API, never from the evidence.
-# Both are closed: an absent or unknown value denies.
-# ===========================================================================
-
-private_source := object.get(input, ["image", "private_source"], missing)
-
-private_destination(dest) if {
-	some p in private_destination_prefixes
-	startswith(dest, p)
-}
-
-violations contains v if {
-	not private_source in {true, false}
-	v := {"code": "PRIVATE_SOURCE_FLAG_INVALID", "value": private_source, "message": "image.private_source is missing or not a boolean. The review actor must say whether versions.json declares the source private. Denying."}
-}
-
-violations contains v if {
-	private_source == true
-	dest := object.get(input, ["image", "destination_repo"], missing)
-	not private_destination(dest)
-	v := {"code": "PRIVATE_SOURCE_PUBLIC_DESTINATION", "value": dest, "message": sprintf("The source is private, but the image is in %q, which is not under a -private namespace %v. A private image never goes to a public package. Denying.", [dest, private_destination_prefixes])}
-}
-
-violations contains v if {
-	private_source == false
-	dest := object.get(input, ["image", "destination_repo"], missing)
-	private_destination(dest)
-	v := {"code": "PUBLIC_SOURCE_PRIVATE_DESTINATION", "value": dest, "message": sprintf("The source is public, but the image is in the private namespace %q. Public images go to the public namespaces. Denying.", [dest])}
-}
-
-violations contains v if {
-	private_source == true
-	vis := object.get(input, ["image", "package_visibility"], missing)
-	vis != "private"
-	v := {"code": "PRIVATE_PACKAGE_NOT_PRIVATE", "value": vis, "message": sprintf("The source is private, but GHCR reports the package visibility %q, not \"private\". Make the package private before the image is reviewed. Denying.", [vis])}
 }
 
 violations contains v if {
@@ -2199,10 +2150,11 @@ repo_violations contains v if {
 }
 
 # --- private sources (ADR-013) ----------------------------------------------
-# A private source is fetched with the read-only credential and published only
-# to the -private namespaces. The credential goes only to our own repositories,
-# so the URL is held to the first-party pattern; only kind build has the
-# private fetch; and a private source is ours, so its image is first-party.
+# A private source is fetched with the read-only credential; its image is
+# published like every other image. The credential goes only to our own
+# repositories, so the URL is held to the first-party pattern; only kind build
+# has the private fetch; and a private source is ours, so its image is
+# first-party.
 
 source_private_true(src) if object.get(src, "private", false) == true
 
@@ -2252,7 +2204,7 @@ repo_violations contains v if {
 	some key, src in versions_sources
 	count(object.get(src, "privateGoModules", [])) > 0
 	not source_private_true(src)
-	v := {"code": "VERSIONS_PRIVATE_MODULES_NEED_PRIVATE_SOURCE", "source": key, "message": sprintf("sources.%v declares privateGoModules but not private: true. An image that embeds a private module is private. Denying.", [key])}
+	v := {"code": "VERSIONS_PRIVATE_MODULES_NEED_PRIVATE_SOURCE", "source": key, "message": sprintf("sources.%v declares privateGoModules but not private: true. Only a private source is fetched with the credential that reads the module. Denying.", [key])}
 }
 
 repo_violations contains v if {

@@ -94,7 +94,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install pinned tools
-        run: sudo BIN=/usr/local/bin ./scripts/install-tools.sh opa gitleaks regctl
+        run: sudo BIN=/usr/local/bin ./scripts/install-tools.sh opa gitleaks
 
       - name: Install jsonschema
         run: python3 -m pip install --quiet jsonschema
@@ -181,8 +181,8 @@ jobs:
         run: ./scripts/test-artifact-summaries.sh
 
       - name: Test the private source path
-        # ADR-013, against a fixture versions.json, a stub gh and an ocidir://
-        # registry: no network, no credential.
+        # ADR-013, against a fixture versions.json and copies of the workflows:
+        # no network, no credential.
         run: ./scripts/test-private-source.sh
 
       - name: Policy self-test

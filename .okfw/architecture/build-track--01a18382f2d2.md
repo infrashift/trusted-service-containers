@@ -110,7 +110,7 @@ Language `python` has no git source. Its pinned input is a hash lock in `locks/<
 
 `scripts/fetch-source.sh` fetches the pinned commit, not the tag, and asserts that the tag resolves to that commit. Some upstreams stamp a short commit whose length git chooses dynamically. A shallow clone gives a shorter value, so `versions.json` pins `shortCommit` as data.
 
-A private source does not use the anonymous fetch. `scripts/fetch-private.sh` fetches it, and its private Go modules, with a read-only token in a step of its own. See [ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md).
+A private source does not use the anonymous fetch. `scripts/fetch-private.sh` fetches it, and its private Go modules, with a read-only token in a step of its own. After the fetch, the image builds, publishes and is signed like every other image. See [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md).
 
 ## Related
 

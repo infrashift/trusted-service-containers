@@ -50,7 +50,7 @@ pinned source **commit** onto our own `ubi9-micro`.
 | `daprd` `dapr-placement` `dapr-scheduler` | `github.com/dapr/dapr` | `v1.18.z`, lockstep |
 | `keto-cue` (first-party) | `github.com/infrashift/keto-cue` | pinned commit; no release tags yet |
 | `chit` (first-party: `chitd` + `chit-reconcile`) | `github.com/infrashift/chit` | pinned commit; no release tags yet |
-| `agentic-iam-controlplane` (first-party: `control-plane` + `acp-deploy`, `ssh-bastion`, `acpctl`; go1.27) | `github.com/infrashift/agentic-iam-controlplane` (private source, ADR-013; public images) | `v0.1.0` |
+| `agentic-iam-controlplane` (first-party: `control-plane` + `acp-deploy`, `ssh-bastion`, `acpctl`; go1.27) | `github.com/infrashift/agentic-iam-controlplane` (private source, ADR-013; public images) | `v0.1.1` |
 | `sshadowforge` (first-party: `sfd-gateway` + projector, migrate, streams, init, probe, keytool, hooks; go1.27) | `github.com/infrashift/sshadowforge` (private source, ADR-013; public images) | pinned commit; no release tags yet |
 | `sshadowforge-git` (first-party: `sfd-gitd` + dispatcher, hooks, probe; `git-core`, `openssh-clients` on ubi9-minimal) | `github.com/infrashift/sshadowforge` (private) | same pin as `sshadowforge` |
 

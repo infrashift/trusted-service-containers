@@ -57,7 +57,7 @@ WORKDIR /src
 # Placed in the build context by scripts/fetch-private.sh (the repository is
 # private, ADR-013), which fetches the pinned COMMIT with scripts/fetch-source.sh
 # and KEEPS .git, so `go version -m` carries vcs.revision and the module version
-# v0.1.0. go.mod requires no private module, so the build downloads its public
+# v0.1.1. go.mod requires no private module, so the build downloads its public
 # modules as every other Go image does; the credential never enters the build.
 COPY src/agentic-iam-controlplane/ /src/
 

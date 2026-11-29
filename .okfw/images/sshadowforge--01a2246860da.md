@@ -19,7 +19,7 @@ resource: "https://github.com/infrashift/trusted-service-containers/blob/main/ve
 sources:
   - resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/sshadowforge.Containerfile"
     title: "sshadowforge.Containerfile"
-  - resource: "https://github.com/infrashift/sshadowforge/blob/883c3c75cbf3ce4c70cb7e45baf5e153ce49f506/Containerfile"
+  - resource: "https://github.com/infrashift/sshadowforge/blob/cbaab9ae7ed67f3596b1ae53b6ecc647618b8333/Containerfile"
     title: "sshadowforge Containerfile"
 ---
 
@@ -31,7 +31,7 @@ sshadowforge is the application image of SSHadowForge, the event-sourced Git for
 
 Build track. We compile nine binaries from the pinned `sources.sshadowforge` commit onto our `ubi9-micro` base, with `Containerfiles/sshadowforge.Containerfile`. See [Build track](/architecture/build-track--01a18382f2d2.md).
 
-SSHadowForge publishes no release tags. Thus `sources.sshadowforge.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. The first pin is `883c3c75`, the head of its `main` on 2026-11-28.
+SSHadowForge publishes no release tags. Thus `sources.sshadowforge.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. The pin is `cbaab9ae`, the head of its `main` on 2026-11-28. The first pin was `883c3c75`. Its `go.mod` required `github.com/klauspost/compress` v1.18.5, which had a fixable High. `cbaab9ae` moves that module to v1.20.4. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
 
 ## Private source
 
@@ -79,14 +79,15 @@ We do not build `sfd-forgery`. It publishes forged bus events for the stack test
 
 ## Smoke tests and scan on 2026-11-28
 
-We fetched the pin with `scripts/fetch-private.sh` and the git credential of the operator, and built it for amd64 on the local machine. This does not show that CI can fetch the source.
+We fetched the pin `cbaab9ae` with `scripts/fetch-private.sh` and the git credential of the operator. We built it for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. We did not push it. This does not show that CI can fetch the source.
 
 1. `go mod verify` said "all modules verified" with `GOPROXY=off`.
 2. `sfd-gateway`, `sfd-projector` and `sfd-streams` stopped without `EVENT_BUS_SERVERS`. `sfd-migrate` stopped without `POSTGRES_DSN`. `sfd-init` wrote the secrets into an empty directory. `sfd-probe` and `sfd-keytool` printed their usage. `sfd-gatekeeper` accepted an empty push and refused an unknown flag with exit 2. `sfd-branch-update` without its settings exited 0.
-3. In the image, the user is `uid=1001(sfd) gid=0(root)`.
-4. `go version -m` on `sfd-gateway` shows go1.27.4, the module `v0.0.0-20261128221616-883c3c75cbf3`, the dependency `agentic-iam-controlplane v0.1.0` with its `go.sum` hash, `vcs.revision=883c3c75…` and `vcs.modified=false`.
-5. `grype --fail-on critical` passed. `grype --only-fixed --fail-on high` failed on one Go module: `github.com/klauspost/compress` v1.18.5, with GO-2026-6865 (fixed in 1.20.2) and GHSA-259r-337f-4rfw (fixed in 1.18.7). In `observe`, the image goes to `quarantine-private/` until the forge moves that dependency. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
-6. The other findings are 16 Low and 27 Medium in the RPMs of the base (grype 0.115.0, database built 2026-11-28).
+3. In the image, the user is `uid=1001(sfd) gid=0(root)`. `sfd-probe` exited 1 on a closed port.
+4. `go version -m` on `sfd-gateway` shows go1.27.4, the module `v0.0.0-20261128235408-cbaab9ae7ed6`, the dependency `agentic-iam-controlplane v0.1.0` with its `go.sum` hash, `github.com/klauspost/compress` v1.20.4, `vcs.revision=cbaab9ae…` and `vcs.modified=false`.
+5. `grype --fail-on critical` passed. `grype --only-fixed --fail-on high` passed. grype found no vulnerability in a Go module.
+6. The findings are 16 Low and 27 Medium, all in the RPMs of the base. UBI has a fix for 17 of them (`glibc` and `libgcc`). `ubi9-micro` has no package manager, thus only a new base pin clears them. We used grype 0.117.0 (the version in `tools.lock`) with the database built on 2026-11-28.
+7. On the first pin, `883c3c75`, `grype --only-fixed --fail-on high` failed on `github.com/klauspost/compress` v1.18.5 (GO-2026-6865 and GHSA-259r-337f-4rfw). See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
 
 ## Related
 

@@ -19,7 +19,7 @@ resource: "https://github.com/infrashift/trusted-service-containers/blob/main/ve
 sources:
   - resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/sshadowforge-git.Containerfile"
     title: "sshadowforge-git.Containerfile"
-  - resource: "https://github.com/infrashift/sshadowforge/blob/883c3c75cbf3ce4c70cb7e45baf5e153ce49f506/Containerfile"
+  - resource: "https://github.com/infrashift/sshadowforge/blob/cbaab9ae7ed67f3596b1ae53b6ecc647618b8333/Containerfile"
     title: "sshadowforge Containerfile"
 ---
 
@@ -56,14 +56,15 @@ The runtime stage runs `microdnf upgrade` first, as the native images do. On 202
 
 ## Smoke tests and scan on 2026-11-28
 
-Local amd64 build, as for [sshadowforge](/images/sshadowforge--01a2246860da.md):
+Local amd64 build of the pin `cbaab9ae`, as for [sshadowforge](/images/sshadowforge--01a2246860da.md):
 
 1. `go mod verify` said "all modules verified" with `GOPROXY=off`.
 2. `sfd-gitd` stopped with "no authorizer". `sfd-dispatcher` stopped without its auth seal keys. `sfd-probe` printed its usage, and in the image it exited 1 on a closed port. The hooks behaved as in sshadowforge.
-3. `git --version` printed 2.52.0, and `ssh` is `/usr/bin/ssh`. The user is `uid=1001(sfd) gid=0(root)`.
-4. `go version -m` on `sfd-gitd` shows go1.27.4, `agentic-iam-controlplane v0.1.0`, `vcs.revision=883c3c75…` and `vcs.modified=false`.
-5. `grype --fail-on critical` passed. `grype --only-fixed --fail-on high` failed only on `github.com/klauspost/compress` v1.18.5, as in sshadowforge. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
-6. The other findings: 10 Highs with no fix (git-core, sqlite-libs, json-glib, libzstd, gpgme, expat), 106 Medium and 99 Low in the RPMs (grype 0.115.0, database built 2026-11-28).
+3. `git --version` printed 2.52.0, and `ssh` is `/usr/bin/ssh`. The user is `uid=1001(sfd) gid=0(root)`. `/var/lib/sfd-gitd` and its `repos` directory have the mode 0770 and the owner `sfd:root`.
+4. `go version -m` on `sfd-gitd` shows go1.27.4, the module `v0.0.0-20261128235408-cbaab9ae7ed6`, `agentic-iam-controlplane v0.1.0`, `vcs.revision=cbaab9ae…` and `vcs.modified=false`.
+5. `grype --fail-on critical` passed. `grype --only-fixed --fail-on high` passed. grype found no vulnerability in a Go module.
+6. The findings: 10 Highs with no fix (git-core, sqlite-libs, json-glib, libzstd, gpgme, expat), 106 Medium and 99 Low, all in the RPMs. No finding has a fix. We used grype 0.117.0 (the version in `tools.lock`) with the database built on 2026-11-28.
+7. On the first pin, `883c3c75`, `grype --only-fixed --fail-on high` failed only on `github.com/klauspost/compress` v1.18.5, as in sshadowforge. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
 
 ## Related
 

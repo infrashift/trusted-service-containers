@@ -470,6 +470,40 @@ Read the actual grype output **before** writing any exception.
 
 ---
 
+## 12. The private source path (ADR-013), only when an image has a private source
+
+Skip this section until `versions.json` declares a source `private: true`.
+This repository is public. A private source needs a read-only credential so
+that CI can fetch it. Nothing else changes: its images go to the public
+namespaces with the normal signatures and the public evidence, so there are no
+packages to create. The pipeline cannot create the credential, and the fetch
+fails closed without it.
+
+### The read-only source credential
+
+Create a fine-grained personal access token (or, later, a GitHub App
+installation token; see the ADR):
+
+| Field | Value |
+|---|---|
+| Resource owner | `infrashift` |
+| Repository access | Only select repositories: each private source, and each repository named in `privateGoModules` |
+| Repository permissions | Contents: Read-only. Metadata: Read-only (GitHub adds it). Nothing else. |
+| Expiration | 90 days or less; put the renewal in a calendar |
+
+If the organization requires approval for fine-grained tokens, approve it. Store
+it on the `Build-Actor` environment only, never at repository level:
+
+```bash
+gh secret set PRIVATE_SOURCE_READ_TOKEN --repo "$SLUG" --env Build-Actor
+```
+
+Only build.yml's "Fetch the private source" step reads it
+(`scripts/lint-workflows.sh` check 13). A pull request from a fork gets no
+secrets, so it cannot build a private source.
+
+---
+
 ## Checklist
 
 - [ ] Referrers spike passed; `tools.lock` cosign pin confirmed
@@ -484,3 +518,4 @@ Read the actual grype output **before** writing any exception.
 - [ ] Three teams exist with repository access
 - [ ] `main` ruleset active, empty bypass list, three required contexts
 - [ ] `make -f Ops.mk validate` green
+- [ ] Only with a private source: `PRIVATE_SOURCE_READ_TOKEN` on `Build-Actor` (Contents read on the private repositories only)

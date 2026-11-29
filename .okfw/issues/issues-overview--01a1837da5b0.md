@@ -58,6 +58,7 @@ The [Roadmap](/plans/roadmap--01a18396ce3c.md) puts the open issues in time orde
 
 ### Open: drift and pins
 
+* [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md) (resolved). The re-pin to cbaab9ae moved the module to v1.20.4.
 * [Mirror pins and the prometheus-nats-exporter source are behind the 2026-10-28 drift report](/issues/mirror-pins-and-the-prometheus-nats-exporter-source-are-behind-the-2026-10-28-drift-report--01a1838a139f.md) (GH #24)
 * [The pinned mssql signing identity expires on 2027-10-31](/issues/the-pinned-mssql-signing-identity-expires-on-2027-10-31--01a1838a166f.md) (PRD)
 * [drift-upstream.sh does not propose new LiteLLM releases](/issues/drift-upstream-sh-does-not-propose-new-litellm-releases--01a1df7103b9.md) (new). A LiteLLM bump is a manual lock and pin change.

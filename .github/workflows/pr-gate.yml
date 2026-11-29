@@ -180,6 +180,11 @@ jobs:
         # against zero, one and many downloaded artifacts.
         run: ./scripts/test-artifact-summaries.sh
 
+      - name: Test the private source path
+        # ADR-013, against a fixture versions.json and copies of the workflows:
+        # no network, no credential.
+        run: ./scripts/test-private-source.sh
+
       - name: Policy self-test
         run: |
           set -euo pipefail

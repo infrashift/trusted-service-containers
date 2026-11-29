@@ -2759,3 +2759,122 @@ test_register_krb5_waiver_expires if {
 		d.namespace == "quarantine"
 	}
 }
+
+# ===========================================================================
+# The private source path (ADR-013)
+#
+# A private source changes only how CI fetches it. Its image is published like
+# every other image: to development/, then trusted/ or quarantine/. The leg
+# gate does not know whether a source is private, and no -private namespace
+# exists.
+# ===========================================================================
+
+PRIVATE_SOURCE_DEV := "ghcr.io/infrashift/trusted-service-containers/development/sshadowforge"
+
+base_private_source := patch(base_first_party, [
+	{"op": "replace", "path": "/image/key", "value": "sshadowforge"},
+	{"op": "replace", "path": "/image/destination_repo", "value": PRIVATE_SOURCE_DEV},
+	{"op": "replace", "path": "/image/labels/org.opencontainers.image.source", "value": "https://github.com/infrashift/sshadowforge"},
+	{"op": "replace", "path": "/build/first_party/source_url", "value": "https://github.com/infrashift/sshadowforge"},
+	{"op": "replace", "path": "/build/first_party/built_source_url", "value": "https://github.com/infrashift/sshadowforge"},
+])
+
+# An image from a private source in the public development namespace passes
+# and is promoted to the public trusted namespace, as any first-party image.
+test_private_source_image_publishes_to_the_public_namespaces if {
+	d := pdp.decision with input as base_private_source
+	d.allow
+	d.namespace == "trusted"
+	not "DESTINATION_NAMESPACE_INVALID" in codes(d)
+}
+
+# The private namespaces of the first design are gone: nothing may go there.
+test_private_namespaces_deny if {
+	every dest in [
+		"ghcr.io/infrashift/trusted-service-containers/development-private/sshadowforge",
+		"ghcr.io/infrashift/trusted-service-containers/quarantine-private/sshadowforge",
+		"ghcr.io/infrashift/trusted-service-containers/trusted-private/sshadowforge",
+	] {
+		d := pdp.decision with input as patch(base_private_source, [{"op": "replace", "path": "/image/destination_repo", "value": dest}])
+		not d.allow
+		"DESTINATION_NAMESPACE_INVALID" in codes(d)
+	}
+}
+
+# --- the repo gate -----------------------------------------------------------
+
+base_repo_private := patch(base_repo, [
+	{"op": "add", "path": "/versions/sources/keto-cue/private", "value": true},
+	{"op": "add", "path": "/versions/sources/keto-cue/privateGoModules", "value": ["github.com/infrashift/agentic-iam-controlplane"]},
+])
+
+test_base_repo_private_allows if {
+	d := pdp.repo_decision with input as base_repo_private with data.exceptions as []
+	d.allow
+}
+
+test_private_flag_not_boolean_denies if {
+	every val in ["true", 1, null, {}] {
+		i := patch(base_repo_private, [{"op": "replace", "path": "/versions/sources/keto-cue/private", "value": val}])
+		repo_denied_with(i, "VERSIONS_PRIVATE_FLAG_INVALID")
+	}
+}
+
+test_private_source_outside_infrashift_denies if {
+	every url in [
+		"https://github.com/ory/keto",
+		"https://github.com/infrashift.evil/keto-cue",
+		"https://github.com/infrashift/../ory/keto",
+		"http://github.com/infrashift/keto-cue",
+		"https://gitlab.com/infrashift/keto-cue",
+	] {
+		i := patch(base_repo_private, [{"op": "replace", "path": "/versions/sources/keto-cue/url", "value": url}])
+		repo_denied_with(i, "VERSIONS_PRIVATE_SOURCE_NOT_INFRASHIFT")
+	}
+}
+
+test_private_source_without_url_denies if {
+	i := patch(base_repo_private, [{"op": "remove", "path": "/versions/sources/keto-cue/url"}])
+	repo_denied_with(i, "VERSIONS_PRIVATE_SOURCE_NOT_INFRASHIFT")
+}
+
+# A repo-keyed vendor source marked private: the url check, the repos check and
+# the first-party check each deny on their own.
+test_private_repo_keyed_source_denies if {
+	i := patch(base_repo, [{"op": "add", "path": "/versions/sources/ory/private", "value": true}])
+	repo_denied_with(i, "VERSIONS_PRIVATE_SOURCE_NOT_INFRASHIFT")
+	repo_denied_with(i, "VERSIONS_PRIVATE_SOURCE_REPOS")
+	repo_denied_with(i, "VERSIONS_PRIVATE_IMAGE_NOT_FIRST_PARTY")
+}
+
+test_private_module_invalid_denies if {
+	every mods in [
+		["github.com/ory/x"],
+		["github.com/infrashift"],
+		["github.com/infrashift/a/b"],
+		["https://github.com/infrashift/agentic-iam-controlplane"],
+		[42],
+		"github.com/infrashift/agentic-iam-controlplane",
+	] {
+		i := patch(base_repo_private, [{"op": "replace", "path": "/versions/sources/keto-cue/privateGoModules", "value": mods}])
+		repo_denied_with(i, "VERSIONS_PRIVATE_MODULE_INVALID")
+	}
+}
+
+test_private_modules_on_public_source_denies if {
+	i := patch(base_repo_private, [{"op": "remove", "path": "/versions/sources/keto-cue/private"}])
+	repo_denied_with(i, "VERSIONS_PRIVATE_MODULES_NEED_PRIVATE_SOURCE")
+}
+
+test_private_source_on_non_build_kind_denies if {
+	i := patch(base_repo_private, [{"op": "replace", "path": "/versions/images/keto-cue/kind", "value": "native"}])
+	repo_denied_with(i, "VERSIONS_PRIVATE_IMAGE_KIND_INVALID")
+}
+
+test_private_source_without_first_party_denies if {
+	i := patch(base_repo_private, [
+		{"op": "remove", "path": "/versions/images/keto-cue/firstParty"},
+		{"op": "add", "path": "/versions/images/keto-cue/crosscheck", "value": {"amd64": {"digest": D}, "arm64": {"digest": D}}},
+	])
+	repo_denied_with(i, "VERSIONS_PRIVATE_IMAGE_NOT_FIRST_PARTY")
+}

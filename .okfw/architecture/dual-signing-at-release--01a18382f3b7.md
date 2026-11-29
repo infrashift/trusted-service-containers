@@ -25,6 +25,8 @@ The release actor signs each promoted image twice. The first signature is keyed 
 1. **Keyed, with `--tlog-upload=false`.** This is the sovereign signature. It tells a public log nothing about the release cadence.
 2. **Keyless, with the transparency log on.** Then a third party can confirm independently that the release occurred.
 
+An image from a private source gets both passes, as every other image. Only its fetch differs. See [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md).
+
 To verify our review verdict on a promoted image, use the review key:
 
 ```bash

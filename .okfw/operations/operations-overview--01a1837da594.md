@@ -56,6 +56,7 @@ Do not put a description of a part of the system here. Put it in `supply-chain/`
 * [Authenticate to DHI and the registries](/operations/authenticate-to-dhi-and-the-registries--01a18383d9e3.md): which login uses which credential.
 * [Clean the development namespace](/operations/clean-the-development-namespace--01a18383db39.md): never `trusted/` or `quarantine/`.
 * [Set up a new repository from scratch](/operations/set-up-a-new-repository-from-scratch--01a18383db12.md): a pointer to `SETUP-ENVIRONMENTS.md`.
+* [Set up the private source path](/operations/set-up-the-private-source-path--01a22453c3f7.md): the read-only token, before the first image from a private source.
 
 ## Related
 

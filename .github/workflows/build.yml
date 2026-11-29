@@ -336,6 +336,42 @@ jobs:
       - name: Install buildah
         run: sudo apt-get update -qq && sudo apt-get install -y -qq buildah skopeo
 
+      # ADR-013. Public or private source, decided from the checked-out
+      # versions.json, never from the matrix: the matrix guard is byte-identical
+      # in three workflows, and review.yml runs from the default branch, so a
+      # new matrix key would reject this very PR at the review boundary.
+      # A fork gets no secrets; refuse it here, with a reason, rather than let
+      # the fetch fail on an empty credential.
+      - name: Classify the source
+        id: source
+        env:
+          SERVICE: ${{ matrix.service }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          PRIVATE=$(./scripts/private-source.sh is-private "$SERVICE")
+          if [[ "$PRIVATE" == true && "$HEAD_REPO" != "$BASE_REPO" ]]; then
+            echo "::error::${SERVICE} builds from a private source. A pull request from a fork gets no credential and may not build it; a maintainer must push the branch to this repository."
+            exit 1
+          fi
+          echo "private=${PRIVATE}" >> "$GITHUB_OUTPUT"
+          echo "private source: ${PRIVATE}"
+
+      # The ONLY step that holds the read-only source credential (ADR-013). It
+      # runs no code of the source: git fetches the pinned commit, and `go mod
+      # download` fetches the private modules in the pinned toolchain image.
+      # The build step below runs the source's smoke tests and never gets it;
+      # build-leg.sh refuses to run if it does. scripts/lint-workflows.sh
+      # check 13 holds this shape.
+      - name: Fetch the private source
+        if: steps.source.outputs.private == 'true'
+        env:
+          SERVICE: ${{ matrix.service }}
+          ARCH: ${{ matrix.arch }}
+          PRIVATE_SOURCE_READ_TOKEN: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
+        run: ./scripts/fetch-private.sh "$SERVICE"
+
       # For the dual-provenance cross-check pulls (oryd/*, daprio/*, library/nats).
       #
       # Skipped when no credential is configured. These legs build from source

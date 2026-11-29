@@ -50,6 +50,8 @@ pinned source **commit** onto our own `ubi9-micro`.
 | `daprd` `dapr-placement` `dapr-scheduler` | `github.com/dapr/dapr` | `v1.18.z`, lockstep |
 | `keto-cue` (first-party) | `github.com/infrashift/keto-cue` | pinned commit; no release tags yet |
 | `chit` (first-party: `chitd` + `chit-reconcile`) | `github.com/infrashift/chit` | pinned commit; no release tags yet |
+| `sshadowforge` (first-party: `sfd-gateway` + projector, migrate, streams, init, probe, keytool, hooks; go1.27) | `github.com/infrashift/sshadowforge` (private source, ADR-013; public images) | pinned commit; no release tags yet |
+| `sshadowforge-git` (first-party: `sfd-gitd` + dispatcher, hooks, probe; `git-core`, `openssh-clients` on ubi9-minimal) | `github.com/infrashift/sshadowforge` (private) | same pin as `sshadowforge` |
 
 Our own `github.com/infrashift/*` services build on the same track, but no
 vendor binary exists to cross-check them against. Their entries declare
@@ -127,6 +129,15 @@ cosign verify-attestation \
 # For mirrored DHI images, the vendor's own attestations rode along
 regctl artifact list ghcr.io/infrashift/trusted-service-containers/trusted/traefik:3-debian13
 ```
+
+### Images built from a private source
+
+A few first-party sources live in private repositories
+(`sources.<name>.private` in `versions.json`, ADR-013). CI fetches them with a
+read-only credential in one step of its own; nothing else changes. Their images
+are published to the same public namespaces, pulled anonymously, and verified
+exactly as above, with the same keyed and keyless (Rekor) attestations and the
+same public evidence. The binaries and the SBOM are public; the source is not.
 
 ### `quarantine/` is a documented state, not a bin
 

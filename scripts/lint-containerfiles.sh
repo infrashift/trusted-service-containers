@@ -210,6 +210,28 @@ for svc, img in sorted(build_imgs.items()):
         if f"/out/{x['binary']} {x['installPath']}" not in code:
             err(p, f"extra binary {x['binary']} is not installed to {x['installPath']}")
 
+    # --- RPMs in the runtime stage: only build.runtimePackages ---------------
+    # A build image may install RPMs by name from the signed UBI repositories
+    # of its base (sshadowforge-git), and only the ones versions.json lists,
+    # passed as ${RUNTIME_PACKAGES}. ubi9-micro has no package manager, and a
+    # signature bypass is refused in every spelling, as for the other kinds.
+    runtime_code = "\n".join(ins[last_from:])
+    for bad in (r'--nogpgcheck', r'gpgcheck\s*=\s*0', r'--setopt=\S*gpgcheck=(0|False|false)', r'--no-gpg',
+                r'rpm\s+(-i|-U|--install|--upgrade)\b.*--nosignature'):
+        if re.search(bad, code):
+            err(p, f"bypasses RPM signature checks ({bad})")
+    rpkgs = b.get('runtimePackages') or []
+    installs = re.search(r'\b(microdnf|dnf|yum)\b[^;]*\binstall\b|\brpm\s+(-i|-U|--install|--upgrade)\b', runtime_code)
+    if rpkgs:
+        if not V['bases'].get(img['base'], {}).get('image', '').endswith('/ubi9-minimal'):
+            err(p, f"build.runtimePackages needs a base with a package manager (ubi9-minimal), not {img['base']}")
+        if 'RUNTIME_PACKAGES' not in post:
+            err(p, "build.runtimePackages is declared but `ARG RUNTIME_PACKAGES` is not declared after the runtime FROM")
+        if not re.search(r'\bmicrodnf\b[^;]*\binstall\b[^;]*\$\{RUNTIME_PACKAGES\}', runtime_code):
+            err(p, "the runtime stage does not install exactly ${RUNTIME_PACKAGES} (versions.json build.runtimePackages)")
+    elif installs:
+        err(p, "the runtime stage installs RPMs, but versions.json declares no build.runtimePackages")
+
     # --- A first-party image claims no vendor comparison ----------------
     # versions.json `firstParty` (ADR-008) means no vendor binary exists.
     # build-leg.sh passes no CROSSCHECK_* build args for it, so a crosscheck
@@ -476,6 +498,36 @@ for svc, img in sorted(native_imgs.items()):
     if cf and not cf.startswith(f"rootfs/{svc}/"):
         err(p, f"versions.json runtime.configFile {cf} is not under rootfs/{svc}/")
     runtime_checks(p, ins, rt)
+
+# ===========================================================================
+# The private source path (ADR-013), every Containerfile. The credential
+# belongs to scripts/fetch-private.sh, outside the build: no Containerfile
+# names it or mounts a secret. A source with privateGoModules builds from the
+# module cache that step downloaded, offline, and verifies it against go.sum;
+# no other Containerfile may read that cache.
+# ===========================================================================
+all_imgs = {**build_imgs, **package_imgs, **native_imgs}
+for svc, img in sorted(all_imgs.items()):
+    p = img['containerfile']
+    if p not in on_disk:
+        continue
+    code = "\n".join(instructions(open(p).read()))
+    for bad in ('PRIVATE_SOURCE_READ_TOKEN', 'type=secret', 'x-access-token', 'extraheader'):
+        if bad in code:
+            err(p, f"references `{bad}`; the private source credential never enters a build (ADR-013)")
+    src = V['sources'].get(img.get('source') or '', {})
+    mods = src.get('privateGoModules') or []
+    if mods:
+        if f"COPY src/.gomodcache/{svc}/ /go/pkg/mod/" not in code:
+            err(p, f"sources.{img['source']} declares privateGoModules but the builder does not "
+                   f"`COPY src/.gomodcache/{svc}/ /go/pkg/mod/`")
+        if 'GOPROXY=off' not in code:
+            err(p, "a build with privateGoModules must set GOPROXY=off: every module comes from the "
+                   "downloaded cache, none from the network")
+        if not re.search(r'\bgo mod verify\b', code):
+            err(p, "a build with privateGoModules must run `go mod verify` on the downloaded cache")
+    elif 'src/.gomodcache' in code:
+        err(p, "reads src/.gomodcache but its source declares no privateGoModules")
 
 if fail:
     for m in fail:

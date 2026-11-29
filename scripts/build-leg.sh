@@ -21,6 +21,14 @@
 # scripts/provenance-mode.sh decides the mode from versions.json and refuses
 # an absent, double or non-infrashift declaration before anything is built.
 #
+# A private-source entry (versions.json `sources.<s>.private`, ADR-013) is
+# fetched before this script runs, by scripts/fetch-private.sh in a step of its
+# own that holds the read-only credential. This script refuses to run while
+# that credential is in its environment and builds from the fetched checkout.
+# Everything after the fetch is the public path: the image goes to
+# development/ like every other image, with the same signatures, attestations
+# and public evidence.
+#
 # Required env: SERVICE VARIANT LEG ARCH TRUST_CLASS PR_NUM GITHUB_REPOSITORY
 #               GITHUB_SHA COSIGN_PRIVATE_KEY COSIGN_PASSWORD
 set -euo pipefail
@@ -54,7 +62,21 @@ lookup() { jq -r --arg k "$1" --arg a "$ARCH" "$2" versions.json; }
 BASE_IMG=$(lookup "$BASE_KEY" '.bases[$k].image')
 BASE_DIGEST=$(lookup "$BASE_KEY" '.bases[$k][$a].digest')
 BASE_KEYFILE=$(lookup "$BASE_KEY" '.bases[$k].verifyKey')
+
+# ---------------------------------------------------------------------------
+# 1a. Public or private source (ADR-013). Decided from versions.json only.
+# ---------------------------------------------------------------------------
+PRIVATE=$(./scripts/private-source.sh is-private "$SERVICE") || fail "the private declaration of ${SERVICE} does not validate"
+# A private source changes only how its code is fetched. Its image goes to
+# development/ as every other image does.
 DEST_REPO="ghcr.io/${GITHUB_REPOSITORY}/development/${SERVICE}"
+if [[ "$PRIVATE" == true ]]; then
+  # The credential belongs to the fetch step alone. This step runs code of the
+  # source (the smoke tests), so it must not hold it.
+  [[ -z "${PRIVATE_SOURCE_READ_TOKEN:-}" && -z "${GIT_CONFIG_COUNT:-}" && -z "${GIT_CONFIG_GLOBAL:-}" ]] \
+    || fail "the build step of a private source holds a git credential or git config override; only scripts/fetch-private.sh may"
+  echo "private source: ${SERVICE} was fetched with the read-only credential; it builds into ${DEST_REPO}"
+fi
 
 if [[ "$KIND" == build ]]; then
 SRC_KEY=$(jq -r '.source' <<<"$IMG")
@@ -110,6 +132,12 @@ case "$XC_MODE" in
 esac
 
 INSTALL_PATH=$(jq -r '.build.installPath' <<<"$IMG")
+# RPMs the runtime stage installs by name from the signed UBI repositories of
+# its base (build.runtimePackages, sshadowforge-git). Names only.
+mapfile -t RUNTIME_PKGS < <(jq -r '.build.runtimePackages[]?' <<<"$IMG")
+for b in "${RUNTIME_PKGS[@]}"; do
+  [[ "$b" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]] || fail "runtime package '${b}' is not an RPM name"
+done
 
 for v in SRC_URL SRC_REF BASE_IMG BASE_DIGEST CA_DIGEST TC_DIGEST INSTALL_PATH "${MUST_RESOLVE[@]}"; do
   val="${!v}"
@@ -253,7 +281,21 @@ if [[ "$KIND" == build ]]; then
 # ---------------------------------------------------------------------------
 # 2. Fetch the source at the pinned COMMIT. (build kind only)
 # ---------------------------------------------------------------------------
+if [[ "$PRIVATE" == true ]]; then
+  # Fetched by scripts/fetch-private.sh in the step before this one. Require
+  # its marker and the exact commit; never fall back to an anonymous fetch.
+  MARK="src/.meta/${SERVICE}.private-fetch"
+  [[ -f "$MARK" ]] || fail "${SERVICE} is a private source, but the private fetch step did not run (no ${MARK})"
+  [[ "$(jq -r '.commit' "$MARK")" == "$SRC_REF" ]] || fail "the private fetch fetched $(jq -r '.commit' "$MARK"), versions.json pins ${SRC_REF}"
+  [[ "$(git -C "src/${SERVICE}" rev-parse HEAD 2>/dev/null)" == "$SRC_REF" ]] \
+    || fail "src/${SERVICE} is not at the pinned commit ${SRC_REF}"
+  if [[ "$(jq '.modules | length' "$MARK")" -gt 0 ]]; then
+    [[ -d "src/.gomodcache/${SERVICE}/cache/download" ]] \
+      || fail "the private Go modules of ${SERVICE} were not downloaded into src/.gomodcache/${SERVICE}/"
+  fi
+else
 ./scripts/fetch-source.sh "$SERVICE" "$SRC_URL" "$SRC_REF" "$SRC_VERSION"
+fi
 # Pinned vendor release assets the source build needs (Prometheus's web UI).
 # A no-op for sources that declare none.
 ./scripts/fetch-assets.sh "$SERVICE" "$SRC_KEY"
@@ -374,6 +416,9 @@ else
 XC_ARGS=()
 if [[ "$XC_MODE" == "vendor-crosscheck" ]]; then
   XC_ARGS=(--build-arg CROSSCHECK_IMAGE="$XC_IMG" --build-arg CROSSCHECK_DIGEST="$XC_DIGEST")
+fi
+if [[ ${#RUNTIME_PKGS[@]} -gt 0 ]]; then
+  XC_ARGS+=(--build-arg RUNTIME_PACKAGES="${RUNTIME_PKGS[*]}")
 fi
 
 buildah bud \

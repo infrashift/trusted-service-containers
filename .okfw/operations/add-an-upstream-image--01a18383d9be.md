@@ -137,6 +137,7 @@ The source card of this runbook stopped at step 7. These two steps come from oth
 
 ## Related
 
+* [Set up the private source path](/operations/set-up-the-private-source-path--01a22453c3f7.md): do it first when the source repository is private.
 * [Operations overview](/operations/operations-overview--01a1837da594.md)
 * [Read the review comment before you merge an image PR](/operations/read-the-review-comment-before-you-merge-an-image-pr--01a18383daeb.md)
 * [Move an image from observe to enforce](/operations/move-an-image-from-observe-to-enforce--01a18383dac5.md)

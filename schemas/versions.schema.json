@@ -87,14 +87,14 @@
           "note": { "type": "string" },
           "private": {
             "type": "boolean",
-            "description": "ADR-013. true: the repository is private. Only kind build may use it, its url must be https://github.com/infrashift/<repo>, and the image must declare firstParty. CI fetches it with the read-only credential PRIVATE_SOURCE_READ_TOKEN in one step (scripts/fetch-private.sh), and the image goes only to the -private GHCR namespaces, into packages that GHCR reports private. Absent is false."
+            "description": "ADR-013. true: the repository is private. Only kind build may use it, its url must be https://github.com/infrashift/<repo>, and the image must declare firstParty. CI fetches it with the read-only credential PRIVATE_SOURCE_READ_TOKEN in one step (scripts/fetch-private.sh). Nothing else changes: the image is published, signed and attested like every other image, to the public namespaces. Absent is false."
           },
           "privateGoModules": {
             "type": "array",
             "minItems": 1,
             "uniqueItems": true,
             "items": { "type": "string", "pattern": "^github\\.com/infrashift/[A-Za-z0-9][A-Za-z0-9._-]*$" },
-            "description": "ADR-013. Private Go modules (each a repository under github.com/infrashift/) that go.mod requires. scripts/fetch-private.sh downloads every module with `go mod download` in the pinned toolchain image, with the credential, outside the build; the Containerfile builds from that cache with GOPROXY=off. Requires private: true, because the image embeds their code."
+            "description": "ADR-013. Private Go modules (each a repository under github.com/infrashift/) that go.mod requires. scripts/fetch-private.sh downloads every module with `go mod download` in the pinned toolchain image, with the credential, outside the build; the Containerfile builds from that cache with GOPROXY=off. Requires private: true, because only a private source is fetched with the credential."
           },
           "assets": {
             "type": "object",
@@ -306,6 +306,9 @@
                     "binary": { "type": "string" },
                     "installPath": { "type": "string", "pattern": "^/usr/bin/" },
                     "compatSymlink": { "type": "string", "pattern": "^/" },
+                    "runtimePackages": { "type": "array", "minItems": 1, "uniqueItems": true,
+                      "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$" },
+                      "description": "RPM names the runtime stage installs by name from the signed UBI repositories of its base (sshadowforge-git: git-core, openssh-clients), as native.runtimePackages. Names, not NEVRAs: UBI content is not pinned by NEVRA (ADR-009). Requires a base with a package manager (ubi9-minimal); scripts/build-leg.sh passes them as RUNTIME_PACKAGES, and scripts/lint-containerfiles.sh requires the runtime stage to install exactly ${RUNTIME_PACKAGES} with no signature bypass." },
                     "extraLdflags": { "type": "string" },
                     "commitForm": { "enum": ["full", "short"] },
                     "ldflagsVars": { "type": "object", "additionalProperties": { "type": "string" },

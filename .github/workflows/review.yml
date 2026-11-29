@@ -168,8 +168,6 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
           COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
-          # A private-source leg (ADR-013) re-reads its package visibility.
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./scripts/review-leg.sh
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -41,9 +41,9 @@ The local build of 2026-11-20 used the git credentials of the operator. It does 
 
 ## Status
 
-Decided on 2026-11-28: option 2. [ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md) (Proposed) adds the private source path, and the entry sets `private: true`.
+Decided on 2026-11-28: option 2 for the fetch, without the private package. [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md) adds the private source path, and the entry sets `private: true`. The same day the owner amended the decision to "private repos, public images": the source stays private, and the image is published to the public namespaces with its public evidence, as every other image. The owner accepts that the binaries and the SBOM are public.
 
-The issue stays open until the first CI build of the entry passes. That needs the secret `PRIVATE_SOURCE_READ_TOKEN` and the three private packages. See [Set up the private source path](/operations/set-up-the-private-source-path--01a22453c3f7.md).
+The issue stays open until the first CI build of the entry passes. That needs the secret `PRIVATE_SOURCE_READ_TOKEN`, which was set on `Build-Actor` on 2026-11-29T00:00:14Z. See [Set up the private source path](/operations/set-up-the-private-source-path--01a22453c3f7.md).
 
 ## Related
 

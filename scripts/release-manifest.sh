@@ -12,7 +12,6 @@
 #
 # Required env: SERVICE LEG SHORT_SHA DATE_TAG GITHUB_REPOSITORY
 #               COSIGN_PRIVATE_KEY COSIGN_PASSWORD
-#               GH_TOKEN (a private-source image only: the package visibility)
 set -euo pipefail
 
 : "${SERVICE:?}" "${LEG:?}" "${SHORT_SHA:?}" "${DATE_TAG:?}" "${GITHUB_REPOSITORY:?}"
@@ -29,13 +28,7 @@ esac
 [[ "$VERSION" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]*$ ]] || { echo "::error::version '${VERSION}' of ${SERVICE} is not a valid tag" >&2; exit 1; }
 mapfile -t ARCHES < <(jq -r '.arches[]' <<<"$IMG")
 
-# A private-source image (ADR-013) lives in trusted-private/, and its lists are
-# pushed only while GHCR reports that package private.
-TRUSTED="ghcr.io/${GITHUB_REPOSITORY}/$(./scripts/private-source.sh namespace "$SERVICE" trusted)/${SERVICE}"
-PRIVATE=$(./scripts/private-source.sh is-private "$SERVICE")
-if [[ "$PRIVATE" == true ]]; then
-  ./scripts/private-source.sh visibility "$TRUSTED" || { echo "::error::refusing to push manifest lists into ${TRUSTED}" >&2; exit 1; }
-fi
+TRUSTED="ghcr.io/${GITHUB_REPOSITORY}/trusted/${SERVICE}"
 
 # Gate: every declared arch must be present in trusted/ before any list is made.
 MISSING=()
@@ -76,10 +69,6 @@ echo "Pass 1: sovereign keyed signature (tlog off)"
 cosign sign --yes --tlog-upload=false --key env://COSIGN_PRIVATE_KEY "$LIST_URI" >/dev/null
 echo "Pass 2: keyless OIDC signature (tlog on -> Rekor)"
 cosign sign --yes "$LIST_URI" >/dev/null
-if [[ "$PRIVATE" == true ]]; then
-  ./scripts/private-source.sh visibility "$TRUSTED" \
-    || { echo "::error::the package ${TRUSTED} is no longer private after the push. Make it private or delete the lists now." >&2; exit 1; }
-fi
 
 jq -n --arg svc "$SERVICE" --arg uri "$LIST_URI" --arg dig "$LIST_DIGEST" \
       --argjson tags "$(printf '%s\n' "${TAGS[@]}" | jq -R -s -c 'split("\n")|map(select(length>0))')" \

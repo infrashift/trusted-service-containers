@@ -473,9 +473,11 @@ Read the actual grype output **before** writing any exception.
 ## 12. The private source path (ADR-013), only when an image has a private source
 
 Skip this section until `versions.json` declares a source `private: true`.
-This repository is public. A private source needs a read-only credential for
-CI, and its images need GHCR packages that are private before the first push.
-The pipeline checks both and fails closed; it cannot create either one.
+This repository is public. A private source needs a read-only credential so
+that CI can fetch it. Nothing else changes: its images go to the public
+namespaces with the normal signatures and the public evidence, so there are no
+packages to create. The pipeline cannot create the credential, and the fetch
+fails closed without it.
 
 ### The read-only source credential
 
@@ -498,33 +500,7 @@ gh secret set PRIVATE_SOURCE_READ_TOKEN --repo "$SLUG" --env Build-Actor
 
 Only build.yml's "Fetch the private source" step reads it
 (`scripts/lint-workflows.sh` check 13). A pull request from a fork gets no
-secrets, so it cannot build a private image.
-
-### The private packages
-
-Each private image needs three packages: `development-private/<service>`,
-`quarantine-private/<service>` and `trusted-private/<service>`.
-`make -f Ops.mk check-private-packages` lists them. For each one:
-
-1. Create it with a placeholder that carries no source label, from your own
-   machine, with a token that has `write:packages`:
-
-   ```bash
-   echo placeholder | regctl artifact put \
-     --artifact-type application/vnd.infrashift.placeholder.v1 \
-     ghcr.io/infrashift/trusted-service-containers/<namespace>-private/<service>:placeholder
-   ```
-
-2. In the package settings, set the visibility to **Private** if it is not.
-3. In "Manage Actions access", add this repository with the role **Write**
-   (**Admin** on `development-private/<service>` if `cleanup-dev.yml` must
-   delete its pull request versions).
-
-Then confirm, with a `gh` login that can read the organization's packages:
-
-```bash
-make -f Ops.mk check-private-packages
-```
+secrets, so it cannot build a private source.
 
 ---
 
@@ -542,4 +518,4 @@ make -f Ops.mk check-private-packages
 - [ ] Three teams exist with repository access
 - [ ] `main` ruleset active, empty bypass list, three required contexts
 - [ ] `make -f Ops.mk validate` green
-- [ ] Only with a private source: `PRIVATE_SOURCE_READ_TOKEN` on `Build-Actor` (Contents read on the private repositories only); `make -f Ops.mk check-private-packages` green
+- [ ] Only with a private source: `PRIVATE_SOURCE_READ_TOKEN` on `Build-Actor` (Contents read on the private repositories only)

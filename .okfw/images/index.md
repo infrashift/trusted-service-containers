@@ -26,6 +26,8 @@
 * [prometheus](prometheus--01a183832e94.md) - The Prometheus monitoring server with promtool and the prebuilt web UI of the vendor, built from source onto ubi9-micro.
 * [prometheus-nats-exporter](prometheus-nats-exporter--01a183832f0f.md) - The Prometheus exporter for NATS monitoring endpoints, built from source onto ubi9-micro; PR #29 is the reason for the observe-is-not-a-pass rule.
 * [seaweedfs](seaweedfs--01a183832ee2.md) - The SeaweedFS object store with an S3 gateway, the replacement for MinIO, built from source onto ubi9-micro; it joined in observe mode.
+* [sshadowforge](sshadowforge--01a2246860da.md) - The application image of SSHadowForge: the gateway, projector, oneshots, probe, keytool and the two hooks, built first-party from a private pinned commit onto ubi9-micro with go1.27.
+* [sshadowforge-git](sshadowforge-git--01a2246860db.md) - The git image of SSHadowForge: sfd-gitd, sfd-dispatcher, the two hooks and the probe with git-core and openssh-clients, built first-party from a private pinned commit onto ubi9-minimal.
 * [traefik](traefik--01a183832cbc.md) - The traefik reverse proxy, mirrored from Docker Hardened Images with its DHI signature and attestations; trust class dhi.
 * [valkey](valkey--01a1df5f8878.md) - Valkey 9.1 compiled with TLS from a pinned commit on UBI; native kind (ADR-010), UID 1001, protected mode on, persistence configurable off.
 * [whoami](whoami--01a183832d61.md) - The traefik whoami echo server, a test backend, mirrored from Docker Hub on three platforms with no signature to verify; trust class none.

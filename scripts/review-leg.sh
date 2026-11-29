@@ -8,15 +8,9 @@
 # downgrading an image's verification require a CODEOWNERS-reviewed commit
 # rather than a workflow edit.
 #
-# A private-source leg (ADR-013) is decided from the checked-out versions.json
-# too, never from the evidence: its evidence is pulled by digest from the
-# private package, the package must be private NOW, and the verdict uploaded as
-# a workflow artifact is redacted (the full one is the attestation).
-#
 # Required env: LEG SERVICE VARIANT KIND [ARCH] HEAD_SHA PR_NUM
 #               BUILD_RUN_ID REVIEW_RUN_ID GITHUB_REPOSITORY
 #               COSIGN_PRIVATE_KEY COSIGN_PASSWORD
-#               GH_TOKEN (a private-source leg only: the package visibility)
 set -euo pipefail
 
 : "${LEG:?}" "${SERVICE:?}" "${VARIANT:?}" "${KIND:?}" "${HEAD_SHA:?}" "${GITHUB_REPOSITORY:?}"
@@ -29,29 +23,6 @@ check() { printf '  %-34s %s\n' "$1" "$2"; }
 
 CHECKS='{}'
 record() { CHECKS=$(jq -c --arg k "$1" --arg r "$2" --arg d "$3" '. + {($k): {result:$r, detail:$d}}' <<<"$CHECKS"); }
-
-# ===========================================================================
-# 0. Public or private source, from the checked-out versions.json (ADR-013).
-# ===========================================================================
-PRIVATE=$(./scripts/private-source.sh is-private "$SERVICE") || fail "the private declaration of ${SERVICE} does not validate"
-EXPECT_NS=development
-[[ "$KIND" == "mirror" ]] || EXPECT_NS=$(./scripts/private-source.sh namespace "$SERVICE" development)
-EXPECT_REPO="ghcr.io/${GITHUB_REPOSITORY}/${EXPECT_NS}/${SERVICE}"
-PACKAGE_VISIBILITY=not-checked
-if [[ "$PRIVATE" == true ]]; then
-  # Only the pointer may have crossed the public artifact. Anything else there
-  # means the private evidence was published; fail rather than review it.
-  EXTRA=$(find "$EV" -mindepth 1 ! -name private-evidence.json -printf '%f ' 2>/dev/null || true)
-  [[ -z "$EXTRA" ]] || fail "the public evidence artifact of a private leg holds ${EXTRA}; only private-evidence.json may be there"
-  ./scripts/private-source.sh visibility "$EXPECT_REPO" || fail "the package ${EXPECT_REPO} is not private"
-  PACKAGE_VISIBILITY=private
-  PRIVATE_EV=$(mktemp -d)
-  ./scripts/private-evidence.sh pull "$EV/private-evidence.json" "$EXPECT_REPO" "$PRIVATE_EV" \
-    || fail "could not pull the private evidence of ${LEG}"
-  EV="$PRIVATE_EV"
-elif [[ -e "$EV/private-evidence.json" ]]; then
-  fail "the evidence of ${LEG} is a private-evidence pointer, but versions.json does not declare its source private"
-fi
 
 # ===========================================================================
 # 1. Evidence integrity, BEFORE reading a single byte of its content.
@@ -95,11 +66,6 @@ ENFORCEMENT=$(jq -r '.enforcement' "$SUBJ")
 CONFIG_USER=$(jq -r '.config_user // ""' "$SUBJ")
 LABELS=$(jq -c '.labels // {}' "$SUBJ")
 PLATFORMS=$(jq -c '.platforms' "$SUBJ")
-
-# The repository follows from versions.json, not from the evidence: a private
-# source must sit in its -private package, and a public one may not.
-[[ "$DEST_REPO" == "$EXPECT_REPO" ]] \
-  || fail "evidence names ${DEST_REPO}, but versions.json puts ${SERVICE} in ${EXPECT_REPO}"
 
 # Live, independent re-resolve. This is the check the build actor cannot fake.
 LIVE_DIGEST=$(regctl manifest head --format '{{.GetDescriptor.Digest}}' "${DEST_REPO}:${DEST_TAG}") \
@@ -493,12 +459,10 @@ while read -r slug cve_file; do
     --argjson m "$(counts Medium)" --argjson l "$(counts Low)" \
     --argjson fc "$(fixable Critical)" --argjson fh "$(fixable High)" \
     --argjson pubkeys "$PUB_KEYS" \
-    --argjson priv "$PRIVATE" --arg pvis "$PACKAGE_VISIBILITY" \
     '{ track: $track, evaluated_at: $now,
        image: ({ key:$key, variant:$var, enforcement:$enf,
                  destination_repo:$drepo, destination_digest:$ddig,
-                 config_user:$cu, labels:$labels,
-                 private_source:$priv, package_visibility:$pvis }
+                 config_user:$cu, labels:$labels }
                + (if $ikr != "" then {keyring:$ikr} else {} end)),
        upstream: ({ trust_class:$tc, signature:$sig, verified_with:$vw,
                     keyring_pinned_sha256:$kp, keyring_fetched_sha256:$kf }
@@ -562,29 +526,16 @@ jq -n \
      checks: $checks,
      cve_policy: { result:$verdict, policy:"data.tsc.pdp.decision",
                    per_platform:$perplat, exceptions_applied:$waived },
-     verdict: $verdict, namespace: $ns }' > review-verdict-full.json
+     verdict: $verdict, namespace: $ns }' > review-verdict.json
+
+cosign sign-blob --yes --tlog-upload=false --key env://COSIGN_PRIVATE_KEY \
+  --output-signature review-verdict.json.sig review-verdict.json >/dev/null
 
 # Attached to the image so release.yml reads the verdict from a SIGNED
 # attestation, never from a mutable artifact.
 cosign attest --yes --tlog-upload=false --key env://COSIGN_PRIVATE_KEY \
   --type https://infrashift.io/attestation/review/v1 \
-  --predicate review-verdict-full.json "${DEST_REPO}@${LIVE_DIGEST}" >/dev/null
-
-# The workflow artifact of a public repository is public. A private leg uploads
-# a redacted verdict: outcome and counts, no CVE, package or hash (ADR-013).
-if [[ "$PRIVATE" == true ]]; then
-  ./scripts/private-source.sh visibility "$DEST_REPO" \
-    || fail "the package ${DEST_REPO} is no longer private after the review attestation"
-  ./scripts/private-evidence.sh redact review-verdict-full.json > review-verdict.json \
-    || fail "could not redact the verdict of ${LEG}"
-  rm -rf "$EV"
-else
-  cp review-verdict-full.json review-verdict.json
-fi
-rm -f review-verdict-full.json
-
-cosign sign-blob --yes --tlog-upload=false --key env://COSIGN_PRIVATE_KEY \
-  --output-signature review-verdict.json.sig review-verdict.json >/dev/null
+  --predicate review-verdict.json "${DEST_REPO}@${LIVE_DIGEST}" >/dev/null
 
 echo "verdict: ${LEG_VERDICT} namespace: ${LEG_NAMESPACE} for ${LEG}"
 [[ "$LEG_NAMESPACE" == "trusted" ]] || echo "::warning::${LEG} will be promoted to quarantine, not trusted (verdict ${LEG_VERDICT})"

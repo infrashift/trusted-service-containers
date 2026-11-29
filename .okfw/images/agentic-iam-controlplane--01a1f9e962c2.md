@@ -34,11 +34,11 @@ The pin is the release tag `v0.1.0`: the annotated tag object `5468de8b` points 
 
 ## Private source
 
-The source repository is private. The entry sets `sources.agentic-iam-controlplane.private: true`, so the image uses the private source path of [ADR-013](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md):
+The source repository is private. The entry sets `sources.agentic-iam-controlplane.private: true`, so the image uses the private source path of [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md):
 
 * CI fetches the commit with the read-only token in the private fetch step. `go.mod` requires no private module, so the build downloads its public modules as the other Go images do.
-* The image goes only to `development-private/`, `quarantine-private/` and `trusted-private/`. Pull it with `podman login ghcr.io` and a credential with `read:packages`.
-* The owner must do [Set up the private source path](/operations/set-up-the-private-source-path--01a22453c3f7.md) before CI can build it.
+* Only the fetch differs. The image goes to `development/`, `quarantine/` and `trusted/`, with the same signatures, attestations and public evidence (SBOM, scan, provenance, the full review verdict) as every other image. The binaries and the SBOM are public; the source is not. It is pulled anonymously.
+* CI needs the secret of [Set up the private source path](/operations/set-up-the-private-source-path--01a22453c3f7.md). It was set on `Build-Actor` on 2026-11-29T00:00:14Z.
 * `drift-upstream.sh` skips this source. A person bumps `commit` and `ref` together, in a reviewed pull request.
 
 ## Toolchain

@@ -46,7 +46,7 @@ The pipeline:
 * [ADR-009: A package build installs signed RPMs at pinned NEVRAs](/decisions/adr-009-a-package-build-installs-signed-rpms-at-pinned-nevras--01a1dd2247a6.md): the kind `package` for software that a vendor ships as signed RPMs. It answers P-TSC-4 for that software.
 * [ADR-010: Valkey and LiteLLM build on UBI as the kind native](/decisions/adr-010-valkey-and-litellm-build-on-ubi-as-the-kind-native--01a1dee688b9.md): the kind `native` builds on UBI from a pinned commit (Valkey, C) or a hash-locked wheel set (LiteLLM, Python). Accepted 2026-11-15.
 * [ADR-011: Ollama mirrors the DHI CUDA image in observe](/decisions/adr-011-ollama-mirrors-the-dhi-cuda-image-in-observe--01a1df4d8a41.md): the DHI CUDA image for the HALO NVIDIA GPU nodes, with its lag behind upstream, and a `native` CPU build as the exit path. Accepted 2026-11-15.
-* [ADR-013: A private source builds with a read-only credential into private packages](/decisions/adr-013-a-private-source-builds-with-a-read-only-credential-into-private-packages--01a22453c3f6.md): a first-party source in a private repository, fetched with a read-only token in one step, published only to private packages. Proposed 2026-11-28.
+* [ADR-013: A private source is fetched with a read-only credential](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md): a first-party source in a private repository, fetched with a read-only token in one step; its images are public like every other image. Accepted 2026-11-28, amended the same day to public images.
 
 Tools and signing:
 

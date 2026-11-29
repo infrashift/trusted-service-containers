@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
 # Exercise the private source path (ADR-013) against fixtures and stubs:
-#   private-source.sh   classify / is-private / namespace / visibility / packages
+#   private-source.sh   classify / is-private
 #   fetch-private.sh    refuses a public source and a missing credential
 #   build-leg.sh        refuses a private leg that holds the credential, and one
-#                       whose private fetch did not run
-#   review-leg.sh       refuses public evidence for a private leg, and a pointer
-#                       for a public one
-#   private-evidence.sh push/pull round trip, a foreign repository, an unsafe
-#                       archive, and a redaction that leaves no CVE behind
-# Nothing here contacts a network or a registry: GHCR is a stub `gh`, the
-# registry is an ocidir:// layout.
+#                       whose private fetch did not run; a private leg builds
+#                       into the public development/ namespace
+#   lint-workflows.sh   check 13: the credential is in the fetch step only
+#   the tree            no script, workflow or policy routes an image to a
+#                       -private namespace any more
+# Nothing here contacts a network or a registry.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -37,6 +36,7 @@ REASON="An infrashift service with no vendor image, so no vendor binary exists t
 W="$TMP/w"
 mkdir -p "$W/scripts" "$W/.github/pdp/public-keys"
 cp "$ROOT"/scripts/*.sh "$W/scripts/"
+cp -r "$ROOT"/.github/workflows "$W/.github/"
 cat > "$W/versions.json" <<EOF
 {
   "schemaVersion": 2,
@@ -78,16 +78,11 @@ EOF
 cd "$W"
 PS=./scripts/private-source.sh
 
-# --- classify / is-private / namespace ---------------------------------------
+# --- classify / is-private ---------------------------------------------------
 [[ "$($PS is-private pubimg)" == false ]]  || fail "a public source classified private"
 [[ "$($PS is-private mir)" == false ]]     || fail "a mirror classified private"
 [[ "$($PS is-private privimg)" == true ]]  || fail "a private source classified public"
 [[ "$($PS classify modsimg | jq -c '.modules')" == '["github.com/infrashift/acp"]' ]] || fail "privateGoModules not classified"
-for ns in development quarantine trusted; do
-  [[ "$($PS namespace pubimg "$ns")" == "$ns" ]]          || fail "public ${ns} namespace"
-  [[ "$($PS namespace privimg "$ns")" == "${ns}-private" ]] || fail "private ${ns} namespace"
-done
-expect_fail "namespace outside the set" "not development, quarantine or trusted" $PS namespace privimg release
 expect_fail "string flag"            "not a boolean"                          $PS is-private strimg
 expect_fail "vendor url"             "not a repository under https://github.com/infrashift/" $PS is-private vendimg
 expect_fail "modules, public source" "not private: true"                      $PS is-private modspubimg
@@ -95,38 +90,6 @@ expect_fail "foreign module"         "is not a module under github.com/infrashif
 expect_fail "repo-keyed private"     "not repos"                              $PS is-private keyedimg
 expect_fail "native kind"            "only kind build has the private fetch"  $PS is-private natimg
 expect_fail "unknown image"          "no image entry"                         $PS is-private nope
-
-# --- visibility, against a stub gh -------------------------------------------
-mkdir -p "$TMP/bin"
-cat > "$TMP/bin/gh" <<'EOF'
-#!/usr/bin/env bash
-# $2 is the API path. STUB_VIS is the visibility to report; "error" exits 1.
-printf '%s\n' "$2" >> "$GH_LOG"
-case "${STUB_VIS}" in
-  error) echo "gh: Not Found (HTTP 404)" >&2; exit 1 ;;
-  *) echo "$STUB_VIS" ;;
-esac
-EOF
-chmod +x "$TMP/bin/gh"
-export GH_LOG="$TMP/gh.log"
-REPO=ghcr.io/infrashift/trusted-service-containers/development-private/privimg
-STUB_VIS=private PATH="$TMP/bin:$PATH" expect_ok "visibility private" $PS visibility "$REPO"
-grep -qx 'orgs/infrashift/packages/container/trusted-service-containers%2Fdevelopment-private%2Fprivimg' "$GH_LOG" \
-  || fail "visibility asked the wrong API path: $(tail -1 "$GH_LOG")"
-for v in public internal "" PRIVATE; do
-  STUB_VIS="$v" PATH="$TMP/bin:$PATH" expect_fail "visibility '${v}'" "not 'private'" $PS visibility "$REPO"
-done
-STUB_VIS=error PATH="$TMP/bin:$PATH" expect_fail "visibility API error" "cannot read the visibility" $PS visibility "$REPO"
-STUB_VIS=private PATH="$TMP/bin:$PATH" expect_fail "public namespace" "not under a -private namespace" \
-  $PS visibility ghcr.io/infrashift/trusted-service-containers/development/privimg
-STUB_VIS=private PATH="$TMP/bin:$PATH" expect_fail "foreign registry" "not a GHCR repository" \
-  $PS visibility docker.io/infrashift/trusted-service-containers/development-private/privimg
-
-# packages: drop the fixture images that fail to classify on purpose.
-jq 'del(.images.strimg, .images.vendimg, .images.modspubimg, .images.badmodimg, .images.keyedimg, .images.natimg)' versions.json > "$TMP/v2.json"
-[[ "$($PS packages "$TMP/v2.json" | wc -l)" -eq 6 ]] || fail "packages: expected 3 namespaces x 2 private images"
-STUB_VIS=private PATH="$TMP/bin:$PATH" expect_ok "packages --check, all private" $PS packages --check "$TMP/v2.json"
-STUB_VIS=public PATH="$TMP/bin:$PATH" expect_fail "packages --check, public" "NOT-READY" $PS packages --check "$TMP/v2.json"
 
 # --- fetch-private.sh refuses before it contacts anything --------------------
 expect_fail "fetch, public source" "not declared private" ./scripts/fetch-private.sh pubimg
@@ -141,68 +104,47 @@ expect_fail "build with a git config override" "holds a git credential" \
   env "${LEGENV[@]}" GIT_CONFIG_COUNT=1 ./scripts/build-leg.sh
 expect_fail "build without the private fetch" "private fetch step did not run" \
   env "${LEGENV[@]}" ./scripts/build-leg.sh
-[[ -d evidence-private && ! -e evidence/private-evidence.json ]] || fail "a private build did not keep its evidence out of evidence/"
+# A private source changes the fetch only: the leg builds into the public
+# development/ namespace, with the evidence in the public evidence/ directory.
+grep -q 'builds into ghcr.io/infrashift/trusted-service-containers/development/privimg$' "$TMP/cmd.out" \
+  || { cat "$TMP/cmd.out" >&2; fail "a private leg does not build into the public development/ namespace"; }
+[[ -d evidence && ! -e evidence-private ]] || fail "a private build did not use the public evidence/ directory"
 mkdir -p src/.meta
 echo "{\"commit\": \"$(printf '2%.0s' {1..40})\", \"modules\": []}" > src/.meta/privimg.private-fetch
 expect_fail "build, marker of another commit" "versions.json pins" env "${LEGENV[@]}" ./scripts/build-leg.sh
 rm -rf src evidence evidence-private
 
-# --- review-leg.sh: private evidence only through the private package --------
-RVENV=(SERVICE=privimg LEG=privimg-runtime VARIANT=runtime KIND=build ARCH=amd64 HEAD_SHA="$C" GITHUB_REPOSITORY=infrashift/trusted-service-containers)
-mkdir -p evidence && echo '{}' > evidence/subject.json && echo '{}' > evidence/private-evidence.json
-expect_fail "review, public evidence of a private leg" "only private-evidence.json may be there" \
-  env "${RVENV[@]}" ./scripts/review-leg.sh
-rm -rf evidence; mkdir -p evidence && echo '{}' > evidence/private-evidence.json
-expect_fail "review, pointer for a public leg" "does not declare its source private" \
-  env "${RVENV[@]/SERVICE=privimg/SERVICE=pubimg}" ./scripts/review-leg.sh
-STUB_VIS=public PATH="$TMP/bin:$PATH" expect_fail "review, package not private" "not 'private'" \
-  env "${RVENV[@]}" ./scripts/review-leg.sh
-rm -rf evidence
+# --- lint-workflows.sh check 13: the credential stays in the fetch step -----
+expect_ok "lint-workflows, the real workflows" ./scripts/lint-workflows.sh
+grep -q 'private source credential in one step only *OK' "$TMP/cmd.out" || fail "lint-workflows did not run check 13"
+cp -r .github/workflows "$TMP/wf.orig"
+mutate() {  # mutate <python expression over s>: edit build.yml in place
+  python3 -c 'import sys; p=".github/workflows/build.yml"; s=open(p).read(); n=eval(sys.argv[1]); assert n != s, "no change"; open(p,"w").write(n)' "$1"
+}
+restore() { rm -rf .github/workflows; cp -r "$TMP/wf.orig" .github/workflows; }
+# The credential added to the build step, which runs the source's smoke tests.
+mutate 's.replace("          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}\n        run: ./scripts/build-leg.sh", "          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}\n          PRIVATE_SOURCE_READ_TOKEN: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}\n        run: ./scripts/build-leg.sh")'
+expect_fail "lint-workflows, credential in the build step" "expected exactly one step" ./scripts/lint-workflows.sh
+restore
+# The fetch step without its guard runs for a public source too.
+mutate 's.replace("        if: steps.source.outputs.private == \x27true\x27\n", "")'
+expect_fail "lint-workflows, unguarded fetch step" "must run only when" ./scripts/lint-workflows.sh
+restore
+# The fetch step runs more than the fetch script.
+mutate 's.replace("run: ./scripts/fetch-private.sh \"$SERVICE\"", "run: ./scripts/fetch-private.sh \"$SERVICE\" && ./scripts/build-leg.sh")'
+expect_fail "lint-workflows, fetch step runs more" "must run only ./scripts/fetch-private.sh" ./scripts/lint-workflows.sh
+restore
 
-# --- private-evidence.sh ------------------------------------------------------
-PE=./scripts/private-evidence.sh
-mkdir -p "$TMP/ev"
-echo '{"subject": 1}' > "$TMP/ev/subject.json"; echo sig > "$TMP/ev/subject.json.sig"
-expect_ok "evidence push" sh -c "$PE push '$TMP/ev' 'ocidir://$TMP/reg' pr-1-v0.1.0-amd64-evidence > '$TMP/ptr.json'"
-[[ "$(jq -r '.files | join(",")' "$TMP/ptr.json")" == "subject.json,subject.json.sig" ]] || fail "evidence pointer lists the wrong files"
-expect_ok "evidence pull" $PE pull "$TMP/ptr.json" "ocidir://$TMP/reg" "$TMP/out"
-cmp -s "$TMP/ev/subject.json" "$TMP/out/subject.json" || fail "evidence round trip changed subject.json"
-expect_fail "evidence pull, foreign repository" "this leg's private package is" \
-  $PE pull "$TMP/ptr.json" "ocidir://$TMP/other" "$TMP/out2"
-jq '.digest = "sha256:zz"' "$TMP/ptr.json" > "$TMP/ptr-bad.json"
-expect_fail "evidence pull, malformed digest" "malformed digest" $PE pull "$TMP/ptr-bad.json" "ocidir://$TMP/reg" "$TMP/out3"
-# An archive with a path entry, pushed with the right artifact type.
-mkdir -p "$TMP/evil/sub" && echo x > "$TMP/evil/sub/x.json"
-tar -C "$TMP/evil" -czf "$TMP/evil.tar.gz" sub/x.json
-regctl artifact put --artifact-type application/vnd.infrashift.evidence.v1 \
-  --file "$TMP/evil.tar.gz" --file-media-type application/vnd.infrashift.evidence.v1.tar+gzip \
-  "ocidir://$TMP/reg:evil" >/dev/null
-jq --arg d "$(regctl manifest head --format '{{.GetDescriptor.Digest}}' "ocidir://$TMP/reg:evil")" '.digest = $d' "$TMP/ptr.json" > "$TMP/ptr-evil.json"
-expect_fail "evidence pull, unsafe archive" "non-regular entry|not a plain name" \
-  $PE pull "$TMP/ptr-evil.json" "ocidir://$TMP/reg" "$TMP/out4"
-[[ ! -e "$TMP/out4/sub" ]] || fail "an unsafe archive was unpacked"
-
-# The redaction keeps outcome and counts, and no identifier of a finding.
-jq -n '{
-  metadata: {buildRunId: "7"}, verdict: "PASS", namespace: "quarantine",
-  subject: {leg: "privimg-runtime", service: "privimg", variant: "runtime", kind: "build", trustClass: "internal",
-            enforcement: "observe", repository: "r", tag: "t", digest: "d", platforms: [{child_digest: "x"}], provenanceMode: "first-party"},
-  checks: {upstream_verification: {result: "Verified", detail: "secret detail"}},
-  cve_policy: {result: "PASS", exceptions_applied: [{id: "CVE-2026-0001", package: "golang.org/x/net"}],
-    per_platform: {"linux-amd64": {allow: true, namespace: "quarantine", counts: {blocking: 1, waived: 1, recorded: 2},
-      violations: [{code: "CVE_BLOCKING", message: "CVE-2026-0002 in golang.org/x/net", remediation_hint: "bump x/net"}],
-      warnings: [{code: "W", message: "CVE-2026-0003"}], findings: [{id: "CVE-2026-0004"}],
-      observations: [{code: "FIRST_PARTY_BUILD", from_source_sha256: "abc"}]}}}}' > "$TMP/verdict.json"
-$PE redact "$TMP/verdict.json" > "$TMP/redacted.json" || fail "redact failed"
-if grep -qE 'CVE-|golang\.org|secret detail|abc|bump' "$TMP/redacted.json"; then
-  fail "the redacted verdict still names a finding: $(cat "$TMP/redacted.json")"
+# --- no -private namespace is left anywhere --------------------------------
+# The first design routed a private-source image to development-private/,
+# quarantine-private/ and trusted-private/. The owner chose public images
+# (ADR-013, amended 2026-11-28): no script, workflow or policy names them.
+if HITS=$(grep -rnE '(development|quarantine|trusted)-private' "$ROOT/scripts" "$ROOT/.github" "$ROOT/Ops.mk" \
+            | grep -v '^'"$ROOT"'/scripts/test-private-source\.sh:' \
+            | grep -v '^'"$ROOT"'/\.github/pdp/policies_test\.rego:'); then
+  echo "$HITS" >&2
+  fail "a script, workflow or policy still names a -private namespace"
 fi
-jq -e '.metadata.buildRunId == "7" and .verdict == "PASS" and .namespace == "quarantine"
-       and .subject.private == true and .subject.leg == "privimg-runtime"
-       and .cve_policy.per_platform["linux-amd64"].counts.blocking == 1
-       and .cve_policy.per_platform["linux-amd64"].violations[0].code == "CVE_BLOCKING"' "$TMP/redacted.json" >/dev/null \
-  || fail "the redacted verdict lost the outcome, the counts or the build run id"
-echo '{"not": "a verdict"}' > "$TMP/nv.json"
-expect_fail "redact a non-verdict" "not a review verdict" $PE redact "$TMP/nv.json"
+[[ ! -e "$ROOT/scripts/private-evidence.sh" ]] || fail "scripts/private-evidence.sh is back"
 
-echo "OK: the private source path refuses a malformed declaration, a public or unreadable package, a missing or leaked credential and public evidence; its evidence round-trips by digest and its public verdict names no finding"
+echo "OK: the private source path refuses a malformed declaration and a missing or leaked credential, keeps the credential in the fetch step only, and publishes to the public namespaces"

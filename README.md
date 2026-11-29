@@ -50,7 +50,9 @@ pinned source **commit** onto our own `ubi9-micro`.
 | `daprd` `dapr-placement` `dapr-scheduler` | `github.com/dapr/dapr` | `v1.18.z`, lockstep |
 | `keto-cue` (first-party) | `github.com/infrashift/keto-cue` | pinned commit; no release tags yet |
 | `chit` (first-party: `chitd` + `chit-reconcile`) | `github.com/infrashift/chit` | pinned commit; no release tags yet |
-| `agentic-iam-controlplane` (first-party: `control-plane` + `acp-deploy`, `ssh-bastion`, `acpctl`; go1.27) | `github.com/infrashift/agentic-iam-controlplane` (private, ADR-013: `-private` namespaces only) | `v0.1.0` |
+| `agentic-iam-controlplane` (first-party: `control-plane` + `acp-deploy`, `ssh-bastion`, `acpctl`; go1.27) | `github.com/infrashift/agentic-iam-controlplane` (private source, ADR-013; public images) | `v0.1.0` |
+| `sshadowforge` (first-party: `sfd-gateway` + projector, migrate, streams, init, probe, keytool, hooks; go1.27) | `github.com/infrashift/sshadowforge` (private source, ADR-013; public images) | pinned commit; no release tags yet |
+| `sshadowforge-git` (first-party: `sfd-gitd` + dispatcher, hooks, probe; `git-core`, `openssh-clients` on ubi9-minimal) | `github.com/infrashift/sshadowforge` (private) | same pin as `sshadowforge` |
 
 Our own `github.com/infrashift/*` services build on the same track, but no
 vendor binary exists to cross-check them against. Their entries declare
@@ -131,27 +133,12 @@ regctl artifact list ghcr.io/infrashift/trusted-service-containers/trusted/traef
 
 ### Images built from a private source
 
-An image whose source repository is private (`sources.<name>.private` in
-`versions.json`, ADR-013) is never published to the public packages above. It
-lives under the `-private` namespaces, in packages that the pipeline checks are
-private before and after every push:
-
-```
-ghcr.io/infrashift/trusted-service-containers/trusted-private/<service>:<tag>
-ghcr.io/infrashift/trusted-service-containers/quarantine-private/<service>:<tag>-<shortsha>-<arch>
-```
-
-Pulling one needs a GitHub credential with `read:packages` and access to the
-package. Log in first:
-
-```bash
-echo "$GHCR_READ_TOKEN" | podman login ghcr.io -u <github-user> --password-stdin
-# or: docker login ghcr.io -u <github-user> --password-stdin
-```
-
-Verify it with the keyed attestations exactly as above. Its keyless Rekor entry
-is a plain signature, not the release attestation: the public log records that
-the release workflow signed the digest, and nothing about the image.
+A few first-party sources live in private repositories
+(`sources.<name>.private` in `versions.json`, ADR-013). CI fetches them with a
+read-only credential in one step of its own; nothing else changes. Their images
+are published to the same public namespaces, pulled anonymously, and verified
+exactly as above, with the same keyed and keyless (Rekor) attestations and the
+same public evidence. The binaries and the SBOM are public; the source is not.
 
 ### `quarantine/` is a documented state, not a bin
 

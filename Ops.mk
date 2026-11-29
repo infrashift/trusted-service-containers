@@ -64,7 +64,6 @@ help:
 	echo "  check-locks           native python locks against their sha256 pins and hash-only format"
 	echo "  check-wiki            okfw schema + OKF format + no dangling links in .okfw/"
 	echo "  test-scripts          drift-upstream.sh, propose-drift.sh, provenance-mode.sh, the release Gate step, the review/release summaries and the private source path against fixtures and stubs"
-	echo "  check-private-packages  every GHCR package a private-source image needs exists and is private (needs gh auth; ADR-013)"
 	echo "  policy-test           opa check --strict, opa fmt, opa test --threshold 85"
 	echo "  repo-gate             evaluate data.tsc.pdp.repo_decision against this tree"
 	echo "  verify-pins           re-resolve every upstream, base, crosscheck and package pin"
@@ -208,13 +207,6 @@ policy-test:
 .PHONY: repo-gate
 repo-gate:
 	./scripts/repo-gate.sh
-
-.PHONY: check-private-packages
-check-private-packages:
-	# ADR-013. Read-only: asks GHCR for the visibility of each package that a
-	# private-source image needs. Run it after the one-time owner set-up, and
-	# before the first pull request that builds a private image.
-	./scripts/private-source.sh packages --check
 
 .PHONY: verify-pins
 verify-pins: verify-mirror-pins verify-build-pins verify-package-pins

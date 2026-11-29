@@ -14,7 +14,7 @@
 * [Re-pin a toolchain](re-pin-a-toolchain--01a18383da2e.md) - Move a Go toolchain pin to the current patch release, record goVersion, and rebuild every image that compiles with it.
 * [Read the review comment before you merge an image PR](read-the-review-comment-before-you-merge-an-image-pr--01a18383daeb.md) - How to read the review comment before you merge an image PR: merge only when Blocking is 0 or the PR explains quarantine.
 * [Run the checks locally](run-the-checks-locally--01a18383da08.md) - Run make -f Ops.mk validate, the repo gate and the policy tests on your machine before you open a pull request.
-* [Set up the private source path](set-up-the-private-source-path--01a22453c3f7.md) - The one-time owner steps before the first image from a private source builds: the read-only token on Build-Actor, three private GHCR packages per image, and the checks.
 * [Set up a new repository from scratch](set-up-a-new-repository-from-scratch--01a18383db12.md) - A pointer to SETUP-ENVIRONMENTS.md: its twelve sections, from the preconditions to the first run, with the purpose of each section.
+* [Set up the private source path](set-up-the-private-source-path--01a22453c3f7.md) - The one-time owner step before the first image from a private source builds: the read-only token on Build-Actor; the image then publishes like every other image.
 * [Waive a CVE](waive-a-cve--01a18383da9f.md) - How to add a waiver after no newer in-track release clears a finding, with a wiki issue as its ticket.
 

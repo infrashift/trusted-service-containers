@@ -59,7 +59,9 @@ The enforcement column shows a state that can change. See `versions.json` for th
 | [seaweedfs](/images/seaweedfs--01a183832ee2.md) | build | `internal` | `observe` | Storage |
 | [keto-cue](/images/keto-cue--01a1dbce4e47.md) | build, first-party | `internal` | `observe` (2026-11-14) | infrashift |
 | [chit](/images/chit--01a1dbd53dc3.md) | build, first-party | `internal` | `observe` (2026-11-14) | infrashift |
-| [agentic-iam-controlplane](/images/agentic-iam-controlplane--01a1f9e962c2.md) | build, first-party | `internal` | `observe` (2026-11-20) | infrashift |
+| [agentic-iam-controlplane](/images/agentic-iam-controlplane--01a1f9e962c2.md) | build, first-party, private source | `internal` | `observe` (2026-11-20) | infrashift |
+| [sshadowforge](/images/sshadowforge--01a2246860da.md) | build, first-party, private source | `internal` | `observe` (2026-11-28) | infrashift |
+| [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md) | build, first-party, private source | `internal` | `observe` (2026-11-28) | infrashift |
 | [postgresql17](/images/postgresql17--01a1dd2247ba.md) | package (ADR-009) | `internal` | `enforce` (2026-11-14) | Database |
 | [valkey](/images/valkey--01a1df5f8878.md) | native, `c` (ADR-010) | `internal` | `observe` (2026-11-15) | Cache and state store |
 | [litellm](/images/litellm--01a1df710394.md) | native, `python` (ADR-010) | `internal` | `observe` (2026-11-15) | Model gateway |

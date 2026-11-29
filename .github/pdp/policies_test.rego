@@ -27,7 +27,6 @@ base_mirror := {
 	"image": {
 		"key": "nexus3", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/nexus3",
-		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "nexus", "labels": {},
 	},
 	"upstream": {
@@ -56,7 +55,6 @@ base_build := {
 	"image": {
 		"key": "kratos", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/kratos",
-		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "1001",
 		"labels": {
 			"org.opencontainers.image.source": "https://github.com/ory/kratos",
@@ -1483,7 +1481,6 @@ base_package := {
 	"image": {
 		"key": "postgresql17", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/postgresql17",
-		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "26",
 		"labels": {
 			"org.opencontainers.image.source": PG_URL,
@@ -1977,7 +1974,6 @@ base_native := {
 	"image": {
 		"key": "valkey", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/valkey",
-		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "1001",
 		"labels": {
 			"org.opencontainers.image.source": VK_URL,
@@ -2402,7 +2398,6 @@ base_native_python := {
 	"image": {
 		"key": "litellm", "variant": "runtime", "enforcement": "enforce",
 		"destination_repo": "ghcr.io/infrashift/trusted-service-containers/development/litellm",
-		"private_source": false, "package_visibility": "not-checked",
 		"destination_digest": D, "config_user": "1001",
 		"labels": {
 			"org.opencontainers.image.source": LL_URL,
@@ -2768,75 +2763,42 @@ test_register_krb5_waiver_expires if {
 # ===========================================================================
 # The private source path (ADR-013)
 #
-# The review actor states, for every leg, whether versions.json declares the
-# source private and what GHCR reports as the package visibility. A private
-# image goes only to a -private namespace and only into a private package; a
-# public image never goes there.
+# A private source changes only how CI fetches it. Its image is published like
+# every other image: to development/, then trusted/ or quarantine/. The leg
+# gate does not know whether a source is private, and no -private namespace
+# exists.
 # ===========================================================================
 
-PRIVATE_DEV := "ghcr.io/infrashift/trusted-service-containers/development-private/keto-cue"
+PRIVATE_SOURCE_DEV := "ghcr.io/infrashift/trusted-service-containers/development/sshadowforge"
 
-base_private := patch(base_first_party, [
-	{"op": "replace", "path": "/image/private_source", "value": true},
-	{"op": "replace", "path": "/image/package_visibility", "value": "private"},
-	{"op": "replace", "path": "/image/destination_repo", "value": PRIVATE_DEV},
+base_private_source := patch(base_first_party, [
+	{"op": "replace", "path": "/image/key", "value": "sshadowforge"},
+	{"op": "replace", "path": "/image/destination_repo", "value": PRIVATE_SOURCE_DEV},
+	{"op": "replace", "path": "/image/labels/org.opencontainers.image.source", "value": "https://github.com/infrashift/sshadowforge"},
+	{"op": "replace", "path": "/build/first_party/source_url", "value": "https://github.com/infrashift/sshadowforge"},
+	{"op": "replace", "path": "/build/first_party/built_source_url", "value": "https://github.com/infrashift/sshadowforge"},
 ])
 
-# The baseline must pass, or every negative test below is vacuous.
-test_base_private_allows if {
-	d := pdp.decision with input as base_private
+# An image from a private source in the public development namespace passes
+# and is promoted to the public trusted namespace, as any first-party image.
+test_private_source_image_publishes_to_the_public_namespaces if {
+	d := pdp.decision with input as base_private_source
 	d.allow
 	d.namespace == "trusted"
+	not "DESTINATION_NAMESPACE_INVALID" in codes(d)
 }
 
-test_private_flag_absent_or_malformed_denies if {
-	every op in [
-		{"op": "remove", "path": "/image/private_source"},
-		{"op": "replace", "path": "/image/private_source", "value": "true"},
-		{"op": "replace", "path": "/image/private_source", "value": null},
-	] {
-		d := pdp.decision with input as patch(base_private, [op])
-		not d.allow
-		"PRIVATE_SOURCE_FLAG_INVALID" in codes(d)
-	}
-}
-
-test_private_source_in_public_namespace_denies if {
+# The private namespaces of the first design are gone: nothing may go there.
+test_private_namespaces_deny if {
 	every dest in [
-		"ghcr.io/infrashift/trusted-service-containers/development/keto-cue",
-		"ghcr.io/infrashift/trusted-service-containers/trusted/keto-cue",
-		"ghcr.io/infrashift/trusted-service-containers/quarantine/keto-cue",
-		"ghcr.io/infrashift/trusted-service-containers/development-private-evil/keto-cue",
+		"ghcr.io/infrashift/trusted-service-containers/development-private/sshadowforge",
+		"ghcr.io/infrashift/trusted-service-containers/quarantine-private/sshadowforge",
+		"ghcr.io/infrashift/trusted-service-containers/trusted-private/sshadowforge",
 	] {
-		d := pdp.decision with input as patch(base_private, [{"op": "replace", "path": "/image/destination_repo", "value": dest}])
+		d := pdp.decision with input as patch(base_private_source, [{"op": "replace", "path": "/image/destination_repo", "value": dest}])
 		not d.allow
-		"PRIVATE_SOURCE_PUBLIC_DESTINATION" in codes(d)
+		"DESTINATION_NAMESPACE_INVALID" in codes(d)
 	}
-}
-
-test_private_package_not_private_denies if {
-	every op in [
-		{"op": "replace", "path": "/image/package_visibility", "value": "public"},
-		{"op": "replace", "path": "/image/package_visibility", "value": "internal"},
-		{"op": "replace", "path": "/image/package_visibility", "value": "not-checked"},
-		{"op": "remove", "path": "/image/package_visibility"},
-	] {
-		d := pdp.decision with input as patch(base_private, [op])
-		not d.allow
-		"PRIVATE_PACKAGE_NOT_PRIVATE" in codes(d)
-	}
-}
-
-test_public_source_in_private_namespace_denies if {
-	d := pdp.decision with input as patch(base_build, [{"op": "replace", "path": "/image/destination_repo", "value": "ghcr.io/infrashift/trusted-service-containers/trusted-private/kratos"}])
-	not d.allow
-	"PUBLIC_SOURCE_PRIVATE_DESTINATION" in codes(d)
-}
-
-# A public leg is not asked about its package: the visibility is not checked.
-test_public_source_needs_no_visibility if {
-	d := pdp.decision with input as patch(base_build, [{"op": "remove", "path": "/image/package_visibility"}])
-	d.allow
 }
 
 # --- the repo gate -----------------------------------------------------------

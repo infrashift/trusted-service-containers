@@ -132,29 +132,6 @@ verdict "$TMP/deep/verdicts/review-a/nested/review-verdict.json" a PASS trusted 
 review_case deep
 [[ "$STATE" == failure ]] || fail "deep: a verdict below verdicts/<artifact>/ was counted"
 
-# 4. A private leg (ADR-013) uploads a redacted verdict. The report still shows
-#    its outcome and counts, and names no finding, package or waiver.
-mkdir -p "$TMP/private/verdicts"
-jq -n '{
-  verdict: "PASS", namespace: "quarantine",
-  subject: {leg: "acp-runtime", service: "acp", variant: "runtime", kind: "build", trustClass: "internal"},
-  cve_policy: {exceptions_applied: [{id: "CVE-2026-0001", severity: "High", package: "golang.org/x/net",
-                                     waiver_id: "EXC-1", waiver_expires: "2026-12-31", waiver_owner: "o"}],
-    per_platform: {"linux/amd64": {counts: {blocking: 1, waived: 1, recorded: 3},
-      violations: [{code: "CVE_BLOCKING", message: "CVE-2026-0002 in golang.org/x/net", remediation_hint: "bump golang.org/x/net"}],
-      observations: [{code: "FIRST_PARTY_BUILD", from_source_sha256: "abcdef0123456789", source_url: "https://github.com/infrashift/acp"}]}}}}' \
-  > "$TMP/private/full.json"
-"${HERE}/private-evidence.sh" redact "$TMP/private/full.json" > "$TMP/private/verdicts/review-verdict.json" \
-  || fail "private: redact failed"
-review_case private
-[[ "$STATE" == success ]] || fail "private: a redacted observe PASS gave state '${STATE}', want success"
-grep -q '`acp-runtime`' "$REPORT" || fail "private: the leg is missing from the report"
-grep -q 'PASS (observe)' "$REPORT" || fail "private: the observe outcome is missing from the report"
-grep -q 'CVE_BLOCKING' "$REPORT" || fail "private: the violation code is missing from the report"
-if grep -qE 'CVE-2026|golang\.org|abcdef|EXC-1' "$REPORT"; then
-  fail "private: the public report names a finding of a private image"
-fi
-
 # --- release.yml Report -----------------------------------------------------
 # result <file> <leg> <namespace>
 result() {

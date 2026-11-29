@@ -10,7 +10,7 @@ tags:
   - "signing"
 created: "2026-11-28T16:45:00-06:00"
 timestamp: "2026-11-28T16:45:00-06:00"
-description: "Proposed: a source marked private is fetched in one CI step with a read-only token, its images go only to -private GHCR packages that the pipeline checks are private, its evidence stays in those packages, and its Rekor entry is a plain signature."
+description: "Accepted: a source marked private is fetched in one CI step with a read-only token, its images go only to -private GHCR packages that the pipeline checks are private, its evidence stays in those packages, and its Rekor entry is a plain signature."
 status: "draft"
 generated:
   by: "claude-code/opus-5-5"
@@ -27,7 +27,7 @@ sources:
 
 ADR-013 adds a second path for a build entry whose source repository is private. The public path does not change.
 
-**Status:** Proposed, 2026-11-28. The owner and `@infrashift/security-admins` review it in the pull request that adds it.
+**Status:** Accepted, 2026-11-28, by the owner (who approved the merge of #70). The separate review of `infrashift/security-admins` was not recorded.
 
 ## Context
 

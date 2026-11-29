@@ -9,17 +9,17 @@ tags:
   - "first-party"
   - "private-source"
 created: "2026-11-28T17:10:00-06:00"
-timestamp: "2026-11-28T17:10:00-06:00"
+timestamp: "2026-11-29T08:00:00-06:00"
 description: "The application image of SSHadowForge: the gateway, projector, oneshots, probe, keytool and the two hooks, built first-party from a private pinned commit onto ubi9-micro with go1.27."
 status: "draft"
 generated:
   by: "claude-code/opus-5-5"
-  at: "2026-11-28T17:10:00-06:00"
+  at: "2026-11-29T08:00:00-06:00"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/versions.json"
 sources:
   - resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/sshadowforge.Containerfile"
     title: "sshadowforge.Containerfile"
-  - resource: "https://github.com/infrashift/sshadowforge/blob/cbaab9ae7ed67f3596b1ae53b6ecc647618b8333/Containerfile"
+  - resource: "https://github.com/infrashift/sshadowforge/blob/34000258f2242b0a1d1165cb619f724f99357ba6/Containerfile"
     title: "sshadowforge Containerfile"
 ---
 
@@ -31,11 +31,11 @@ sshadowforge is the application image of SSHadowForge, the event-sourced Git for
 
 Build track. We compile nine binaries from the pinned `sources.sshadowforge` commit onto our `ubi9-micro` base, with `Containerfiles/sshadowforge.Containerfile`. See [Build track](/architecture/build-track--01a18382f2d2.md).
 
-SSHadowForge publishes no release tags. Thus `sources.sshadowforge.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. The pin is `cbaab9ae`, the head of its `main` on 2026-11-28. The first pin was `883c3c75`. Its `go.mod` required `github.com/klauspost/compress` v1.18.5, which had a fixable High. `cbaab9ae` moves that module to v1.20.4. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
+SSHadowForge publishes no release tags. Thus `sources.sshadowforge.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. The pin is `34000258`, the head of its `main` on 2026-11-29. The previous pin was `cbaab9ae`. `34000258` changes no Go source of the forge. Its `go.mod` moves the private module to `agentic-iam-controlplane` v0.1.1, and the forge does not import the package that v0.1.1 changes. The first pin was `883c3c75`. Its `go.mod` required `github.com/klauspost/compress` v1.18.5, which had a fixable High. `cbaab9ae` moves that module to v1.20.4. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
 
 ## Private source
 
-The source repository is private, and `go.mod` requires the private module `github.com/infrashift/agentic-iam-controlplane` v0.1.0. The source sets `private: true` and lists that module in `privateGoModules`. See [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md).
+The source repository is private, and `go.mod` requires the private module `github.com/infrashift/agentic-iam-controlplane` v0.1.1. The source sets `private: true` and lists that module in `privateGoModules`. See [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md).
 
 * The private fetch step fetches the commit and runs `go mod download` with the read-only token. The token must read both repositories.
 * The build runs with `GOPROXY=off` from that module cache, after `go mod verify`.
@@ -77,7 +77,16 @@ We do not build `sfd-forgery`. It publishes forged bus events for the stack test
 * User: 1001 (`sfd`), group 0.
 * Build: `CGO_ENABLED=0`, `GOWORK=off`, `-trimpath`, `-s -w`, `GOTOOLCHAIN=local`, `GOPROXY=off`. No `-X`: the forge has no version variable (`noVersionSymbol`).
 
-## Smoke tests and scan on 2026-11-28
+## Smoke tests and scan on 2026-11-29
+
+We fetched the pin `34000258` from a local clone of the forge with `scripts/fetch-source.sh`. We downloaded the module cache with the Go credential of the operator. We built the image for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. We did not push it. This does not show that CI can fetch the source.
+
+1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed.
+2. In the image, the user is `uid=1001(sfd) gid=0(root)`, and the entrypoint is `sfd-gateway`. `sfd-gateway` stopped without `EVENT_BUS_SERVERS`. `sfd-probe` exited 1 on a closed port.
+3. `go version -m` on `sfd-gateway` shows go1.27.4, the module `v0.0.0-20261129083438-34000258f224`, the dependency `agentic-iam-controlplane v0.1.1` with its `go.sum` hash, `github.com/klauspost/compress` v1.20.4, `vcs.revision=34000258…` and `vcs.modified=false`.
+4. `grype --fail-on critical` passed. `grype --only-fixed --fail-on high` passed. grype found no vulnerability in a Go module. The findings are 16 Low and 27 Medium in the RPMs of the base, as on `cbaab9ae`. We used grype 0.115.0 with the database built on 2026-11-28.
+
+## Smoke tests and scan on 2026-11-28 (`cbaab9ae`)
 
 We fetched the pin `cbaab9ae` with `scripts/fetch-private.sh` and the git credential of the operator. We built it for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. We did not push it. This does not show that CI can fetch the source.
 

@@ -9,17 +9,17 @@ tags:
   - "first-party"
   - "private-source"
 created: "2026-11-28T17:10:00-06:00"
-timestamp: "2026-11-28T17:10:00-06:00"
+timestamp: "2026-11-29T08:00:00-06:00"
 description: "The git image of SSHadowForge: sfd-gitd, sfd-dispatcher, the two hooks and the probe with git-core and openssh-clients, built first-party from a private pinned commit onto ubi9-minimal."
 status: "draft"
 generated:
   by: "claude-code/opus-5-5"
-  at: "2026-11-28T17:10:00-06:00"
+  at: "2026-11-29T08:00:00-06:00"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/versions.json"
 sources:
   - resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/sshadowforge-git.Containerfile"
     title: "sshadowforge-git.Containerfile"
-  - resource: "https://github.com/infrashift/sshadowforge/blob/cbaab9ae7ed67f3596b1ae53b6ecc647618b8333/Containerfile"
+  - resource: "https://github.com/infrashift/sshadowforge/blob/34000258f2242b0a1d1165cb619f724f99357ba6/Containerfile"
     title: "sshadowforge Containerfile"
 ---
 
@@ -54,7 +54,16 @@ The runtime stage runs `microdnf upgrade` first, as the native images do. On 202
 * Ports: 23231 (`SFD_GITD_ADDR`), 8080 (`HTTP_ADDR`, `/healthz`), 9464 (`METRICS_ADDR`).
 * User: 1001 (`sfd`), group 0, `HOME=/tmp`, as the forge's image. `/var/lib/sfd-gitd/repos` is owned by 1001:0. The forge's compose mounts a volume at `/var/lib/sfd-gitd`.
 
-## Smoke tests and scan on 2026-11-28
+## Smoke tests and scan on 2026-11-29
+
+Local amd64 build of the pin `34000258`, as for [sshadowforge](/images/sshadowforge--01a2246860da.md):
+
+1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed.
+2. `git --version` printed 2.52.0. The user is `uid=1001(sfd) gid=0(root)`, and the entrypoint is `sfd-gitd`.
+3. `go version -m` on `sfd-gitd` shows go1.27.4, the module `v0.0.0-20261129083438-34000258f224`, `agentic-iam-controlplane v0.1.1`, `vcs.revision=34000258…` and `vcs.modified=false`.
+4. `grype --fail-on critical` passed. `grype --only-fixed --fail-on high` passed. grype found no vulnerability in a Go module. The findings are 10 Highs with no fix, 106 Medium and 99 Low, all in the RPMs, as on `cbaab9ae`. We used grype 0.115.0 with the database built on 2026-11-28.
+
+## Smoke tests and scan on 2026-11-28 (`cbaab9ae`)
 
 Local amd64 build of the pin `cbaab9ae`, as for [sshadowforge](/images/sshadowforge--01a2246860da.md):
 

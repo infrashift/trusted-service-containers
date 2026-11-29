@@ -131,14 +131,14 @@
     },
     "sshadowforge": {
       "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
-      "ref": "v0.0.0-20261128235408-cbaab9ae7ed6",
+      "ref": "v0.0.0-20261129083438-34000258f224",
       "url": "https://github.com/infrashift/sshadowforge",
-      "commit": "cbaab9ae7ed67f3596b1ae53b6ecc647618b8333",
+      "commit": "34000258f2242b0a1d1165cb619f724f99357ba6",
       "private": true,
       "privateGoModules": [
         "github.com/infrashift/agentic-iam-controlplane"
       ],
-      "note": "First-party (ADR-008) and private (ADR-013). The pin is sshadowforge main cbaab9ae (committed 2026-11-28T23:54:08Z). SSHadowForge publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix), and the track admits only that shape, as for chit; when it starts tagging releases, replace the track with one for its release line in its own reviewed PR. go.mod requires the private module github.com/infrashift/agentic-iam-controlplane v0.1.0 (go.sum pins its h1 hashes), so the private fetch step downloads the module cache with the credential and the build runs with GOPROXY=off. One source, two images: sshadowforge (ubi9-micro) and sshadowforge-git (ubi9-minimal with git and ssh), as its Containerfile and scripts/build-images.sh build them. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
+      "note": "First-party (ADR-008) and private (ADR-013). The pin is sshadowforge main 34000258 (committed 2026-11-29T08:34:38Z). Over the previous pin cbaab9ae it changes no Go source of the forge: go.mod moves the private module to agentic-iam-controlplane v0.1.1, whose change is in a package the forge does not import, and the rest is the forge's compose, scripts, docs and its own Containerfile, which this repository does not build from. SSHadowForge publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix), and the track admits only that shape, as for chit; when it starts tagging releases, replace the track with one for its release line in its own reviewed PR. go.mod requires the private module github.com/infrashift/agentic-iam-controlplane v0.1.1 (go.sum pins its h1 hashes), so the private fetch step downloads the module cache with the credential and the build runs with GOPROXY=off. One source, two images: sshadowforge (ubi9-micro) and sshadowforge-git (ubi9-minimal with git and ssh), as its Containerfile and scripts/build-images.sh build them. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
     }
   },
   "toolchains": {

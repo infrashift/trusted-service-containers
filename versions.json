@@ -50,11 +50,11 @@
     },
     "agentic-iam-controlplane": {
       "track": "^v0\\.1\\.[0-9]+$",
-      "ref": "v0.1.0",
+      "ref": "v0.1.1",
       "url": "https://github.com/infrashift/agentic-iam-controlplane",
-      "commit": "4bc09dbf47a360850b7d1b006b3105fe5d6ba0e0",
+      "commit": "076796bc31dca5d34868c081980a753eb5a7cd65",
       "private": true,
-      "note": "First-party (ADR-008) and private (ADR-013): the repository is private, so CI fetches it with PRIVATE_SOURCE_READ_TOKEN in the private fetch step; the image is published to the public namespaces like every other image. The pin is the release tag v0.1.0 (annotated tag object 5468de8b0e185f63e7572814a286cd7eb5189e12, commit 4bc09dbf, committed 2026-11-28T22:02:13Z). It is the version SSHadowForge's go.mod requires, and it adds the OpenBao Agent (#7), the passthrough Enforcement point of its ADR-0023 (#9) and the compose deployment of its ISSUE-023 (#10) to the first candidate pin 717a78a1 (PR #6, the Podman Quadlet deployment). Of the four shipped binaries only cmd/acp-deploy changed. The track admits the v0.1 release line; the pseudo-version track of the first candidate was never merged. drift-upstream.sh skips a private source, so every bump is a reviewed manual edit of commit and ref together."
+      "note": "First-party (ADR-008) and private (ADR-013): the repository is private, so CI fetches it with PRIVATE_SOURCE_READ_TOKEN in the private fetch step; the image is published to the public namespaces like every other image. The pin is the release tag v0.1.1 (annotated tag object a7d0a7ad5fd0d8833c2ceb907e5d8f09744244ed, commit 076796bc, committed 2026-11-29T05:24:46Z). It is the version SSHadowForge's go.mod requires. Over v0.1.0 (commit 4bc09dbf, the previous pin) it gives the test echo service its own image name in a render (#11), so a render with a test inventory no longer runs echo from this image; of the four shipped binaries only cmd/acp-deploy changed, and control-plane is the same code. v0.1.0 added the OpenBao Agent (#7), the passthrough Enforcement point of its ADR-0023 (#9) and the compose deployment of its ISSUE-023 (#10) to the first candidate pin 717a78a1 (PR #6, the Podman Quadlet deployment). The track admits the v0.1 release line; the pseudo-version track of the first candidate was never merged. drift-upstream.sh skips a private source, so every bump is a reviewed manual edit of commit and ref together."
     },
     "nats": {
       "track": "^v2\\.14\\.[0-9]+$",

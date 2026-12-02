@@ -8,17 +8,17 @@ tags:
   - "build"
   - "first-party"
 created: "2026-11-20T11:03:04-06:00"
-timestamp: "2026-11-29T01:00:00-06:00"
+timestamp: "2026-12-04T23:00:00-06:00"
 description: "The infrashift control plane for agent identity and access: control-plane, acp-deploy, ssh-bastion and acpctl, built first-party from a pinned infrashift commit onto ubi9-micro with the go1.27 toolchain."
 status: "draft"
 generated:
   by: "claude-code/opus-5-5"
-  at: "2026-11-29T01:00:00-06:00"
+  at: "2026-12-04T23:00:00-06:00"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/versions.json"
 sources:
   - resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/agentic-iam-controlplane.Containerfile"
     title: "agentic-iam-controlplane.Containerfile"
-  - resource: "https://github.com/infrashift/agentic-iam-controlplane/blob/076796bc31dca5d34868c081980a753eb5a7cd65/deploy/Containerfile"
+  - resource: "https://github.com/infrashift/agentic-iam-controlplane/blob/beee750739ed51bae5380054d4882613226bbabe/deploy/Containerfile"
     title: "agentic-iam-controlplane deploy/Containerfile"
 ---
 
@@ -30,9 +30,24 @@ agentic-iam-controlplane is the infrashift control plane for agent identity and 
 
 Build track. We compile the four binaries from the pinned `sources.agentic-iam-controlplane` commit onto our `ubi9-micro` base, with `Containerfiles/agentic-iam-controlplane.Containerfile`. See [Build track](/architecture/build-track--01a18382f2d2.md).
 
-The pin is the release tag `v0.1.1`: the annotated tag object `a7d0a7ad` points to the commit `076796bc`. SSHadowForge requires this version in its `go.mod`. The track admits the `v0.1` release line.
+The pin is the release tag `v0.3.0`. Its annotated tag object `bf596cd9` points to the commit `beee7507`, the merge of pull request 16 of the control plane. When TSC publishes this image, SSHadowForge moves its `go.mod` to this version. The track admits the `v0.3` release line. The `v0.1` line ends with `v0.1.1`, so the track moved with this pin, as it moved off the pseudo-version line with `v0.1.0`. No pin on `main` had the `v0.2` line.
 
-The previous pin was `v0.1.0` (commit `4bc09dbf`). `v0.1.1` gives the test echo service its own image name in a render. Of the four binaries, only `acp-deploy` imports the changed package. The code of `control-plane`, `ssh-bastion` and `acpctl` did not change. The first candidate pin was `717a78a1`, the merge of pull request 6 of the control plane (its Podman Quadlet deployment, ISSUE-021 and ADR-0022). That candidate was never merged.
+`v0.2.0` added these items:
+
+* The kube form of the deployment (its ADR-0029).
+* The consumer bind, tuples and routes of a consumer overlay (ADR-0030 to ADR-0032).
+* Second factors, and the person SSH CA with break-glass (ADR-0033 to ADR-0035).
+* `acpctl login` (ADR-0036), and `GET /api/v1/ssh/ca-keys` for consumers.
+
+`v0.3.0` adds these items:
+
+* The static SSH keys of people retire (ADR-0037).
+* Declared Agents and their delegations (ADR-0038).
+* The signer of the agent CA in a rendered deployment, with `acpctl delegate` (ADR-0039).
+
+The four binaries changed. `go.mod` still requires no private module. The usage text of `acpctl` now starts with `login, delegate, delegations`, so the builder smoke test looks for `acpctl: use login, delegate, delegations, apply`.
+
+The pin before was `v0.1.1` (commit `076796bc`). It gave the test echo service its own image name in a render. The pin before that was `v0.1.0` (commit `4bc09dbf`). `v0.1.1` gives the test echo service its own image name in a render. Of the four binaries, only `acp-deploy` imports the changed package. The code of `control-plane`, `ssh-bastion` and `acpctl` did not change. The first candidate pin was `717a78a1`, the merge of pull request 6 of the control plane (its Podman Quadlet deployment, ISSUE-021 and ADR-0022). That candidate was never merged.
 
 ## Private source
 
@@ -82,7 +97,27 @@ The binaries embed the database migrations, the catalog and the Quadlet template
 * Build: `CGO_ENABLED=0`, `GOWORK=off`, `-trimpath`, `-s -w`, `GOTOOLCHAIN=local`.
 * The control plane has no version variable. The entry sets `noVersionSymbol` and an empty `ldflagsVars`, and the build passes no `-X`. The server reads the module version from the Go build info.
 
-## Smoke tests and scan on 2026-11-29
+## Smoke tests and scan on 2026-12-04 (`v0.3.0`)
+
+We fetched `v0.3.0` from a local clone of the control plane with `scripts/fetch-source.sh`. The script checked that the commit is the commit of the tag. We built the image for amd64 on the local machine with the build arguments of `scripts/build-leg.sh`. This does not show that CI can fetch the source.
+
+1. The smoke tests of the builder stage passed, with the new usage text of `acpctl`.
+2. In the image, the user is `uid=1001(acp) gid=0(root)`. `acp-deploy probe http://127.0.0.1:1/` exited 1.
+3. `acp-deploy images` with the test inventory `inventory.compose-test.json` listed `echo` as an image. With `inventory.example.json`, it did not list `echo`.
+4. `go version -m` on the four binaries shows go1.27.4 and the module version `v0.3.0`. On `acpctl`, it shows `vcs.revision=beee7507…` and `vcs.modified=false`.
+5. `grype --fail-on critical` and `grype --only-fixed --fail-on high` both passed (grype 0.115.0, database built 2026-12-04). The image has no Critical, no High and no Go module finding. The 46 Low and Medium findings (16 Low, 30 Medium) are in the RPMs of the base.
+
+## Smoke tests and scan on 2026-12-02 (`v0.2.0`, a candidate that was never merged)
+
+We fetched `v0.2.0` from a local clone of the control plane with `scripts/fetch-source.sh`. The script checked that the commit is the commit of the tag. We built the image for amd64 on the local machine with the build arguments of `scripts/build-leg.sh`. This does not show that CI can fetch the source.
+
+1. The smoke tests of the builder stage passed, with the new usage text of `acpctl`.
+2. In the image, the user is `uid=1001(acp) gid=0(root)`. `acp-deploy probe http://127.0.0.1:1/` exited 1.
+3. `acp-deploy images` with the test inventory `inventory.compose-test.json` listed `echo` as an image. With `inventory.example.json`, it did not list `echo`.
+4. `go version -m` on `control-plane`, `acp-deploy` and `acpctl` shows go1.27.4, the module version `v0.2.0`, `vcs.revision=163a4d3d…` and `vcs.modified=false`.
+5. `grype --fail-on critical` and `grype --only-fixed --fail-on high` both passed (grype 0.115.0, database built 2026-12-02). The image has no Critical, no High and no Go module finding. The 43 Low and Medium findings (16 Low, 27 Medium) are in the RPMs of the base.
+
+## Smoke tests and scan on 2026-11-29 (`v0.1.1`)
 
 We fetched `v0.1.1` from a local clone of the control plane with `scripts/fetch-source.sh`. The script checked that the commit is the commit of the tag. We built the image for amd64 on the local machine. This does not show that CI can fetch the source.
 

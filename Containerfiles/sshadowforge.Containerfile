@@ -9,8 +9,8 @@
 # never sees the credential, and runs with GOPROXY=off from the module cache
 # that step downloaded.
 #
-# One image, nine binaries, as the forge's Containerfile target `sshadowforge`
-# ships them (its sfd-forgery test probe excepted):
+# One image, eleven binaries, as the forge's Containerfile target
+# `sshadowforge` ships them (its sfd-forgery test probe excepted):
 #
 #   sfd-gateway        the HTTP and SSH front door (the primary binary)
 #   sfd-projector      projects the event log into the read model
@@ -21,6 +21,10 @@
 #   sfd-keytool        converts SSH public keys and their hex traits
 #   sfd-gatekeeper     the pre-receive hook
 #   sfd-branch-update  the post-receive hook
+#   sfd-pw-bridge      sends each published release to package-watcher
+#   sfd-door           the outer door of the gateway and sfd-gitd: it sends
+#                      each connection to the Unix socket of the service in
+#                      /run/sfd-door, with a PROXY v2 header (forge ADR-0065)
 #
 # sfd-forgery publishes forged bus events for the forge's stack test. It is a
 # test probe, and a trusted image ships no tool that forges events.
@@ -64,8 +68,8 @@ COPY src/sshadowforge/ /src/
 # go.sum there. `go mod verify` checks the copy again before the build.
 COPY src/.gomodcache/sshadowforge/ /go/pkg/mod/
 
-# GOTOOLCHAIN=local: go.mod asks for go 1.27.3 and names no toolchain, so the
-# go1.27 toolchain pin must stay at or above 1.27.3. GOPROXY=off: no module
+# GOTOOLCHAIN=local: go.mod asks for go 1.27.4 and names no toolchain, so the
+# go1.27 toolchain pin must stay at or above 1.27.4. GOPROXY=off: no module
 # comes from the network; a module missing from the cache fails the build.
 ENV CGO_ENABLED=0 \
     GOOS=linux \
@@ -85,6 +89,8 @@ ENV CGO_ENABLED=0 \
 #   sfd-gatekeeper accepts an empty push and refuses an unknown flag (exit 2).
 #   sfd-branch-update without its settings emits nothing and exits 0, as a
 #     post-receive hook must.
+#   sfd-pw-bridge refuses to start without SFD_PW_BRIDGE_ROOT.
+#   sfd-door refuses to start without routes.
 RUN set -euo pipefail; \
     go mod verify; \
     GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-gateway ./cmd/sfd-gateway; \
@@ -96,6 +102,8 @@ RUN set -euo pipefail; \
     GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-keytool ./cmd/sfd-keytool; \
     GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-gatekeeper ./cmd/sfd-gatekeeper; \
     GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-branch-update ./cmd/sfd-branch-update; \
+    GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-pw-bridge ./cmd/sfd-pw-bridge; \
+    GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-door ./cmd/sfd-door; \
     for b in sfd-gateway sfd-projector sfd-streams; do \
       if out="$(env -i /out/$b 2>&1)"; then echo "$b started without its settings" >&2; exit 1; fi; \
       printf '%s\n' "$out"; \
@@ -119,7 +127,13 @@ RUN set -euo pipefail; \
     test "$rc" -eq 2 || { echo "sfd-gatekeeper accepted an unknown flag (exit $rc)" >&2; exit 1; }; \
     out="$(env -i /out/sfd-branch-update </dev/null 2>&1)"; \
     printf '%s\n' "$out"; \
-    case "$out" in *"not configured"*) ;; *) echo "sfd-branch-update did not reach its config check" >&2; exit 1 ;; esac
+    case "$out" in *"not configured"*) ;; *) echo "sfd-branch-update did not reach its config check" >&2; exit 1 ;; esac; \
+    if out="$(env -i /out/sfd-pw-bridge 2>&1)"; then echo "sfd-pw-bridge started without its settings" >&2; exit 1; fi; \
+    printf '%s\n' "$out"; \
+    case "$out" in *"SFD_PW_BRIDGE_ROOT is unset"*) ;; *) echo "sfd-pw-bridge did not reach its config check" >&2; exit 1 ;; esac; \
+    if out="$(env -i /out/sfd-door 2>&1)"; then echo "sfd-door started without routes" >&2; exit 1; fi; \
+    printf '%s\n' "$out"; \
+    case "$out" in *"no routes"*) ;; *) echo "sfd-door did not reach its config check" >&2; exit 1 ;; esac
 
 ########################  certs  ##########################
 FROM ${CA_BASE}@${CA_DIGEST} AS certs
@@ -152,7 +166,7 @@ LABEL org.opencontainers.image.source="${SOURCE_URL}" \
       io.infrashift.image.upstream.digest="${UPSTREAM_DIGEST}" \
       io.infrashift.image.upstream.source="${UPSTREAM_BASE}" \
       org.opencontainers.image.title="Trusted sshadowforge" \
-      org.opencontainers.image.description="The SSHadowForge gateway, projector, migrations, streams, init, probe, keytool and hooks, built from source on trusted UBI9 Micro" \
+      org.opencontainers.image.description="The SSHadowForge gateway, projector, migrations, streams, init, probe, keytool, hooks, package-watcher bridge and door, built from source on trusted UBI9 Micro" \
       org.opencontainers.image.maintainer="Ryan Craig <ryan.craig@infrashift.io>" \
       org.opencontainers.image.vendor="Infrashift" \
       org.opencontainers.image.created="${BUILD_DATE}" \
@@ -184,11 +198,15 @@ COPY --from=builder /out/sfd-probe /usr/bin/sfd-probe
 COPY --from=builder /out/sfd-keytool /usr/bin/sfd-keytool
 COPY --from=builder /out/sfd-gatekeeper /usr/bin/sfd-gatekeeper
 COPY --from=builder /out/sfd-branch-update /usr/bin/sfd-branch-update
+COPY --from=builder /out/sfd-pw-bridge /usr/bin/sfd-pw-bridge
+COPY --from=builder /out/sfd-door /usr/bin/sfd-door
 
 # ubi9-micro has no shadow-utils, so the passwd entry is appended by hand.
 # GID 0 plus `chmod g=u` keeps the image usable under OpenShift's arbitrary-UID
 # SCC. The forge's own image has no passwd entry; its compose runs every
-# service as user 1001 with its state in volumes.
+# service as user 1001 with its state in volumes. /run/sfd-door belongs to
+# 1001:0 with 0750, as in the forge's image: a new volume of the door
+# sockets mounted there takes that owner (forge ADR-0065).
 RUN set -euo pipefail; \
     test -s /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem; \
     test "$(stat -c %s /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem)" -gt 100000; \
@@ -197,7 +215,10 @@ RUN set -euo pipefail; \
     ln -sf /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem /etc/pki/tls/certs/ca-bundle.crt; \
     ln -sf /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem /etc/ssl/cert.pem; \
     chown -R 1001:0 /home/sfd; \
-    chmod -R g=u /home/sfd
+    chmod -R g=u /home/sfd; \
+    mkdir -p /run/sfd-door; \
+    chown 1001:0 /run/sfd-door; \
+    chmod 0750 /run/sfd-door
 
 ENV HOME=/home/sfd \
     SSL_CERT_FILE=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem \

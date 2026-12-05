@@ -25,7 +25,7 @@ sources:
 
 # sshadowforge-git
 
-sshadowforge-git is the git image of SSHadowForge. It has the git daemon, the dispatcher, the two hooks and the probe, and the RPMs `git-core` and `openssh-clients`. It uses the same source pin as [sshadowforge](/images/sshadowforge--01a2246860da.md), and the same private source path: only the fetch needs the read-only token, and the image goes to the public `development/`, `quarantine/` and `trusted/` with its public evidence. A `versions.json` entry is one image, so the two images are two entries.
+sshadowforge-git is the git image of SSHadowForge. It has the git daemon, the dispatcher, the two hooks, the probe and the job reader, and the RPMs `git-core` and `openssh-clients`. It uses the same source pin and the same private source path as [sshadowforge](/images/sshadowforge--01a2246860da.md). Only the fetch needs the read-only token. The image goes to the public `development/`, `quarantine/` and `trusted/` with its public evidence. A `versions.json` entry is one image, so the two images are two entries.
 
 ## Base and RPMs
 
@@ -42,6 +42,7 @@ The runtime stage runs `microdnf upgrade` first, as the native images do. On 202
 | `/usr/bin/sfd-gatekeeper` | The pre-receive hook. `sfd-gitd` runs it from this path by default. |
 | `/usr/bin/sfd-branch-update` | The post-receive hook. `sfd-gitd` runs it from this path by default. |
 | `/usr/bin/sfd-probe` | The health check. |
+| `/usr/bin/sfd-jobs` | Reads one job of a pool from the job queue. An operator uses it to read a job that waits. |
 
 ## Differences from the forge's own image
 
@@ -53,6 +54,16 @@ The runtime stage runs `microdnf upgrade` first, as the native images do. On 202
 
 * Ports: 23231 (`SFD_GITD_ADDR`), 8080 (`HTTP_ADDR`, `/healthz`), 9464 (`METRICS_ADDR`).
 * User: 1001 (`sfd`), group 0, `HOME=/tmp`, as the forge's image. `/var/lib/sfd-gitd/repos` is owned by 1001:0. The forge's compose mounts a volume at `/var/lib/sfd-gitd`.
+* 1001:0 owns `/run/sfd-door`, with the mode 0750, as in the forge's image. `sfd-gitd` listens there on the Unix socket of `sfd-door`. A new volume of the sockets that the forge mounts there gets this owner.
+
+## Smoke tests and scan on 2026-12-04 (`4b5f09b8`)
+
+Local amd64 build of the pin `4b5f09b8`, as for [sshadowforge](/images/sshadowforge--01a2246860da.md):
+
+1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed. The new test of `sfd-jobs` stops it without `EVENT_BUS_SERVERS`.
+2. `git --version` printed 2.52.1. The user is `uid=1001(sfd) gid=0(root)`. `/run/sfd-door` is `sfd:root` with the mode 0750. `/usr/bin` has the six binaries.
+3. `grype --fail-on critical` passed. `grype --only-fixed --fail-on high` passed. grype found no vulnerability in a Go module. The findings are 3 Highs with no fix (`libzstd`, `expat`), 97 Medium and 103 Low, all in the RPMs. We used grype 0.115.0 with the database built on 2026-12-02.
+4. The forge's `stack-test` on rootless Podman passed with the two local images in place of its pins.
 
 ## Smoke tests and scan on 2026-11-29
 

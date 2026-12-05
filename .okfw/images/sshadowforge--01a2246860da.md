@@ -29,9 +29,9 @@ sshadowforge is the application image of SSHadowForge, the event-sourced Git for
 
 ## Track
 
-Build track. We compile nine binaries from the pinned `sources.sshadowforge` commit onto our `ubi9-micro` base, with `Containerfiles/sshadowforge.Containerfile`. See [Build track](/architecture/build-track--01a18382f2d2.md).
+Build track. We compile eleven binaries from the pinned `sources.sshadowforge` commit onto our `ubi9-micro` base, with `Containerfiles/sshadowforge.Containerfile`. See [Build track](/architecture/build-track--01a18382f2d2.md).
 
-SSHadowForge publishes no release tags. Thus `sources.sshadowforge.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. The pin is `34000258`, the head of its `main` on 2026-11-29. The previous pin was `cbaab9ae`. `34000258` changes no Go source of the forge. Its `go.mod` moves the private module to `agentic-iam-controlplane` v0.1.1, and the forge does not import the package that v0.1.1 changes. The first pin was `883c3c75`. Its `go.mod` required `github.com/klauspost/compress` v1.18.5, which had a fixable High. `cbaab9ae` moves that module to v1.20.4. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
+SSHadowForge publishes no release tags. So `sources.sshadowforge.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. The pin is `4b5f09b8`, the head of the forge's pull request #1 to `main` on 2026-12-04. The pin adds three commands of the forge's compose: `sfd-door` and `sfd-pw-bridge` in this image, and `sfd-jobs` in [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md). Its `go.mod` still requires `agentic-iam-controlplane` v0.1.1. The previous pin was `34000258`. It changed no Go source of the forge, and its `go.mod` moved the private module to v0.1.1. The first pin was `883c3c75`. Its `go.mod` required `github.com/klauspost/compress` v1.18.5, which had a fixable High. `cbaab9ae` moves that module to v1.20.4. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
 
 ## Private source
 
@@ -49,7 +49,7 @@ The source repository is private, and `go.mod` requires the private module `gith
 
 `internal`. The entry declares `firstParty`, because infrashift is the only publisher. See [ADR-008: A first-party build declares that no vendor binary exists](/decisions/adr-008-a-first-party-build-declares-that-no-vendor-binary-exists--01a1dbc581d4.md).
 
-## One image for nine binaries
+## One image for eleven binaries
 
 | Path | What it is |
 |---|---|
@@ -62,6 +62,8 @@ The source repository is private, and `go.mod` requires the private module `gith
 | `/usr/bin/sfd-keytool` | Converts SSH public keys and their hex traits. |
 | `/usr/bin/sfd-gatekeeper` | The pre-receive hook. |
 | `/usr/bin/sfd-branch-update` | The post-receive hook. |
+| `/usr/bin/sfd-pw-bridge` | Sends each published release of the forge to package-watcher. |
+| `/usr/bin/sfd-door` | The outer door of the gateway and of `sfd-gitd`. It runs on the host network and sends each connection to the Unix socket of the service in `/run/sfd-door`, with a PROXY v2 header. So the service sees the true address of the client. |
 
 We do not build `sfd-forgery`. It publishes forged bus events for the stack test of the forge. A trusted image ships no tool that forges events. The forge's own package documentation says that its application image does not contain it, but its Containerfile ships it.
 
@@ -74,8 +76,18 @@ We do not build `sfd-forgery`. It publishes forged bus events for the stack test
 ## Runtime
 
 * Ports: 8080 (`HTTP_ADDR` of each service, and `/healthz`), 9464 (`METRICS_ADDR`).
-* User: 1001 (`sfd`), group 0.
+* User: 1001 (`sfd`), group 0. 1001:0 owns `/run/sfd-door`, with the mode 0750, as in the forge's image. The gateway listens there on the Unix socket of `sfd-door`.
 * Build: `CGO_ENABLED=0`, `GOWORK=off`, `-trimpath`, `-s -w`, `GOTOOLCHAIN=local`, `GOPROXY=off`. No `-X`: the forge has no version variable (`noVersionSymbol`).
+
+## Smoke tests and scan on 2026-12-04 (`4b5f09b8`)
+
+We fetched the pin `4b5f09b8` from GitHub with `scripts/fetch-private.sh` and the credential of the operator. We built the image for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. We did not push it. This does not show that CI can fetch the source.
+
+1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed. The two new tests stop `sfd-pw-bridge` without `SFD_PW_BRIDGE_ROOT` and `sfd-door` without routes. A copy of the Containerfile that expects another message of `sfd-door` failed the build, so the new test can fail.
+2. In the image, the user is `uid=1001(sfd) gid=0(root)`. `/run/sfd-door` is `sfd:root` with the mode 0750. `/usr/bin` has the eleven binaries.
+3. `go version -m` shows go1.27.4, the module `v0.0.0-20261205011816-4b5f09b8e156`, `agentic-iam-controlplane v0.1.1` with its `go.sum` hash, `github.com/klauspost/compress` v1.20.4, `vcs.revision=4b5f09b8…` and `vcs.modified=false`.
+4. `grype --fail-on critical` passed. `grype --only-fixed --fail-on high` passed. grype found no vulnerability in a Go module. The findings are 16 Low and 30 Medium in the RPMs of the base. We used grype 0.115.0 with the database built on 2026-12-02.
+5. The forge's `stack-test` on rootless Podman passed with this image and [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md) in place of its pins. It checks `sfd-door`, the init process of each forge service and the pushes of `sfd-gitd`.
 
 ## Smoke tests and scan on 2026-11-29
 

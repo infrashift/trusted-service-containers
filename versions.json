@@ -49,12 +49,12 @@
       "note": "First-party (ADR-008). Chit publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix). The track admits only that shape, so drift-upstream.sh finds no tag to propose and every bump is a reviewed manual edit of commit and ref together. When Chit starts tagging releases, replace the track with one for its release line in its own reviewed PR."
     },
     "agentic-iam-controlplane": {
-      "track": "^v0\\.1\\.[0-9]+$",
-      "ref": "v0.1.1",
+      "track": "^v0\\.3\\.[0-9]+$",
+      "ref": "v0.3.0",
       "url": "https://github.com/infrashift/agentic-iam-controlplane",
-      "commit": "076796bc31dca5d34868c081980a753eb5a7cd65",
+      "commit": "beee750739ed51bae5380054d4882613226bbabe",
       "private": true,
-      "note": "First-party (ADR-008) and private (ADR-013): the repository is private, so CI fetches it with PRIVATE_SOURCE_READ_TOKEN in the private fetch step; the image is published to the public namespaces like every other image. The pin is the release tag v0.1.1 (annotated tag object a7d0a7ad5fd0d8833c2ceb907e5d8f09744244ed, commit 076796bc, committed 2026-11-29T05:24:46Z). It is the version SSHadowForge's go.mod requires. Over v0.1.0 (commit 4bc09dbf, the previous pin) it gives the test echo service its own image name in a render (#11), so a render with a test inventory no longer runs echo from this image; of the four shipped binaries only cmd/acp-deploy changed, and control-plane is the same code. v0.1.0 added the OpenBao Agent (#7), the passthrough Enforcement point of its ADR-0023 (#9) and the compose deployment of its ISSUE-023 (#10) to the first candidate pin 717a78a1 (PR #6, the Podman Quadlet deployment). The track admits the v0.1 release line; the pseudo-version track of the first candidate was never merged. drift-upstream.sh skips a private source, so every bump is a reviewed manual edit of commit and ref together."
+      "note": "First-party (ADR-008) and private (ADR-013): the repository is private, so CI fetches it with PRIVATE_SOURCE_READ_TOKEN in the private fetch step; the image is published to the public namespaces like every other image. The pin is the release tag v0.3.0 (annotated tag object bf596cd9c18be250592d5d2dac0ba1589c7059e0, commit beee7507, committed 2026-12-04T22:20:00-06:00), the merge of its PR #16. SSHadowForge moves its go.mod to v0.3.0 after this image is published. Over v0.1.1 (commit 076796bc, the previous pin) it adds the v0.2.0 changes: the kube form of the deployment (its ADR-0029), the consumer bind, tuples and routes of a consumer overlay (ADR-0030 to ADR-0032), second factors and the person SSH CA with break-glass (ADR-0033 to ADR-0035), acpctl login (ADR-0036), and GET /api/v1/ssh/ca-keys for consumers. v0.3.0 adds the retirement of the static SSH keys of people (ADR-0037), declared Agents and standing delegations (ADR-0038), and the signer of the agent CA in a rendered deployment with acpctl delegate (ADR-0039). The four binaries changed. go.mod still requires no private module. The track moves to the v0.3 release line (^v0\\.3\\.[0-9]+$); v0.2.0 was never pinned on main. drift-upstream.sh skips a private source, so every bump is a reviewed manual edit of commit and ref together."
     },
     "nats": {
       "track": "^v2\\.14\\.[0-9]+$",

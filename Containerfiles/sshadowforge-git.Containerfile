@@ -9,7 +9,7 @@
 # never sees the credential, and runs with GOPROXY=off from the module cache
 # that step downloaded.
 #
-# One image, five binaries and two RPMs, as the forge's Containerfile target
+# One image, six binaries and two RPMs, as the forge's Containerfile target
 # `sshadowforge-git` ships them:
 #
 #   sfd-gitd           the git daemon (the primary binary)
@@ -17,6 +17,7 @@
 #   sfd-gatekeeper     the pre-receive hook; sfd-gitd runs it from /usr/bin
 #   sfd-branch-update  the post-receive hook; sfd-gitd runs it from /usr/bin
 #   sfd-probe          the health check
+#   sfd-jobs           reads one job of a pool from the job queue
 #   git-core, openssh-clients  from the signed UBI repositories
 #                      (versions.json build.runtimePackages)
 #
@@ -66,8 +67,8 @@ COPY src/sshadowforge-git/ /src/
 # go.sum there. `go mod verify` checks the copy again before the build.
 COPY src/.gomodcache/sshadowforge-git/ /go/pkg/mod/
 
-# GOTOOLCHAIN=local: go.mod asks for go 1.27.3 and names no toolchain, so the
-# go1.27 toolchain pin must stay at or above 1.27.3. GOPROXY=off: no module
+# GOTOOLCHAIN=local: go.mod asks for go 1.27.4 and names no toolchain, so the
+# go1.27 toolchain pin must stay at or above 1.27.4. GOPROXY=off: no module
 # comes from the network; a module missing from the cache fails the build.
 ENV CGO_ENABLED=0 \
     GOOS=linux \
@@ -86,6 +87,7 @@ ENV CGO_ENABLED=0 \
 #   sfd-gatekeeper accepts an empty push and refuses an unknown flag (exit 2).
 #   sfd-branch-update without its settings emits nothing and exits 0, as a
 #     post-receive hook must.
+#   sfd-jobs refuses to start without EVENT_BUS_SERVERS.
 RUN set -euo pipefail; \
     go mod verify; \
     GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-gitd ./cmd/sfd-gitd; \
@@ -93,6 +95,7 @@ RUN set -euo pipefail; \
     GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-gatekeeper ./cmd/sfd-gatekeeper; \
     GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-branch-update ./cmd/sfd-branch-update; \
     GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-probe ./cmd/sfd-probe; \
+    GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/sfd-jobs ./cmd/sfd-jobs; \
     if out="$(env -i /out/sfd-gitd 2>&1)"; then echo "sfd-gitd started without an authorizer" >&2; exit 1; fi; \
     printf '%s\n' "$out"; \
     case "$out" in *"no authorizer"*) ;; *) echo "sfd-gitd did not reach its config check" >&2; exit 1 ;; esac; \
@@ -107,7 +110,10 @@ RUN set -euo pipefail; \
     test "$rc" -eq 2 || { echo "sfd-gatekeeper accepted an unknown flag (exit $rc)" >&2; exit 1; }; \
     out="$(env -i /out/sfd-branch-update </dev/null 2>&1)"; \
     printf '%s\n' "$out"; \
-    case "$out" in *"not configured"*) ;; *) echo "sfd-branch-update did not reach its config check" >&2; exit 1 ;; esac
+    case "$out" in *"not configured"*) ;; *) echo "sfd-branch-update did not reach its config check" >&2; exit 1 ;; esac; \
+    if out="$(env -i /out/sfd-jobs 2>&1)"; then echo "sfd-jobs started without its settings" >&2; exit 1; fi; \
+    printf '%s\n' "$out"; \
+    case "$out" in *"EVENT_BUS_SERVERS is unset"*) ;; *) echo "sfd-jobs did not reach its config check" >&2; exit 1 ;; esac
 
 ########################  certs  ##########################
 FROM ${CA_BASE}@${CA_DIGEST} AS certs
@@ -142,7 +148,7 @@ LABEL org.opencontainers.image.source="${SOURCE_URL}" \
       io.infrashift.image.upstream.digest="${UPSTREAM_DIGEST}" \
       io.infrashift.image.upstream.source="${UPSTREAM_BASE}" \
       org.opencontainers.image.title="Trusted sshadowforge-git" \
-      org.opencontainers.image.description="The SSHadowForge git daemon, dispatcher, hooks and probe with git and ssh, built from source on trusted UBI9 Minimal" \
+      org.opencontainers.image.description="The SSHadowForge git daemon, dispatcher, hooks, probe and job reader with git and ssh, built from source on trusted UBI9 Minimal" \
       org.opencontainers.image.maintainer="Ryan Craig <ryan.craig@infrashift.io>" \
       org.opencontainers.image.vendor="Infrashift" \
       org.opencontainers.image.created="${BUILD_DATE}" \
@@ -182,10 +188,13 @@ COPY --from=builder /out/sfd-dispatcher /usr/bin/sfd-dispatcher
 COPY --from=builder /out/sfd-gatekeeper /usr/bin/sfd-gatekeeper
 COPY --from=builder /out/sfd-branch-update /usr/bin/sfd-branch-update
 COPY --from=builder /out/sfd-probe /usr/bin/sfd-probe
+COPY --from=builder /out/sfd-jobs /usr/bin/sfd-jobs
 
 # As the forge's image: user sfd (1001, group 0, home /tmp) and the repository
 # directory owned by 1001:0. The forge sets 0750; g=u then makes it 0770, so an
 # arbitrary UID in group 0 (OpenShift's SCC) can write it, as every image here.
+# /run/sfd-door belongs to 1001:0 with 0750, as in the forge's image: sfd-gitd
+# listens there on the socket of sfd-door (forge ADR-0065).
 RUN set -euo pipefail; \
     test -s /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem; \
     test "$(stat -c %s /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem)" -gt 100000; \
@@ -193,7 +202,10 @@ RUN set -euo pipefail; \
     mkdir -p /var/lib/sfd-gitd/repos; \
     chown -R 1001:0 /var/lib/sfd-gitd; \
     chmod -R 0750 /var/lib/sfd-gitd; \
-    chmod -R g=u /var/lib/sfd-gitd
+    chmod -R g=u /var/lib/sfd-gitd; \
+    mkdir -p /run/sfd-door; \
+    chown 1001:0 /run/sfd-door; \
+    chmod 0750 /run/sfd-door
 
 ENV HOME=/tmp \
     SSL_CERT_FILE=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem \

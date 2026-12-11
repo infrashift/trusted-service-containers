@@ -57,7 +57,7 @@ WORKDIR /src
 # Placed in the build context by scripts/fetch-private.sh (the repository is
 # private, ADR-013), which fetches the pinned COMMIT with scripts/fetch-source.sh
 # and KEEPS .git, so `go version -m` carries vcs.revision and the module version
-# v0.3.0. go.mod requires no private module, so the build downloads its public
+# v0.5.0. go.mod requires no private module, so the build downloads its public
 # modules as every other Go image does; the credential never enters the build.
 COPY src/agentic-iam-controlplane/ /src/
 
@@ -93,7 +93,7 @@ RUN set -euo pipefail; \
     case "$out" in *"bad configuration"*) ;; *) echo "ssh-bastion did not reach its config check" >&2; exit 1 ;; esac; \
     if out="$(/out/acpctl 2>&1)"; then echo "acpctl ran without a command" >&2; exit 1; fi; \
     printf '%s\n' "$out"; \
-    case "$out" in *"acpctl: use login, delegate, delegations, apply"*) ;; *) echo "acpctl did not print its usage" >&2; exit 1 ;; esac
+    case "$out" in *"acpctl: use login, delegate, delegations, delegate-person, person-delegations, apply"*) ;; *) echo "acpctl did not print its usage" >&2; exit 1 ;; esac
 
 ########################  certs  ##########################
 FROM ${CA_BASE}@${CA_DIGEST} AS certs

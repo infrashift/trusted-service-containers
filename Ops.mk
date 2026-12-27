@@ -191,6 +191,7 @@ test-scripts:
 	./scripts/test-provenance-mode.sh
 	./scripts/test-release-gate.sh
 	./scripts/test-artifact-summaries.sh
+	./scripts/test-review-verdict.sh
 	./scripts/test-private-source.sh
 
 .PHONY: policy-test

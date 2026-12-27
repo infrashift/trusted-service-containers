@@ -440,6 +440,9 @@ while read -r slug cve_file; do
     | { id: .vulnerability.id, severity: .vulnerability.severity,
         fix_state: (.vulnerability.fix.state // "unknown"),
         package: .artifact.name, version: .artifact.version } ]' "$EV/$cve_file")
+  # A file, not an argument: Linux limits ONE argument to 128 KiB (E2BIG, exit
+  # 126), and an image with many findings exceeds it. printf is a builtin.
+  printf '%s' "$FINDINGS" > "/tmp/findings-${slug}.json"
 
   counts() { jq --arg s "$1" '[.matches[]? | select(.vulnerability.severity == $s)] | length' "$EV/$cve_file"; }
   fixable() { jq --arg s "$1" '[.matches[]? | select(.vulnerability.severity == $s and .vulnerability.fix.state == "fixed")] | length' "$EV/$cve_file"; }
@@ -454,7 +457,7 @@ while read -r slug cve_file; do
     --arg asbom "$ATT_SBOM" --arg aprov "$ATT_PROV" --arg avex "$ATT_VEX" \
     --argjson mirror "$MIRROR_BLOCK" --argjson build "$BUILD_BLOCK" --argjson package "$PACKAGE_BLOCK" \
     --argjson native "$NATIVE_BLOCK" \
-    --argjson findings "$FINDINGS" \
+    --slurpfile findings "/tmp/findings-${slug}.json" \
     --argjson c "$(counts Critical)" --argjson h "$(counts High)" \
     --argjson m "$(counts Medium)" --argjson l "$(counts Low)" \
     --argjson fc "$(fixable Critical)" --argjson fh "$(fixable High)" \
@@ -471,7 +474,7 @@ while read -r slug cve_file; do
        mirror: $mirror, build: $build, package: $package, native: $native,
        scan_results: { critical_count:$c, high_count:$h, medium_count:$m, low_count:$l,
                        fixable_critical_count:$fc, fixable_high_count:$fh,
-                       findings:$findings },
+                       findings:$findings[0] },
        published_attestation_keys: $pubkeys }' > "/tmp/opa-input-${slug}.json"
 
   opa eval --data .github/pdp/policies.rego --data .github/pdp/exceptions.yaml \
@@ -508,6 +511,11 @@ record cve_policy "$LEG_VERDICT" "evaluated ${DECISIONS} platform(s) against dat
 # ===========================================================================
 # 7. The signed verdict.
 # ===========================================================================
+# Files, not arguments: these two hold every finding of every platform, and one
+# argument over 128 KiB stops jq before it starts. scripts/test-review-verdict.sh
+# runs this block on a large input.
+printf '%s' "$PER_PLATFORM" > /tmp/per-platform.json
+printf '%s' "$ALL_WAIVED" > /tmp/all-waived.json
 jq -n \
   --arg leg "$LEG" --arg svc "$SERVICE" --arg var "$VARIANT" --arg kind "$KIND" \
   --arg repo "$DEST_REPO" --arg tag "$DEST_TAG" --arg dig "$LIVE_DIGEST" \
@@ -516,7 +524,7 @@ jq -n \
   --arg now "$EVALUATED_AT" --arg head "$HEAD_SHA" --arg pr "${PR_NUM:-}" \
   --arg brun "${BUILD_RUN_ID:-}" --arg rrun "${REVIEW_RUN_ID:-}" \
   --argjson platforms "$PLATFORMS" --argjson checks "$CHECKS" \
-  --argjson perplat "$PER_PLATFORM" --argjson waived "$ALL_WAIVED" \
+  --slurpfile perplat /tmp/per-platform.json --slurpfile waived /tmp/all-waived.json \
   '{ metadata: { timestamp:$now, evaluatedAt:$now, reviewer:"review-actor",
                  reviewRunId:$rrun, buildRunId:$brun, pullRequest:$pr, commitSha:$head },
      subject: ({ leg:$leg, service:$svc, variant:$var, kind:$kind, trustClass:$tc,
@@ -525,7 +533,7 @@ jq -n \
                + (if $pmode != "" then {provenanceMode:$pmode} else {} end)),
      checks: $checks,
      cve_policy: { result:$verdict, policy:"data.tsc.pdp.decision",
-                   per_platform:$perplat, exceptions_applied:$waived },
+                   per_platform:$perplat[0], exceptions_applied:$waived[0] },
      verdict: $verdict, namespace: $ns }' > review-verdict.json
 
 cosign sign-blob --yes --tlog-upload=false --key env://COSIGN_PRIVATE_KEY \

@@ -191,6 +191,12 @@ jobs:
         # no network, no credential.
         run: ./scripts/test-private-source.sh
 
+      - name: Test the tool download retry
+        # fetch() gave up on a 503 after 6 seconds, which failed three builds
+        # of #80. Runs fetch(), extracted from install-tools.sh, against a
+        # local server: a longer 503 recovers, and a 404 still fails at once.
+        run: ./scripts/test-tool-download.sh
+
       - name: Policy self-test
         run: |
           set -euo pipefail

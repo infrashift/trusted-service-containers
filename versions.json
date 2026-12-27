@@ -131,14 +131,14 @@
     },
     "sshadowforge": {
       "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
-      "ref": "v0.0.0-20261205011816-4b5f09b8e156",
+      "ref": "v0.0.0-20261227204749-feb9f3c2edfe",
       "url": "https://github.com/infrashift/sshadowforge",
-      "commit": "4b5f09b8e156e7da9e60fcd460878a58ab6fa601",
+      "commit": "feb9f3c2edfeea68782ac8cfcfb423b109133df7",
       "private": true,
       "privateGoModules": [
         "github.com/infrashift/agentic-iam-controlplane"
       ],
-      "note": "First-party (ADR-008) and private (ADR-013). The pin is sshadowforge 4b5f09b8 (committed 2026-12-05T01:18:16Z), the head of its PR #1 to main, which carries the PLAN v2 to v8 series. Over the previous pin 34000258 it changes the Go source of the forge and adds three commands that its compose runs: sfd-door (the outer door of the gateway and sfd-gitd, its ADR-0065) and sfd-pw-bridge in the sshadowforge image, and sfd-jobs in the sshadowforge-git image. go.mod still requires agentic-iam-controlplane v0.1.1. SSHadowForge publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix), and the track admits only that shape, as for chit; when it starts tagging releases, replace the track with one for its release line in its own reviewed PR. go.mod requires the private module github.com/infrashift/agentic-iam-controlplane v0.1.1 (go.sum pins its h1 hashes), so the private fetch step downloads the module cache with the credential and the build runs with GOPROXY=off. One source, two images: sshadowforge (ubi9-micro) and sshadowforge-git (ubi9-minimal with git and ssh), as its Containerfile and scripts/build-images.sh build them. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
+      "note": "First-party (ADR-008) and private (ADR-013). The pin is sshadowforge feb9f3c2 (committed 2026-12-27T20:47:49Z), the merge of its PR #8 to main. Over the previous pin 4b5f09b8 it changes the Go source of the forge: the gateway and sfd-gitd accept PROXY v2 on a loopback TCP listener (SFD_DOOR_LISTEN and SFD_GITD_DOOR_LISTEN, for its openhashistack target), and a review thread can be resolved and reopened. Its Containerfile and scripts/build-images.sh did not change, so both images ship the same binaries. The two new commands, sfd-ronin-render and sfd-mesh-forward, are tools of the operator host, and no image of the forge has them. go.mod now asks for go 1.27.5 and golang.org/x/net v0.64.0. SSHadowForge publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix), and the track admits only that shape, as for chit; when it starts tagging releases, replace the track with one for its release line in its own reviewed PR. go.mod requires the private module github.com/infrashift/agentic-iam-controlplane v0.6.0 (go.sum pins its h1 hashes), so the private fetch step downloads the module cache with the credential and the build runs with GOPROXY=off. One source, two images: sshadowforge (ubi9-micro) and sshadowforge-git (ubi9-minimal with git and ssh), as its Containerfile and scripts/build-images.sh build them. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
     }
   },
   "toolchains": {
@@ -1574,7 +1574,7 @@
         "extraLdflags": "-s -w",
         "ldflagsVars": {},
         "noVersionSymbol": "SSHadowForge declares no version variable: scripts/build-images.sh builds every binary with -ldflags='-s -w' and no -X. The module version and vcs.revision are in the Go build info, and the image labels carry the pinned commit.",
-        "note": "The application image of SSHadowForge, as its Containerfile target `sshadowforge` ships it, on ubi9-micro: sfd-gateway (the HTTP and SSH front door, the primary binary and the entrypoint), sfd-projector, sfd-migrate, sfd-streams, sfd-init, sfd-probe (the health check of every service), sfd-keytool, and the two hooks sfd-gatekeeper (pre-receive) and sfd-branch-update (post-receive). sfd-forgery is not built: it is a test probe that publishes forged bus events, the forge's own package doc says the app image does not contain it, and a trusted image ships no tool for forging events; the forge's stack test must build it separately. The forge's compose starts each service with `command:` against an empty ENTRYPOINT; this image's ENTRYPOINT is sfd-gateway, so a service other than the gateway sets `entrypoint:`. go.mod asks for go 1.27.3, so the go1.27 toolchain. The private module github.com/infrashift/agentic-iam-controlplane comes from the module cache that the private fetch step downloads (ADR-013); the build runs with GOPROXY=off and `go mod verify`. CGO_ENABLED=0 and -trimpath as its build-images.sh."
+        "note": "The application image of SSHadowForge, as its Containerfile target `sshadowforge` ships it, on ubi9-micro: sfd-gateway (the HTTP and SSH front door, the primary binary and the entrypoint), sfd-projector, sfd-migrate, sfd-streams, sfd-init, sfd-probe (the health check of every service), sfd-keytool, and the two hooks sfd-gatekeeper (pre-receive) and sfd-branch-update (post-receive). sfd-forgery is not built: it is a test probe that publishes forged bus events, the forge's own package doc says the app image does not contain it, and a trusted image ships no tool for forging events; the forge's stack test must build it separately. The forge's compose starts each service with `command:` against an empty ENTRYPOINT; this image's ENTRYPOINT is sfd-gateway, so a service other than the gateway sets `entrypoint:`. go.mod asks for go 1.27.5, so the go1.27 toolchain. The private module github.com/infrashift/agentic-iam-controlplane comes from the module cache that the private fetch step downloads (ADR-013); the build runs with GOPROXY=off and `go mod verify`. CGO_ENABLED=0 and -trimpath as its build-images.sh."
       },
       "firstParty": {
         "noVendorBinary": true,
@@ -1592,7 +1592,7 @@
         "user": 1001,
         "tzdata": true
       },
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "reason": "Initial pin: sshadowforge main cbaab9ae. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 8080 is HTTP_ADDR of every service (the gateway's HTTP and the /healthz that sfd-probe reads), 9464 is METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
     },
     "sshadowforge-git": {
@@ -1668,7 +1668,7 @@
         "user": 1001,
         "tzdata": true
       },
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "reason": "Initial pin: sshadowforge main cbaab9ae. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 23231 is SFD_GITD_ADDR, 8080 HTTP_ADDR (health), 9464 METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
     }
   }

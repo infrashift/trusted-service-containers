@@ -67,8 +67,8 @@ COPY src/sshadowforge-git/ /src/
 # go.sum there. `go mod verify` checks the copy again before the build.
 COPY src/.gomodcache/sshadowforge-git/ /go/pkg/mod/
 
-# GOTOOLCHAIN=local: go.mod asks for go 1.27.4 and names no toolchain, so the
-# go1.27 toolchain pin must stay at or above 1.27.4. GOPROXY=off: no module
+# GOTOOLCHAIN=local: go.mod asks for go 1.27.5 and names no toolchain, so the
+# go1.27 toolchain pin must stay at or above 1.27.5. GOPROXY=off: no module
 # comes from the network; a module missing from the cache fails the build.
 ENV CGO_ENABLED=0 \
     GOOS=linux \

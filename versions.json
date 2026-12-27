@@ -236,15 +236,15 @@
         "runtime": {
           "tag": "3-debian13",
           "track": "^3-debian13$",
-          "digest": "sha256:c52d8e554fb7c498ef1db7bdd2ab439c48dfeb31e459d626402e2bbbe3f1d794"
+          "digest": "sha256:128600c5ec4967ee25e85a7dbc461d38f99e00978e34eee92e0f2dd9f91b5258"
         },
         "dev": {
           "tag": "3-debian13-dev",
           "track": "^3-debian13-dev$",
-          "digest": "sha256:060a0cafff3814190264a88061bcbfd7a1ec5a8e5d6e220352af27d0d1b5b5a1"
+          "digest": "sha256:402ac7aac827c6bf80b91977d87dcae3a2e905cc56850dd673b5d82d97885815"
         }
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-27",
       "reason": "Placeholder digests resolved 2026-08-24 with an authenticated dhi.io login (regctl manifest head, index digest). DHI repoints 3-debian13 itself, so the tag string never changes and only the digest moves; track is therefore an exact match."
     },
     "postgres": {
@@ -265,15 +265,15 @@
         "runtime": {
           "tag": "16-debian",
           "track": "^16-debian$",
-          "digest": "sha256:b5dde2a748199e346e7d59456b59931dbeef5a6b7c856e3f3586e17fff9b9239"
+          "digest": "sha256:8e4d5243c0210625d593d60b19b0ee6c449b834bac25fb445ab8632f51ccd503"
         },
         "dev": {
           "tag": "16-debian-dev",
           "track": "^16-debian-dev$",
-          "digest": "sha256:f0e1dd8819a3ea877cf57fea9c41c1205534374e97f9d8286cb24342242203df"
+          "digest": "sha256:8f5d779957610cb0c347a1ce0319599ada4c43a8edff9154b1eedce8462575c8"
         }
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-27",
       "reason": "Initial pin, runtime + dev, PostgreSQL 16. Exact tags rather than a regex range: DHI repoints the tag itself, so only the digest moves, and drift-upstream proposes it. The PostgreSQL 17 pair (runtime17/dev17, tags 17-debian and 17-debian-dev, added 2026-09-15) was removed 2026-11-14: HALO and Chit, its only consumers, moved to the postgresql17 package-track image (PR #55), which replaces it. The 16 pair stays because ansible-collection-infrashift-hashistack still pins trusted/postgres 16 by digest; remove this entry, and waiver EXC-2026-0034 with it, once that consumer moves. Removing the variants does not delete the images already published to GHCR."
     },
     "nexus3": {

@@ -622,3 +622,23 @@ exceptions:
       pins v0.63.0; the fix is v0.64.0, which is on prometheus main. CPU denial
       of service; govulncheck finds a call path to 7051. 30 days, because the
       fix is upstream.
+
+  - id: EXC-2026-0062
+    image: traefik
+    variant: "dev"
+    package: "perl-base"
+    cves:
+      - CVE-2026-151128
+      - CVE-2026-151129
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-01-26T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/the-dhi-postgres-and-traefik-images-have-debian-base-findings-that-only-docker-can-clear--01a1838a11fc.md"
+    justification: >-
+      Both Criticals are in the Module::Load module of perl-base, and no fixed
+      package exists (fix state: not-fixed) in the newest DHI digest of
+      3-debian13-dev on 2026-12-27. We copy DHI images by digest, so only a
+      Docker rebuild clears them. A program must pass untrusted module names to
+      Module::Load to be at risk. Only the dev variant has the package; the
+      runtime variant is clean. 30 days: re-pin at the next DHI rebuild and
+      delete this entry.

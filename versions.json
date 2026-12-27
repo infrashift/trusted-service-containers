@@ -67,9 +67,9 @@
     },
     "dapr": {
       "track": "^v1\\.18\\.[0-9]+$",
-      "ref": "v1.18.10",
+      "ref": "v1.18.12",
       "url": "https://github.com/dapr/dapr",
-      "commit": "9afd6ada6bd9c8abaa2b38441946a34c9a18998c",
+      "commit": "870012c7c39a57850ab03f048d4c3f514b479788",
       "lockstep": [
         "daprd",
         "dapr-placement",
@@ -895,12 +895,12 @@
         "trustClass": "none",
         "reproducibilityTier": "best-effort",
         "amd64": {
-          "tag": "1.18.10-linux-amd64",
-          "digest": "sha256:c649a0b5ea9d1ee43e97c6f65b6cc812f43657908a2ac06f7d18495e411b1586"
+          "tag": "1.18.12-linux-amd64",
+          "digest": "sha256:c47d3536d622f73ba88c6fe151d40ff1fe2d2d27ac7254dea4a5962f53c16388"
         },
         "arm64": {
-          "tag": "1.18.10-linux-arm64",
-          "digest": "sha256:b29e561832595ffbc94075a6442d918cc8e183fdf0427737fe115ec6c74022f6"
+          "tag": "1.18.12-linux-arm64",
+          "digest": "sha256:5689c34c894587e35c87fa0f1226a35c24c0a509bb22a4b227cc66e5a5d995fb"
         }
       },
       "runtime": {
@@ -920,7 +920,7 @@
         "userNote": "Upstream runs 65532:65532 and the Dapr Helm chart pins runAsUser: 65532. We use 1001 per repo convention, so a Helm deployment needs an override. The /daprd compat symlink exists because the injector may emit command: [\"/daprd\"].",
         "portNote": "Ports are from documentation, not from the pinned source. VERIFY against cmd/daprd options before relying on them."
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-27",
       "reason": "Initial pin. Moved up from 1.14.4, which is outside Dapr's N-2 support window."
     },
     "dapr-placement": {
@@ -956,12 +956,12 @@
         "trustClass": "none",
         "reproducibilityTier": "best-effort",
         "amd64": {
-          "tag": "1.18.10-linux-amd64",
-          "digest": "sha256:7b87036d05cbf31870c49ced728f5d7cf18ee35bc88d9691238e579690eef0d6"
+          "tag": "1.18.12-linux-amd64",
+          "digest": "sha256:df423852ab7438b22362fcecfd5a91a6803841827caf4ff1d60331929ad70aed"
         },
         "arm64": {
-          "tag": "1.18.10-linux-arm64",
-          "digest": "sha256:a7cb4382f1b1bd8fe3a6d3436f53725d59584f015f2de55c186a8ee46be81481"
+          "tag": "1.18.12-linux-arm64",
+          "digest": "sha256:41ee8fb6f834f0493ac1cf53e94483a4487d6c05f3a76936535a08782c0ab7ff"
         },
         "note": "daprio/placement is the dedicated single-binary image. daprio/dapr is the kitchen-sink image carrying all six control-plane binaries and is the wrong cross-check source."
       },
@@ -981,7 +981,7 @@
         "tzdata": true,
         "portNote": "From documentation. VERIFY against cmd/placement options."
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-27",
       "reason": "Initial pin. Built from the same source checkout as daprd and dapr-scheduler; sources.dapr.lockstep prevents drift."
     },
     "dapr-scheduler": {
@@ -1017,12 +1017,12 @@
         "trustClass": "none",
         "reproducibilityTier": "best-effort",
         "amd64": {
-          "tag": "1.18.10-linux-amd64",
-          "digest": "sha256:24aca8e88ba165adc2ed58a99bcc6815ccea4705f9b0bde2c4a346cc415038b6"
+          "tag": "1.18.12-linux-amd64",
+          "digest": "sha256:7650e4ca49b9f8792287fc280ccec26d38ef438c4744c9b46824ad8504d97b99"
         },
         "arm64": {
-          "tag": "1.18.10-linux-arm64",
-          "digest": "sha256:8b769609e63289f9dce2ab5a34bd9a15c18e86cdc44e637c4c92042a3cebb688"
+          "tag": "1.18.12-linux-arm64",
+          "digest": "sha256:93580cad132b61146b066e082555e9b7d33901a94ab849fe99037a0caf6912ac"
         }
       },
       "runtime": {
@@ -1043,7 +1043,7 @@
         "portNote": "From documentation. VERIFY against cmd/scheduler options.",
         "volumeNote": "The scheduler keeps an embedded etcd store; confirm the default data dir at the pinned tag before relying on this path."
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-27",
       "reason": "Initial pin. Required from Dapr 1.15+ for actor reminders and workflows; the user is migrating from 1.14 where it did not exist."
     },
     "prometheus": {

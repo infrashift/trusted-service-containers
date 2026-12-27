@@ -9,7 +9,7 @@ tags:
   - "first-party"
   - "private-source"
 created: "2026-11-28T17:10:00-06:00"
-timestamp: "2026-11-29T08:00:00-06:00"
+timestamp: "2026-12-27T14:54:43-06:00"
 description: "The git image of SSHadowForge: sfd-gitd, sfd-dispatcher, the two hooks and the probe with git-core and openssh-clients, built first-party from a private pinned commit onto ubi9-minimal."
 status: "draft"
 generated:
@@ -55,6 +55,16 @@ The runtime stage runs `microdnf upgrade` first, as the native images do. On 202
 * Ports: 23231 (`SFD_GITD_ADDR`), 8080 (`HTTP_ADDR`, `/healthz`), 9464 (`METRICS_ADDR`).
 * User: 1001 (`sfd`), group 0, `HOME=/tmp`, as the forge's image. `/var/lib/sfd-gitd/repos` is owned by 1001:0. The forge's compose mounts a volume at `/var/lib/sfd-gitd`.
 * 1001:0 owns `/run/sfd-door`, with the mode 0750, as in the forge's image. `sfd-gitd` listens there on the Unix socket of `sfd-door`. A new volume of the sockets that the forge mounts there gets this owner.
+
+## Smoke tests and scan on 2026-12-27 (`feb9f3c2`)
+
+Local amd64 build of the pin `feb9f3c2`, as for [sshadowforge](/images/sshadowforge--01a2246860da.md):
+
+1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed.
+2. `git --version` printed 2.52.1. The user is `uid=1001(sfd) gid=0(root)`. `/run/sfd-door` is `sfd:root` with the mode 0750. `/usr/bin` has the six binaries.
+3. `go version -m` on `sfd-gitd` shows go1.27.5, `agentic-iam-controlplane v0.6.0`, `vcs.revision=feb9f3c2…` and `vcs.modified=false`.
+4. grype found no vulnerability in a Go module, and no Critical. The findings are 4 Highs with no fix (3 in `krb5-libs`, 1 in `expat`), 109 Medium and 123 Low, all in the RPMs. We used the grype database built on 2026-12-27.
+5. The forge's `stack-test` on rootless Podman passed (25 PASS) with the two local images in place of its pins.
 
 ## Smoke tests and scan on 2026-12-04 (`4b5f09b8`)
 

@@ -9,7 +9,7 @@ tags:
   - "first-party"
   - "private-source"
 created: "2026-11-28T17:10:00-06:00"
-timestamp: "2026-11-29T08:00:00-06:00"
+timestamp: "2026-12-27T14:54:43-06:00"
 description: "The application image of SSHadowForge: the gateway, projector, oneshots, probe, keytool and the two hooks, built first-party from a private pinned commit onto ubi9-micro with go1.27."
 status: "draft"
 generated:
@@ -31,11 +31,11 @@ sshadowforge is the application image of SSHadowForge, the event-sourced Git for
 
 Build track. We compile eleven binaries from the pinned `sources.sshadowforge` commit onto our `ubi9-micro` base, with `Containerfiles/sshadowforge.Containerfile`. See [Build track](/architecture/build-track--01a18382f2d2.md).
 
-SSHadowForge publishes no release tags. So `sources.sshadowforge.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. The pin is `4b5f09b8`, the head of the forge's pull request #1 to `main` on 2026-12-04. The pin adds three commands of the forge's compose: `sfd-door` and `sfd-pw-bridge` in this image, and `sfd-jobs` in [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md). Its `go.mod` still requires `agentic-iam-controlplane` v0.1.1. The previous pin was `34000258`. It changed no Go source of the forge, and its `go.mod` moved the private module to v0.1.1. The first pin was `883c3c75`. Its `go.mod` required `github.com/klauspost/compress` v1.18.5, which had a fixable High. `cbaab9ae` moves that module to v1.20.4. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
+SSHadowForge publishes no release tags. So `sources.sshadowforge.ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. The pin is `feb9f3c2`, the merge of the forge's pull request #8 to `main` on 2026-12-27. It adds a loopback TCP listener with PROXY v2 to `sfd-gateway` and `sfd-gitd`. The binaries of the two images are the same as on the previous pin. Its `go.mod` requires `agentic-iam-controlplane` v0.6.0 and go 1.27.5. The previous pin was `4b5f09b8`, the head of the forge's pull request #1 on 2026-12-04. That pin added three commands of the forge's compose: `sfd-door` and `sfd-pw-bridge` in this image, and `sfd-jobs` in [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md). Its `go.mod` required `agentic-iam-controlplane` v0.1.1. The pin before it was `34000258`. It changed no Go source of the forge, and its `go.mod` moved the private module to v0.1.1. The first pin was `883c3c75`. Its `go.mod` required `github.com/klauspost/compress` v1.18.5, which had a fixable High. `cbaab9ae` moves that module to v1.20.4. See [SSHadowForge pins klauspost/compress v1.18.5 with a fixable High](/issues/sshadowforge-pins-klauspost-compress-v1-18-5-with-a-fixable-high--01a2246860dc.md).
 
 ## Private source
 
-The source repository is private, and `go.mod` requires the private module `github.com/infrashift/agentic-iam-controlplane` v0.1.1. The source sets `private: true` and lists that module in `privateGoModules`. See [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md).
+The source repository is private, and `go.mod` requires the private module `github.com/infrashift/agentic-iam-controlplane` v0.6.0. The source sets `private: true` and lists that module in `privateGoModules`. See [ADR-013](/decisions/adr-013-a-private-source-is-fetched-with-a-read-only-credential--01a22453c3f6.md).
 
 * The private fetch step fetches the commit and runs `go mod download` with the read-only token. The token must read both repositories.
 * The build runs with `GOPROXY=off` from that module cache, after `go mod verify`.
@@ -43,7 +43,7 @@ The source repository is private, and `go.mod` requires the private module `gith
 
 ## Toolchain
 
-`go.mod` asks for go 1.27.3, so the image uses the `go1.27` toolchain pin. See [Toolchain pins](/architecture/toolchain-pins--01a18382f31f.md).
+`go.mod` asks for go 1.27.5, so the image uses the `go1.27` toolchain pin. See [Toolchain pins](/architecture/toolchain-pins--01a18382f31f.md).
 
 ## Trust class and provenance mode
 
@@ -78,6 +78,16 @@ We do not build `sfd-forgery`. It publishes forged bus events for the stack test
 * Ports: 8080 (`HTTP_ADDR` of each service, and `/healthz`), 9464 (`METRICS_ADDR`).
 * User: 1001 (`sfd`), group 0. 1001:0 owns `/run/sfd-door`, with the mode 0750, as in the forge's image. The gateway listens there on the Unix socket of `sfd-door`.
 * Build: `CGO_ENABLED=0`, `GOWORK=off`, `-trimpath`, `-s -w`, `GOTOOLCHAIN=local`, `GOPROXY=off`. No `-X`: the forge has no version variable (`noVersionSymbol`).
+
+## Smoke tests and scan on 2026-12-27 (`feb9f3c2`)
+
+We fetched the pin `feb9f3c2` from a local clone of the forge with `scripts/fetch-source.sh`. We downloaded the module cache with the Go credential of the operator. We built the image for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. We did not push it. This does not show that CI can fetch the source.
+
+1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed. The smoke tests did not change.
+2. In the image, the user is `uid=1001(sfd) gid=0(root)`. `/run/sfd-door` is `sfd:root` with the mode 0750. `/usr/bin` has the eleven binaries.
+3. `go version -m` on `sfd-gateway` shows go1.27.5, the module `v0.0.0-20261227204749-feb9f3c2edfe`, `agentic-iam-controlplane v0.6.0` with its `go.sum` hash, `golang.org/x/net` v0.64.0, `vcs.revision=feb9f3c2…` and `vcs.modified=false`.
+4. grype found no vulnerability in a Go module, and no Critical or High. The findings are 15 Low and 17 Medium in the RPMs of the base. We used the grype database built on 2026-12-27.
+5. The forge's `stack-test` on rootless Podman passed (25 PASS) with this image and [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md) in place of its pins, and with ACP v0.6.0.
 
 ## Smoke tests and scan on 2026-12-04 (`4b5f09b8`)
 

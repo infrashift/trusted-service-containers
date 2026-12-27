@@ -174,13 +174,13 @@
       "trustClass": "internal",
       "verifyKey": ".github/pdp/public-keys/upstream/trusted-base-images-release.pub",
       "amd64": {
-        "digest": "sha256:f024088541e1220e3809020f238809cc048cb5e5123527e26e39a11d75440efe"
+        "digest": "sha256:c7a7021b7bfadc05273e88da80a8a108b38f02c9497a5659dd8d9ea76fa99f1b"
       },
       "arm64": {
-        "digest": "sha256:4f93842687d19ffa7abf51233bc538bf4e0783f6e11a6a6990114949214aefb7"
+        "digest": "sha256:34947525f4201838c4401d582beb485fa763530ba75260bffe81fe776f847774"
       },
       "note": "VERIFIED 2026-08-18: ships NO CA trust bundle, NO tzdata, and NO UID 1001 in /etc/passwd. It DOES have bash, coreutils and glibc, so RUN works. Registry path is trusted-base-images, not trusted-base-oci-images (the sibling's directory name differs from its git remote). arm64 is published as arm64/v8; always pin by digest.",
-      "updated": "2026-10-28"
+      "updated": "2026-12-27"
     },
     "ubi9-minimal": {
       "image": "ghcr.io/infrashift/trusted-base-images/trusted/ubi9-minimal",
@@ -194,7 +194,7 @@
         "digest": "sha256:073a8431f9610056ef5ba271a28e0d836de1fdd7f29bda13cf97dc2cb8642fcc"
       },
       "note": "Donor for /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem only. Assert the copied bundle is >100000 bytes so a truncated one fails loudly. Since 2026-11-14 also the RUNTIME base of the package-track image postgresql17 (ADR-009), whose Containerfile upgrades it from the signed UBI repositories before it installs anything.",
-      "updated": "2026-10-28"
+      "updated": "2026-12-27"
     }
   },
   "packageRepos": {

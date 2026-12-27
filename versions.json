@@ -274,7 +274,7 @@
         }
       },
       "updated": "2026-12-27",
-      "reason": "Initial pin, runtime + dev, PostgreSQL 16. Exact tags rather than a regex range: DHI repoints the tag itself, so only the digest moves, and drift-upstream proposes it. The PostgreSQL 17 pair (runtime17/dev17, tags 17-debian and 17-debian-dev, added 2026-09-15) was removed 2026-11-14: HALO and Chit, its only consumers, moved to the postgresql17 package-track image (PR #55), which replaces it. The 16 pair stays because ansible-collection-infrashift-hashistack still pins trusted/postgres 16 by digest; remove this entry, and waiver EXC-2026-0034 with it, once that consumer moves. Removing the variants does not delete the images already published to GHCR."
+      "reason": "Initial pin, runtime + dev, PostgreSQL 16. Exact tags rather than a regex range: DHI repoints the tag itself, so only the digest moves, and drift-upstream proposes it. The PostgreSQL 17 pair (runtime17/dev17, tags 17-debian and 17-debian-dev, added 2026-09-15) was removed 2026-11-14: HALO and Chit, its only consumers, moved to the postgresql17 package-track image (PR #55), which replaces it. The 16 pair stays because ansible-collection-infrashift-hashistack still pins trusted/postgres 16 by digest; remove this entry once that consumer moves. Removing the variants does not delete the images already published to GHCR."
     },
     "nexus3": {
       "kind": "mirror",

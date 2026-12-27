@@ -11,7 +11,7 @@ tags:
   - "cve"
   - "waiver"
 created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-12-27T11:21:03-06:00"
+timestamp: "2026-12-27T17:11:42-06:00"
 description: "postgres and traefik are DHI mirrors with Critical Debian base findings that only a Docker rebuild clears; their waivers expire on 2026-11-22."
 x:
   github: 6
@@ -69,6 +69,7 @@ The DHI images of postgres and traefik have Critical findings in their Debian ba
 * **Re-pin, 2026-12-27 (PR #80):** the four pins moved to the newest digests on their tags. A local scan of `traefik` `runtime` had no blocking finding. `traefik` `dev` had two Criticals in `perl-base` with no fix, `CVE-2026-151128` and `CVE-2026-151129`. The owner accepted them until 2027-01-26 with `EXC-2026-0062`.
 * **The review gave no verdict for postgres, 2026-12-27:** `scripts/review-leg.sh` passed the findings to `jq` as one argument, and Linux limits one argument to 128 KiB. The script now uses files, and `scripts/test-review-verdict.sh` tests it with 2000 findings.
 * `EXC-2026-0034` expired on 2026-12-14 and is not renewed. The postgres mirror stays in `observe` mode and in `quarantine/`.
+* **The two postgres waivers are removed, 2026-12-27:** a change deletes `EXC-2026-0034` and `EXC-2026-0008`. In the review of PR #81, neither waived a finding. `CVE-2026-6653` in `libxml2` still blocks both 16 variants. The two `perl-base` Criticals also block `postgres` `dev`. No waiver accepts these findings.
 
 ## Acceptance criteria
 
@@ -76,13 +77,13 @@ The DHI images of postgres and traefik have Critical findings in their Debian ba
 - [ ] A decision records whether the scan reads the DHI OpenVEX attestation.
 - [ ] A new pin clears each blocking finding, or a waiver with a current justification covers it.
 - [x] Before 2026-11-22, a new review renews `EXC-2026-0002` and `EXC-2026-0003`, or a change removes them. (2026-11-14: `EXC-2026-0034` renews 7 of the 15 postgres CVEs until 2026-12-14. `EXC-2026-0003` is not renewed: none of its 6 CVEs match. See [Six waivers renew the 2026-11-22 expiries; traefik needs none](/findings/six-waivers-renew-the-2026-11-22-expiries-traefik-needs-none--01a1dc27b857.md).)
-- [ ] Before 2026-12-14, re-pin the postgres 16 DHI digests if they are stale, and read the scan. Then renew or remove `EXC-2026-0034`. (2026-11-14: the two 17 digests are removed, see PR #56. `verify-mirror-pins` reported the two 16 pins current.)
+- [x] Before 2026-12-14, re-pin the postgres 16 DHI digests if they are stale, and read the scan. Then renew or remove `EXC-2026-0034`. (2026-11-14: the two 17 digests are removed, see PR #56. `verify-mirror-pins` reported the two 16 pins current. 2026-12-27: PR #80 moved the pins, and a change removed the waiver.)
 - [x] A trusted PostgreSQL 17 image on UBI exists in this repository: postgresql17 (2026-11-14).
 - [x] HALO uses postgresql17 (2026-11-14, in the local HALO tree).
 - [x] Chit uses postgresql17 (2026-11-14, Chit PR #8).
 - [x] A change removes the DHI postgres 17 variants `runtime17` and `dev17` (2026-11-14, PR #56).
 - [ ] `ansible-collection-infrashift-hashistack` moves off the DHI postgres 16 image.
-- [ ] A change removes the DHI `postgres` entry and `EXC-2026-0034`.
+- [ ] A change removes the DHI `postgres` entry. (`EXC-2026-0034` is removed, 2026-12-27.)
 
 ## Related
 

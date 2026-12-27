@@ -8,7 +8,7 @@ tags:
   - "native"
   - "python"
 created: "2026-11-15T07:41:28-06:00"
-timestamp: "2026-11-15T08:40:00-06:00"
+timestamp: "2026-12-27T17:11:42-06:00"
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/litellm.Containerfile"
 sources:
@@ -45,7 +45,7 @@ Native track (kind `native`, language `python`). See [ADR-010: Valkey and LiteLL
 
 See `versions.json` for the current value. The image starts in `observe`. For the first scan, see [The first litellm scan found no Python finding and 14 krb5-libs Highs on 2026-11-15](/findings/the-first-litellm-scan-found-no-python-finding-and-14-krb5-libs-highs-on-2026-11-15--01a1df7103a8.md).
 
-The 14 fixable `krb5-libs` Highs of the `ubi9-minimal` base are waived by `EXC-2026-0043` until 2026-12-15, by the owner's decision of 2026-11-15. UBI did not carry the fix (`1.21.1-10.el9_9.2`) on that date. With the waiver, a leg with no other blocking finding goes to `trusted/`. See [Two waivers accept the krb5-libs Highs in valkey and litellm until 2026-12-15](/findings/two-waivers-accept-the-krb5-libs-highs-in-valkey-and-litellm-until-2026-12-15--01a1df9f1d8d.md).
+On 2026-11-15 the image had 14 fixable `krb5-libs` Highs of the `ubi9-minimal` base, and `EXC-2026-0043` accepted them until 2026-12-15. UBI now has the fix (`1.21.1-10.el9_9.2`), and a change removed the waiver on 2026-12-27. See [Two waivers accept the krb5-libs Highs in valkey and litellm until 2026-12-15](/findings/two-waivers-accept-the-krb5-libs-highs-in-valkey-and-litellm-until-2026-12-15--01a1df9f1d8d.md).
 
 ## Interface
 

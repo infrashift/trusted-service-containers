@@ -5,21 +5,21 @@ type: "issue"
 kind: "issue"
 tags:
   - "issue"
-  - "open"
+  - "resolved"
   - "postgresql17"
   - "valkey"
   - "litellm"
   - "cve"
   - "waiver"
 created: "2026-11-14T20:55:50-06:00"
-timestamp: "2026-11-15T08:35:00-06:00"
-description: "RHEL fixed 14 krb5-libs Highs in 1.21.1-10.el9_9.2; the UBI repositories had only el9_8.1, so postgresql17 waives them until 2026-12-14, and valkey and litellm until 2026-12-15."
+timestamp: "2026-12-27T17:11:42-06:00"
+description: "RHEL fixed 14 krb5-libs Highs in 1.21.1-10.el9_9.2; UBI now has that build, so the waivers of postgresql17, valkey and litellm are removed."
 x:
   waivers:
     - "EXC-2026-0041"
     - "EXC-2026-0042"
     - "EXC-2026-0043"
-status: "draft"
+status: "deprecated"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/.github/pdp/exceptions.yaml"
 sources:
   - resource: "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/repodata/repomd.xml"
@@ -46,11 +46,19 @@ The [postgresql17](/images/postgresql17--01a1dd2247ba.md) image has 14 High find
 
 ## Acceptance criteria
 
-- [ ] `ubi-9-baseos` carries `krb5-libs-1.21.1-10.el9_9.2` or later.
-- [ ] A rebuild of postgresql17 shows 0 `krb5-libs` findings.
-- [ ] A rebuild of valkey shows 0 `krb5-libs` findings.
-- [ ] A rebuild of litellm shows 0 `krb5-libs` findings.
-- [ ] A change removes `EXC-2026-0041`, `EXC-2026-0042` and `EXC-2026-0043` from `.github/pdp/exceptions.yaml`, and the `test_register_*` tests from `.github/pdp/policies_test.rego`.
+- [x] `ubi-9-baseos` carries `krb5-libs-1.21.1-10.el9_9.2` or later.
+- [x] A rebuild of postgresql17 shows 0 `krb5-libs` findings.
+- [x] A rebuild of valkey shows 0 `krb5-libs` findings.
+- [x] A rebuild of litellm shows 0 `krb5-libs` findings.
+- [x] A change removes `EXC-2026-0041`, `EXC-2026-0042` and `EXC-2026-0043` from `.github/pdp/exceptions.yaml`, and the `test_register_*` tests from `.github/pdp/policies_test.rego`.
+
+## Resolution
+
+Resolved on 2026-12-27.
+
+* `ubi-9-baseos` has `krb5-libs-1.21.1-10.el9_9.2`. The published `postgresql17` and `valkey` images have that build.
+* The full review of PR #81 found no blocking `krb5-libs` finding in postgresql17, valkey or litellm. litellm has two other findings, both in `orjson`.
+* A change removes the three waivers and the `test_register_*` tests. The new test `test_exception_for_other_cve_does_not_waive` keeps the check that a waiver covers only its own CVEs.
 
 ## Related
 

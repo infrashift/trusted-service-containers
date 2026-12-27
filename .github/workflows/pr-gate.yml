@@ -180,6 +180,12 @@ jobs:
         # against zero, one and many downloaded artifacts.
         run: ./scripts/test-artifact-summaries.sh
 
+      - name: Test the review of an image with many findings
+        # review-leg.sh passed the findings as one argument, and Linux limits
+        # that to 128 KiB, so the postgres review of #80 gave no verdict.
+        # Runs the jq blocks extracted from review-leg.sh on a large input.
+        run: ./scripts/test-review-verdict.sh
+
       - name: Test the private source path
         # ADR-013, against a fixture versions.json and copies of the workflows:
         # no network, no credential.

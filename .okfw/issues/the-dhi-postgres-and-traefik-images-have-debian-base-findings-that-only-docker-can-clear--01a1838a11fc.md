@@ -11,7 +11,7 @@ tags:
   - "cve"
   - "waiver"
 created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+timestamp: "2026-12-27T11:21:03-06:00"
 description: "postgres and traefik are DHI mirrors with Critical Debian base findings that only a Docker rebuild clears; their waivers expire on 2026-11-22."
 x:
   github: 6
@@ -19,6 +19,7 @@ x:
     - "EXC-2026-0002"
     - "EXC-2026-0003"
     - "EXC-2026-0034"
+    - "EXC-2026-0062"
 status: "draft"
 generated:
   by: "claude-code/opus-5-5"
@@ -64,6 +65,10 @@ The DHI images of postgres and traefik have Critical findings in their Debian ba
 * The remaining steps are:
   1. `ansible-collection-infrashift-hashistack` moves off the DHI postgres 16 image, with a dump and a restore of its data.
   2. Then a separate change removes the DHI `postgres` entry from `versions.json` and removes `EXC-2026-0034` (and the other postgres waivers) from `.github/pdp/exceptions.yaml`. The traefik part of this issue stays open.
+
+* **Re-pin, 2026-12-27 (PR #80):** the four pins moved to the newest digests on their tags. A local scan of `traefik` `runtime` had no blocking finding. `traefik` `dev` had two Criticals in `perl-base` with no fix, `CVE-2026-151128` and `CVE-2026-151129`. The owner accepted them until 2027-01-26 with `EXC-2026-0062`.
+* **The review gave no verdict for postgres, 2026-12-27:** `scripts/review-leg.sh` passed the findings to `jq` as one argument, and Linux limits one argument to 128 KiB. The script now uses files, and `scripts/test-review-verdict.sh` tests it with 2000 findings.
+* `EXC-2026-0034` expired on 2026-12-14 and is not renewed. The postgres mirror stays in `observe` mode and in `quarantine/`.
 
 ## Acceptance criteria
 

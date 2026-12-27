@@ -95,101 +95,6 @@ exceptions:
       8.14.1-2+deb13u7, so a re-pin may clear part of this set. The 30-day window
       bridges until that re-pin is scanned; do not renew without it.
 
-  - id: EXC-2026-0035
-    image: hydra
-    variant: "*"
-    package: "*"
-    cves:
-      - GHSA-78h2-9frx-2jm8
-      - GHSA-hrxh-6v49-42gf
-      - GHSA-mh2q-q3fh-2475
-      - GHSA-r9w3-57w2-gch2
-      - GHSA-xgrm-4fwx-7qm8
-      - GO-2026-5026
-      - GO-2026-5970
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
-    justification: >-
-      Vendored Go findings in Ory hydra v26.2.0: go-jose v3, grpc, otel, hydra/v2,
-      pgx/v5 (Critical), x/net and x/text, all still matched on 2026-11-14.
-      Ory v26.2.0 is still the newest release of the lockstep services
-      (2026-11-14), and the owner decided on 2026-11-14 to keep all four Ory
-      images. Renewal of EXC-2026-0004, minus GHSA-x744-4wpc-v9h2, which no longer
-      matches a finding. Expires with the Ory grpc waivers (EXC-2026-0009 to
-      0012) so the Ory register has fewer review dates.
-
-  - id: EXC-2026-0036
-    image: kratos
-    variant: "*"
-    package: "*"
-    cves:
-      - GHSA-78h2-9frx-2jm8
-      - GHSA-hrxh-6v49-42gf
-      - GHSA-mh2q-q3fh-2475
-      - GHSA-xgrm-4fwx-7qm8
-      - GO-2026-5026
-      - GO-2026-5970
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
-    justification: >-
-      Vendored Go findings in Ory kratos v26.2.0: go-jose v3 and v4, grpc, otel,
-      pgx/v5 (Critical), x/net and x/text, all still matched on 2026-11-14.
-      Ory v26.2.0 is still the newest release of the lockstep services
-      (2026-11-14), and the owner decided on 2026-11-14 to keep all four Ory
-      images. Renewal of EXC-2026-0005, minus GHSA-x744-4wpc-v9h2, which no longer
-      matches a finding. Expires with the Ory grpc waivers (EXC-2026-0009 to
-      0012) so the Ory register has fewer review dates.
-
-  - id: EXC-2026-0037
-    image: keto
-    variant: "*"
-    package: "*"
-    cves:
-      - GHSA-hrxh-6v49-42gf
-      - GHSA-mh2q-q3fh-2475
-      - GHSA-xgrm-4fwx-7qm8
-      - GO-2026-5026
-      - GO-2026-5970
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
-    justification: >-
-      Vendored Go findings in Ory keto v26.2.0: grpc, otel, pgx/v5 (Critical),
-      x/net and x/text, all still matched on 2026-11-14.
-      Ory v26.2.0 is still the newest release of the lockstep services
-      (2026-11-14), and the owner decided on 2026-11-14 to keep all four Ory
-      images. Renewal of EXC-2026-0006, minus GHSA-x744-4wpc-v9h2, which no longer
-      matches a finding. Expires with the Ory grpc waivers (EXC-2026-0009 to
-      0012) so the Ory register has fewer review dates.
-
-  - id: EXC-2026-0038
-    image: oathkeeper
-    variant: "*"
-    package: "*"
-    cves:
-      - GHSA-78h2-9frx-2jm8
-      - GHSA-hrxh-6v49-42gf
-      - GHSA-mh2q-q3fh-2475
-      - GO-2026-4918
-      - GO-2026-5026
-      - GO-2026-5970
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
-    justification: >-
-      Vendored Go findings in Ory oathkeeper v26.2.0: go-jose v3 and v4, grpc,
-      otel, x/net and x/text, all still matched on 2026-11-14.
-      Ory v26.2.0 is still the newest release of the lockstep services
-      (2026-11-14), and the owner decided on 2026-11-14 to keep all four Ory
-      images. Renewal of EXC-2026-0007 in full. Expires with the Ory grpc waivers (EXC-2026-0009 to
-      0012) so the Ory register has fewer review dates.
-
   - id: EXC-2026-0008
     image: postgres
     variant: "*"
@@ -208,495 +113,6 @@ exceptions:
       libcurl -- it is installed only as a package dependency of postgresql-16
       and llvm-19 (readelf NEEDED, 2026-09-30). Also present in the digest
       these pins replace. Cleared by the next DHI rebuild drift proposes.
-
-  - id: EXC-2026-0009
-    image: hydra
-    variant: "*"
-    package: "google.golang.org/grpc"
-    cves:
-      - GHSA-2v4p-qf9q-27wj
-      - GHSA-vp52-pcj8-j9qc
-    issued:  "2026-09-30T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/22"
-    justification: >-
-      grpc v1.79.3 vendored by Ory v26.2.0, the latest upstream release; fixed in
-      grpc 1.82.2 / 1.83.1. We build upstream source unmodified at a pinned
-      commit, so clearing these means an upstream release or forking go.mod.
-      Also present in the digest currently promoted to trusted/.
-      Re-triage on the next upstream release drift proposes.
-
-  - id: EXC-2026-0010
-    image: kratos
-    variant: "*"
-    package: "google.golang.org/grpc"
-    cves:
-      - GHSA-2v4p-qf9q-27wj
-      - GHSA-vp52-pcj8-j9qc
-    issued:  "2026-09-30T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/22"
-    justification: >-
-      grpc v1.79.3 vendored by Ory v26.2.0, the latest upstream release; fixed in
-      grpc 1.82.2 / 1.83.1. We build upstream source unmodified at a pinned
-      commit, so clearing these means an upstream release or forking go.mod.
-      Also present in the digest currently promoted to trusted/.
-      Re-triage on the next upstream release drift proposes.
-
-  - id: EXC-2026-0011
-    image: keto
-    variant: "*"
-    package: "google.golang.org/grpc"
-    cves:
-      - GHSA-2v4p-qf9q-27wj
-      - GHSA-vp52-pcj8-j9qc
-    issued:  "2026-09-30T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/22"
-    justification: >-
-      grpc v1.79.3 vendored by Ory v26.2.0, the latest upstream release; fixed in
-      grpc 1.82.2 / 1.83.1. We build upstream source unmodified at a pinned
-      commit, so clearing these means an upstream release or forking go.mod.
-      Also present in the digest currently promoted to trusted/.
-      Re-triage on the next upstream release drift proposes.
-
-  - id: EXC-2026-0012
-    image: oathkeeper
-    variant: "*"
-    package: "google.golang.org/grpc"
-    cves:
-      - GHSA-2v4p-qf9q-27wj
-      - GHSA-vp52-pcj8-j9qc
-    issued:  "2026-09-30T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/22"
-    justification: >-
-      grpc v1.79.3 vendored by Ory v26.2.0, the latest upstream release; fixed in
-      grpc 1.82.2 / 1.83.1. We build upstream source unmodified at a pinned
-      commit, so clearing these means an upstream release or forking go.mod.
-      Also present in the digest currently promoted to trusted/.
-      Re-triage on the next upstream release drift proposes.
-
-  - id: EXC-2026-0013
-    image: daprd
-    variant: "*"
-    package: "google.golang.org/grpc"
-    cves:
-      - GHSA-2v4p-qf9q-27wj
-      - GHSA-vp52-pcj8-j9qc
-    issued:  "2026-09-30T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/22"
-    justification: >-
-      grpc v1.82.1 vendored by Dapr v1.18.4, the latest upstream release; fixed in
-      grpc 1.82.2 / 1.83.1. We build upstream source unmodified at a pinned
-      commit, so clearing these means an upstream release or forking go.mod.
-      Also present in the digest currently promoted to trusted/.
-      Re-triage on the next upstream release drift proposes.
-
-  - id: EXC-2026-0014
-    image: dapr-placement
-    variant: "*"
-    package: "google.golang.org/grpc"
-    cves:
-      - GHSA-2v4p-qf9q-27wj
-      - GHSA-vp52-pcj8-j9qc
-    issued:  "2026-09-30T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/22"
-    justification: >-
-      grpc v1.82.1 vendored by Dapr v1.18.4, the latest upstream release; fixed in
-      grpc 1.82.2 / 1.83.1. We build upstream source unmodified at a pinned
-      commit, so clearing these means an upstream release or forking go.mod.
-      Also present in the digest currently promoted to trusted/.
-      Re-triage on the next upstream release drift proposes.
-
-  - id: EXC-2026-0015
-    image: dapr-scheduler
-    variant: "*"
-    package: "google.golang.org/grpc"
-    cves:
-      - GHSA-2v4p-qf9q-27wj
-      - GHSA-vp52-pcj8-j9qc
-    issued:  "2026-09-30T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/22"
-    justification: >-
-      grpc v1.82.1 vendored by Dapr v1.18.4, the latest upstream release; fixed in
-      grpc 1.82.2 / 1.83.1. We build upstream source unmodified at a pinned
-      commit, so clearing these means an upstream release or forking go.mod.
-      Also present in the digest currently promoted to trusted/.
-      Re-triage on the next upstream release drift proposes.
-
-  - id: EXC-2026-0016
-    image: daprd
-    variant: "*"
-    package: "github.com/rabbitmq/amqp091-go"
-    cves:
-      - GHSA-27gv-rfvv-22mv
-      - GHSA-33mj-cw25-m34h
-      - GHSA-465g-fh3v-9jw4
-      - GHSA-4v58-74mf-rjx3
-      - GHSA-6c5v-hqjr-5xxp
-      - GHSA-c5pq-fr2g-9jpf
-      - GHSA-j497-x9hr-x34x
-      - GHSA-r9c8-gcjp-xfwh
-      - GHSA-rm6m-hrcw-jw33
-      - GHSA-xwwf-m8fg-p9q2
-    issued:  "2026-09-30T00:00:00Z"
-    expires: "2026-12-29T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/22"
-    justification: >-
-      amqp091-go v1.10.0 is pinned by Dapr v1.18.4 (fixed upstream in 1.13.0)
-      and compiled in only because daprd is built with -tags allcomponents.
-      Dapr runs a component's code only when a manifest of that type is
-      loaded; the one consumer (ansible-collection-infrashift-hashistack)
-      loads pubsub.jetstream, pubsub.kafka and bindings.cron, never RabbitMQ.
-      Also present in the digest currently promoted to trusted/.
-
-  - id: EXC-2026-0017
-    image: daprd
-    variant: "*"
-    package: "github.com/go-jose/go-jose/v4"
-    cves:
-      - GHSA-mgcc-cww5-fp2q
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/37"
-    justification: >-
-      go-jose v4.1.4 is pinned (indirect) by Dapr v1.18.9, the newest release on
-      track; fixed in go-jose 4.1.6. The advisory (JWK parsing DoS) was published
-      2026-10-27 and release-1.18 HEAD still requires 4.1.4; the upstream bump is
-      dapr/dapr#10945, open. We build upstream source unmodified at a pinned
-      commit. Short window on purpose: take the first dapr release that carries
-      go-jose >= 4.1.6 and delete this entry.
-
-  - id: EXC-2026-0018
-    image: dapr-placement
-    variant: "*"
-    package: "github.com/go-jose/go-jose/v4"
-    cves:
-      - GHSA-mgcc-cww5-fp2q
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/37"
-    justification: >-
-      go-jose v4.1.4 is pinned (indirect) by Dapr v1.18.9, the newest release on
-      track; fixed in go-jose 4.1.6. The advisory (JWK parsing DoS) was published
-      2026-10-27 and release-1.18 HEAD still requires 4.1.4; the upstream bump is
-      dapr/dapr#10945, open. We build upstream source unmodified at a pinned
-      commit. Short window on purpose: take the first dapr release that carries
-      go-jose >= 4.1.6 and delete this entry.
-
-  - id: EXC-2026-0019
-    image: dapr-scheduler
-    variant: "*"
-    package: "github.com/go-jose/go-jose/v4"
-    cves:
-      - GHSA-mgcc-cww5-fp2q
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/37"
-    justification: >-
-      go-jose v4.1.4 is pinned (indirect) by Dapr v1.18.9, the newest release on
-      track; fixed in go-jose 4.1.6. The advisory (JWK parsing DoS) was published
-      2026-10-27 and release-1.18 HEAD still requires 4.1.4; the upstream bump is
-      dapr/dapr#10945, open. We build upstream source unmodified at a pinned
-      commit. Short window on purpose: take the first dapr release that carries
-      go-jose >= 4.1.6 and delete this entry.
-
-  - id: EXC-2026-0020
-    image: hydra
-    variant: "*"
-    package: "golang.org/x/net"
-    cves:
-      - GO-2026-6603
-      - GO-2026-6611
-      - GO-2026-6612
-      - GO-2026-6617
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/7"
-    justification: >-
-      x/net v0.48.0 is pinned by Ory hydra v26.2.0, still the newest release
-      of all four lockstep services (2026-03-20); ory master (last commit
-      2026-07-29) is only at v0.56.0, and the fix is v0.60.0. These are the
-      HTTP/2 advisories of 2026-10-08 (memory, CPU and flow-control DoS;
-      GO-2026-6612 is Critical). Accepted by the owner on 2026-10-28 so the
-      stack can ship on the current base and toolchain, knowing #7 asks
-      whether to keep Ory at all. Re-decide at expiry rather than renew.
-
-  - id: EXC-2026-0021
-    image: hydra
-    variant: "*"
-    package: "golang.org/x/text"
-    cves:
-      - GO-2026-6629
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/7"
-    justification: >-
-      x/text v0.32.0 is pinned by Ory hydra v26.2.0, the newest release; fixed
-      in v0.41.0. GO-2026-6629 is a panic on crafted input to
-      x/text/secure/precis (2026-10-07). No Ory release or master commit on
-      track carries the fix. Accepted by the owner on 2026-10-28; see #7 for
-      the open question of keeping Ory.
-
-  - id: EXC-2026-0022
-    image: keto
-    variant: "*"
-    package: "golang.org/x/net"
-    cves:
-      - GO-2026-6603
-      - GO-2026-6611
-      - GO-2026-6612
-      - GO-2026-6617
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/7"
-    justification: >-
-      x/net v0.48.0 is pinned by Ory keto v26.2.0, still the newest release of
-      all four lockstep services (2026-03-20); ory master (last commit
-      2026-07-29) is only at v0.56.0, and the fix is v0.60.0. These are the
-      HTTP/2 advisories of 2026-10-08 (memory, CPU and flow-control DoS;
-      GO-2026-6612 is Critical). Accepted by the owner on 2026-10-28 so the
-      stack can ship on the current base and toolchain, knowing #7 asks
-      whether to keep Ory at all. Re-decide at expiry rather than renew.
-
-  - id: EXC-2026-0023
-    image: keto
-    variant: "*"
-    package: "golang.org/x/text"
-    cves:
-      - GO-2026-6629
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/7"
-    justification: >-
-      x/text v0.32.0 is pinned by Ory keto v26.2.0, the newest release; fixed
-      in v0.41.0. GO-2026-6629 is a panic on crafted input to
-      x/text/secure/precis (2026-10-07). No Ory release or master commit on
-      track carries the fix. Accepted by the owner on 2026-10-28; see #7 for
-      the open question of keeping Ory.
-
-  - id: EXC-2026-0024
-    image: kratos
-    variant: "*"
-    package: "golang.org/x/net"
-    cves:
-      - GO-2026-6603
-      - GO-2026-6611
-      - GO-2026-6612
-      - GO-2026-6617
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/7"
-    justification: >-
-      x/net v0.48.0 is pinned by Ory kratos v26.2.0, still the newest release
-      of all four lockstep services (2026-03-20); ory master (last commit
-      2026-07-29) is only at v0.56.0, and the fix is v0.60.0. These are the
-      HTTP/2 advisories of 2026-10-08 (memory, CPU and flow-control DoS;
-      GO-2026-6612 is Critical). Accepted by the owner on 2026-10-28 so the
-      stack can ship on the current base and toolchain, knowing #7 asks
-      whether to keep Ory at all. Re-decide at expiry rather than renew.
-
-  - id: EXC-2026-0025
-    image: kratos
-    variant: "*"
-    package: "golang.org/x/text"
-    cves:
-      - GO-2026-6629
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/7"
-    justification: >-
-      x/text v0.32.0 is pinned by Ory kratos v26.2.0, the newest release;
-      fixed in v0.41.0. GO-2026-6629 is a panic on crafted input to
-      x/text/secure/precis (2026-10-07). No Ory release or master commit on
-      track carries the fix. Accepted by the owner on 2026-10-28; see #7 for
-      the open question of keeping Ory.
-
-  - id: EXC-2026-0026
-    image: kratos
-    variant: "*"
-    package: "github.com/go-jose/go-jose/v4"
-    cves:
-      - GHSA-mgcc-cww5-fp2q
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/37"
-    justification: >-
-      go-jose/v4 v4.1.3 is pinned (indirect) by Ory kratos v26.2.0, the newest
-      release on track; fixed in 4.1.6. GHSA-mgcc-cww5-fp2q (JWK parsing DoS)
-      was published 2026-10-27, after that release shipped. Ory has no newer
-      release (#7). Take the first release on track that carries go-jose >=
-      4.1.6 and delete this entry.
-
-  - id: EXC-2026-0027
-    image: oathkeeper
-    variant: "*"
-    package: "golang.org/x/net"
-    cves:
-      - GO-2026-6603
-      - GO-2026-6610
-      - GO-2026-6611
-      - GO-2026-6612
-      - GO-2026-6617
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/7"
-    justification: >-
-      x/net v0.48.0 is pinned by Ory oathkeeper v26.2.0, still the newest
-      release of all four lockstep services (2026-03-20); ory master (last
-      commit 2026-07-29) is only at v0.56.0, and the fix is v0.60.0. These are
-      the HTTP/2 advisories of 2026-10-08 (memory, CPU and flow-control DoS;
-      GO-2026-6612 is Critical). Accepted by the owner on 2026-10-28 so the
-      stack can ship on the current base and toolchain, knowing #7 asks
-      whether to keep Ory at all. Re-decide at expiry rather than renew.
-
-  - id: EXC-2026-0028
-    image: oathkeeper
-    variant: "*"
-    package: "github.com/go-jose/go-jose/v4"
-    cves:
-      - GHSA-mgcc-cww5-fp2q
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/37"
-    justification: >-
-      go-jose/v4 v4.1.3 is pinned (indirect) by Ory oathkeeper v26.2.0, the
-      newest release on track; fixed in 4.1.6. GHSA-mgcc-cww5-fp2q (JWK
-      parsing DoS) was published 2026-10-27, after that release shipped. Ory
-      has no newer release (#7). Take the first release on track that carries
-      go-jose >= 4.1.6 and delete this entry.
-
-  - id: EXC-2026-0029
-    image: seaweedfs
-    variant: "*"
-    package: "github.com/go-jose/go-jose/v4"
-    cves:
-      - GHSA-mgcc-cww5-fp2q
-    issued:  "2026-10-28T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/issues/37"
-    justification: >-
-      go-jose/v4 v4.1.5 is pinned (indirect) by SeaweedFS 4.51, the newest
-      release on track; fixed in 4.1.6. GHSA-mgcc-cww5-fp2q (JWK parsing DoS)
-      was published 2026-10-27, after that release shipped. seaweedfs master
-      already requires 4.1.6, so the next release should clear it. Take the
-      first release on track that carries go-jose >= 4.1.6 and delete this
-      entry.
-
-  - id: EXC-2026-0030
-    image: hydra
-    variant: "*"
-    package: "golang.org/x/net"
-    cves:
-      - GO-2026-6860
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
-    justification: >-
-      x/net v0.48.0 is pinned by Ory hydra v26.2.0, still the newest release
-      of the lockstep Ory services on 2026-11-14; ory master is only at
-      v0.56.0, and the fix is v0.62.0. GO-2026-6860 (published 2026-10-27) is
-      a quadratic-complexity DoS in x/net/html text-node coalescing on crafted
-      HTML. Hydra serves HALO's machine identity for Chit. Expires with the October x/net waivers so the whole Ory
-      register is decided together; re-decide at expiry rather than renew.
-
-  - id: EXC-2026-0031
-    image: keto
-    variant: "*"
-    package: "golang.org/x/net"
-    cves:
-      - GO-2026-6860
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
-    justification: >-
-      x/net v0.48.0 is pinned by Ory keto v26.2.0, still the newest release
-      of the lockstep Ory services on 2026-11-14; ory master is only at
-      v0.56.0, and the fix is v0.62.0. GO-2026-6860 (published 2026-10-27) is
-      a quadratic-complexity DoS in x/net/html text-node coalescing on crafted
-      HTML. HALO and Chit moved to keto-cue (#47), but the owner decided on 2026-11-14 to keep the keto image for now. Expires with the October x/net waivers so the whole Ory
-      register is decided together; re-decide at expiry rather than renew.
-
-  - id: EXC-2026-0032
-    image: kratos
-    variant: "*"
-    package: "golang.org/x/net"
-    cves:
-      - GO-2026-6860
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-11-27T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
-    justification: >-
-      x/net v0.48.0 is pinned by Ory kratos v26.2.0, still the newest release
-      of the lockstep Ory services on 2026-11-14; ory master is only at
-      v0.56.0, and the fix is v0.62.0. GO-2026-6860 (published 2026-10-27) is
-      a quadratic-complexity DoS in x/net/html text-node coalescing on crafted
-      HTML. Kratos is the identity provider for HALO and Chit. Expires with the October x/net waivers so the whole Ory
-      register is decided together; re-decide at expiry rather than renew.
-
-  - id: EXC-2026-0039
-    image: daprd
-    variant: "*"
-    package: "*"
-    cves:
-      - GO-2026-6888
-      - GO-2026-6865
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-12-14T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/daprd-and-prometheus-carry-brotli-and-compress-findings-until-upstream-releases-a-fix--01a1dce6a75b.md"
-    justification: >-
-      brotli (GO-2026-6888, Critical) and klauspost/compress (GO-2026-6865,
-      High) are pinned by dapr v1.18.10, the newest release in the track on
-      2026-11-14 (PR #52 moved the pin from v1.18.9, which did not clear
-      them). We build upstream source unchanged, so only a dapr release with
-      the fixed modules clears them. 30 days, because the module fixes exist;
-      re-pin and delete this entry when dapr ships them.
-
-  - id: EXC-2026-0040
-    image: prometheus
-    variant: "*"
-    package: "github.com/klauspost/compress"
-    cves:
-      - GO-2026-6865
-    issued:  "2026-11-14T00:00:00Z"
-    expires: "2026-12-14T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/daprd-and-prometheus-carry-brotli-and-compress-findings-until-upstream-releases-a-fix--01a1dce6a75b.md"
-    justification: >-
-      klauspost/compress (GO-2026-6865, High) is pinned by prometheus
-      v3.15.1, the newest release in the track on 2026-11-14. We build
-      upstream source unchanged, so only a prometheus release with the fixed
-      module clears it. 30 days, because the module fix exists; re-pin and
-      delete this entry when prometheus ships it.
 
   - id: EXC-2026-0041
     image: postgresql17
@@ -815,3 +231,414 @@ exceptions:
 #     Present in Nexus plugin jars that are not loaded under our deployment
 #     profile; confirmed unreachable via the blobstore path. Sonatype fix
 #     targeted for the 3.91 line. Re-triage on the next 3.90.x bump.
+
+  - id: EXC-2026-0044
+    image: hydra
+    variant: "*"
+    package: "golang.org/x/net"
+    cves:
+      - GO-2026-5026
+      - GO-2026-6603
+      - GO-2026-6611
+      - GO-2026-6612
+      - GO-2026-6617
+      - GO-2026-6860
+      - GO-2026-7051
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      Ory v26.2.0 (2026-03-20) is still the newest release of the four lockstep
+      services, and we build upstream source unchanged, so no pin clears these
+      findings. x/net is v0.48.0; the last of these fixes is in v0.64.0, and Ory
+      master has v0.56.0. The risk is real: govulncheck v1.10.0 on 2026-12-27
+      finds call paths to the HTTP/2 advisories, with GO-2026-6612 (Critical).
+      The package is exact on purpose: some of these ids also apply to stdlib,
+      and a stdlib finding must block. The owner decided on 2026-11-14 to keep
+      the Ory images. 60 days. Re-decide at expiry; do not renew by default.
+
+  - id: EXC-2026-0045
+    image: hydra
+    variant: "*"
+    package: "*"
+    cves:
+      - GHSA-2v4p-qf9q-27wj
+      - GHSA-374v-j3m9-frpm
+      - GHSA-78h2-9frx-2jm8
+      - GHSA-hrxh-6v49-42gf
+      - GHSA-mh2q-q3fh-2475
+      - GHSA-r9w3-57w2-gch2
+      - GHSA-vp52-pcj8-j9qc
+      - GHSA-xgrm-4fwx-7qm8
+      - GO-2026-5970
+      - GO-2026-6629
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      Ory v26.2.0 (2026-03-20) is still the newest release of the four lockstep
+      services, and we build upstream source unchanged, so no pin clears these
+      findings. This includes GHSA-r9w3-57w2-gch2 in hydra itself and the
+      Critical pgx GHSA-xgrm-4fwx-7qm8. govulncheck v1.10.0 on 2026-12-27 finds
+      a call path to phonenumbers (GHSA-374v-j3m9-frpm, a remote panic, fixed in
+      v1.8.1). No id here applies to stdlib. The owner decided on 2026-11-14 to
+      keep the Ory images. 60 days. Re-decide at expiry; do not renew by
+      default.
+
+  - id: EXC-2026-0046
+    image: hydra
+    variant: "*"
+    package: "github.com/grpc-ecosystem/grpc-gateway/v2"
+    cves:
+      - GHSA-6gx8-r37x-4vw8
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      The Critical is in ServeMux.ServeHTTP of grpc-gateway. hydra v26.2.0 links
+      grpc-gateway/v2 only through the OTLP trace client stub
+      (go.opentelemetry.io/proto/otlp/collector/trace/v1), and its own source
+      creates no gateway ServeMux, so the vulnerable server code does not run
+      (import graph read on 2026-12-27). Fixed in v2.29.0; the first Ory release
+      with it clears this.
+
+  - id: EXC-2026-0047
+    image: kratos
+    variant: "*"
+    package: "golang.org/x/net"
+    cves:
+      - GO-2026-5026
+      - GO-2026-6603
+      - GO-2026-6611
+      - GO-2026-6612
+      - GO-2026-6617
+      - GO-2026-6860
+      - GO-2026-7051
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      Ory v26.2.0 (2026-03-20) is still the newest release of the four lockstep
+      services, and we build upstream source unchanged, so no pin clears these
+      findings. x/net is v0.48.0; the last of these fixes is in v0.64.0, and Ory
+      master has v0.56.0. The risk is real: govulncheck v1.10.0 on 2026-12-27
+      finds call paths to the HTTP/2 advisories, with GO-2026-6612 (Critical).
+      The package is exact on purpose: some of these ids also apply to stdlib,
+      and a stdlib finding must block. The owner decided on 2026-11-14 to keep
+      the Ory images. 60 days. Re-decide at expiry; do not renew by default.
+
+  - id: EXC-2026-0048
+    image: kratos
+    variant: "*"
+    package: "*"
+    cves:
+      - GHSA-2v4p-qf9q-27wj
+      - GHSA-374v-j3m9-frpm
+      - GHSA-78h2-9frx-2jm8
+      - GHSA-hrxh-6v49-42gf
+      - GHSA-mgcc-cww5-fp2q
+      - GHSA-mh2q-q3fh-2475
+      - GHSA-vp52-pcj8-j9qc
+      - GHSA-xgrm-4fwx-7qm8
+      - GO-2026-5970
+      - GO-2026-6629
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      Ory v26.2.0 (2026-03-20) is still the newest release of the four lockstep
+      services, and we build upstream source unchanged, so no pin clears these
+      findings. This includes the Critical pgx GHSA-xgrm-4fwx-7qm8. govulncheck
+      v1.10.0 on 2026-12-27 finds a call path to phonenumbers
+      (GHSA-374v-j3m9-frpm, a remote panic, fixed in v1.8.1). No id here applies
+      to stdlib. The owner decided on 2026-11-14 to keep the Ory images. 60
+      days. Re-decide at expiry; do not renew by default.
+
+  - id: EXC-2026-0049
+    image: kratos
+    variant: "*"
+    package: "github.com/grpc-ecosystem/grpc-gateway/v2"
+    cves:
+      - GHSA-6gx8-r37x-4vw8
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      The Critical is in ServeMux.ServeHTTP of grpc-gateway. kratos v26.2.0
+      links grpc-gateway/v2 only through the OTLP trace client stub
+      (go.opentelemetry.io/proto/otlp/collector/trace/v1), and its own source
+      creates no gateway ServeMux, so the vulnerable server code does not run
+      (import graph read on 2026-12-27). Fixed in v2.29.0; the first Ory release
+      with it clears this.
+
+  - id: EXC-2026-0050
+    image: keto
+    variant: "*"
+    package: "golang.org/x/net"
+    cves:
+      - GO-2026-5026
+      - GO-2026-6603
+      - GO-2026-6611
+      - GO-2026-6612
+      - GO-2026-6617
+      - GO-2026-6860
+      - GO-2026-7051
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      Ory v26.2.0 (2026-03-20) is still the newest release of the four lockstep
+      services, and we build upstream source unchanged, so no pin clears these
+      findings. x/net is v0.48.0; the last of these fixes is in v0.64.0, and Ory
+      master has v0.56.0. The risk is real: govulncheck v1.10.0 on 2026-12-27
+      finds call paths to the HTTP/2 advisories, with GO-2026-6612 (Critical).
+      The package is exact on purpose: some of these ids also apply to stdlib,
+      and a stdlib finding must block. The owner decided on 2026-11-14 to keep
+      the Ory images. 60 days. Re-decide at expiry; do not renew by default.
+
+  - id: EXC-2026-0051
+    image: keto
+    variant: "*"
+    package: "*"
+    cves:
+      - GHSA-2v4p-qf9q-27wj
+      - GHSA-374v-j3m9-frpm
+      - GHSA-hrxh-6v49-42gf
+      - GHSA-mh2q-q3fh-2475
+      - GHSA-vp52-pcj8-j9qc
+      - GHSA-xgrm-4fwx-7qm8
+      - GO-2026-5970
+      - GO-2026-6629
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      Ory v26.2.0 (2026-03-20) is still the newest release of the four lockstep
+      services, and we build upstream source unchanged, so no pin clears these
+      findings. This includes the Critical pgx GHSA-xgrm-4fwx-7qm8. govulncheck
+      v1.10.0 on 2026-12-27 finds a call path to phonenumbers
+      (GHSA-374v-j3m9-frpm, a remote panic, fixed in v1.8.1). No id here applies
+      to stdlib. The owner decided on 2026-11-14 to keep the Ory images. 60
+      days. Re-decide at expiry; do not renew by default.
+
+  - id: EXC-2026-0052
+    image: keto
+    variant: "*"
+    package: "github.com/grpc-ecosystem/grpc-gateway/v2"
+    cves:
+      - GHSA-6gx8-r37x-4vw8
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      The Critical is in ServeMux.ServeHTTP of grpc-gateway. keto v26.2.0 links
+      grpc-gateway/v2 only through the OTLP trace client stub
+      (go.opentelemetry.io/proto/otlp/collector/trace/v1), and its own source
+      creates no gateway ServeMux, so the vulnerable server code does not run
+      (import graph read on 2026-12-27). Fixed in v2.29.0; the first Ory release
+      with it clears this.
+
+  - id: EXC-2026-0053
+    image: oathkeeper
+    variant: "*"
+    package: "golang.org/x/net"
+    cves:
+      - GO-2026-4918
+      - GO-2026-5026
+      - GO-2026-6603
+      - GO-2026-6610
+      - GO-2026-6611
+      - GO-2026-6612
+      - GO-2026-6617
+      - GO-2026-7051
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      Ory v26.2.0 (2026-03-20) is still the newest release of the four lockstep
+      services, and we build upstream source unchanged, so no pin clears these
+      findings. x/net is v0.48.0; the last of these fixes is in v0.64.0, and Ory
+      master has v0.56.0. The risk is real: govulncheck v1.10.0 on 2026-12-27
+      finds call paths to the HTTP/2 advisories, with GO-2026-6612 (Critical).
+      oathkeeper is a proxy, so these paths take client traffic. The package is
+      exact on purpose: some of these ids also apply to stdlib, and a stdlib
+      finding must block. The owner decided on 2026-11-14 to keep the Ory
+      images. 60 days. Re-decide at expiry; do not renew by default.
+
+  - id: EXC-2026-0054
+    image: oathkeeper
+    variant: "*"
+    package: "*"
+    cves:
+      - GHSA-2v4p-qf9q-27wj
+      - GHSA-374v-j3m9-frpm
+      - GHSA-78h2-9frx-2jm8
+      - GHSA-hrxh-6v49-42gf
+      - GHSA-mgcc-cww5-fp2q
+      - GHSA-mh2q-q3fh-2475
+      - GHSA-vp52-pcj8-j9qc
+      - GO-2026-5970
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      Ory v26.2.0 (2026-03-20) is still the newest release of the four lockstep
+      services, and we build upstream source unchanged, so no pin clears these
+      findings. These are in grpc, go-jose, otel, x/text and phonenumbers.
+      govulncheck v1.10.0 on 2026-12-27 finds a call path to phonenumbers
+      (GHSA-374v-j3m9-frpm, a remote panic, fixed in v1.8.1). No id here applies
+      to stdlib. The owner decided on 2026-11-14 to keep the Ory images. 60
+      days. Re-decide at expiry; do not renew by default.
+
+  - id: EXC-2026-0055
+    image: oathkeeper
+    variant: "*"
+    package: "github.com/grpc-ecosystem/grpc-gateway/v2"
+    cves:
+      - GHSA-6gx8-r37x-4vw8
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-02-25T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/no-ory-release-clears-the-go-dependency-findings-in-the-four-ory-images--01a1838a1296.md"
+    justification: >-
+      The Critical is in ServeMux.ServeHTTP of grpc-gateway. oathkeeper v26.2.0
+      links grpc-gateway/v2 only through the OTLP trace client stub
+      (go.opentelemetry.io/proto/otlp/collector/trace/v1), and its own source
+      creates no gateway ServeMux, so the vulnerable server code does not run
+      (import graph read on 2026-12-27). Fixed in v2.29.0; the first Ory release
+      with it clears this.
+
+  - id: EXC-2026-0056
+    image: daprd
+    variant: "*"
+    package: "golang.org/x/net"
+    cves:
+      - GO-2026-7051
+      - GO-2026-7052
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-01-26T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/dapr-and-prometheus-pin-an-x-net-version-with-two-idna-and-http-2-findings--01a2b85de5ce.md"
+    justification: >-
+      dapr v1.18.12, the newest release in the track, pins x/net v0.62.0; the
+      fix is v0.64.0, and dapr master has v0.65.0. Both are CPU denial of
+      service. govulncheck finds a call path to the IDNA finding (7051) and none
+      to 7052. 30 days, because the fix is upstream.
+
+  - id: EXC-2026-0057
+    image: dapr-placement
+    variant: "*"
+    package: "golang.org/x/net"
+    cves:
+      - GO-2026-7051
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-01-26T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/dapr-and-prometheus-pin-an-x-net-version-with-two-idna-and-http-2-findings--01a2b85de5ce.md"
+    justification: >-
+      dapr v1.18.12, the newest release in the track, pins x/net v0.62.0; the
+      fix is v0.64.0, and dapr master has v0.65.0. CPU denial of service.
+      govulncheck finds no call path from placement. 30 days, because the fix is
+      upstream.
+
+  - id: EXC-2026-0058
+    image: dapr-scheduler
+    variant: "*"
+    package: "golang.org/x/net"
+    cves:
+      - GO-2026-7051
+      - GO-2026-7052
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-01-26T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/dapr-and-prometheus-pin-an-x-net-version-with-two-idna-and-http-2-findings--01a2b85de5ce.md"
+    justification: >-
+      dapr v1.18.12, the newest release in the track, pins x/net v0.62.0; the
+      fix is v0.64.0, and dapr master has v0.65.0. Both are CPU denial of
+      service. govulncheck finds a call path to the IDNA finding (7051) and none
+      to 7052. 30 days, because the fix is upstream.
+
+  - id: EXC-2026-0059
+    image: dapr-scheduler
+    variant: "*"
+    package: "github.com/grpc-ecosystem/grpc-gateway"
+    cves:
+      - GHSA-6gx8-r37x-4vw8
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-01-26T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/the-etcd-in-dapr-scheduler-serves-a-grpc-gateway-v1-that-has-no-fixed-release--01a2b85de5e2.md"
+    justification: >-
+      This code runs: the etcd v3.5 that the scheduler embeds serves a
+      grpc-gateway v1 mux on the etcd client port, and v1 has no fixed release.
+      The advisory lets a POST change its method and so pass a proxy that
+      filters by method. Checked on 2026-12-27: the three known deployments (the
+      artifact-governance and sshadowforge-workflow jobs and the cmdsp3 demo
+      pod) set no etcd client option, publish no port 2379, and their pinned
+      images listen on 127.0.0.1:2379 only. Thus only a container in the same
+      network namespace can reach it, and no proxy filters that traffic. This
+      waiver is not valid for a deployment that sets
+      --etcd-client-listen-address to another address.
+
+  - id: EXC-2026-0060
+    image: prometheus
+    variant: "*"
+    package: "github.com/klauspost/compress"
+    cves:
+      - GHSA-fpmh-frq8-7rj8
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-01-26T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/daprd-and-prometheus-carry-brotli-and-compress-findings-until-upstream-releases-a-fix--01a1dce6a75b.md"
+    justification: >-
+      prometheus v3.15.1 is the newest release in the 3.15 track and pins
+      compress v1.20.0; the fix is v1.20.2. A crafted frame can cause a panic,
+      and govulncheck finds a call path. v3.17.0 clears it, but that is a track
+      change with its own pull request. 30 days to make that change.
+
+  - id: EXC-2026-0061
+    image: prometheus
+    variant: "*"
+    package: "golang.org/x/net"
+    cves:
+      - GO-2026-7051
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-01-26T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/dapr-and-prometheus-pin-an-x-net-version-with-two-idna-and-http-2-findings--01a2b85de5ce.md"
+    justification: >-
+      prometheus v3.15.1 pins x/net v0.60.0, and v3.17.0, the newest release,
+      pins v0.63.0; the fix is v0.64.0, which is on prometheus main. CPU denial
+      of service; govulncheck finds a call path to 7051. 30 days, because the
+      fix is upstream.
+
+  - id: EXC-2026-0062
+    image: traefik
+    variant: "dev"
+    package: "perl-base"
+    cves:
+      - CVE-2026-151128
+      - CVE-2026-151129
+    issued:  "2026-12-27T00:00:00Z"
+    expires: "2027-01-26T00:00:00Z"
+    owner:   "@ryancraig"
+    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/the-dhi-postgres-and-traefik-images-have-debian-base-findings-that-only-docker-can-clear--01a1838a11fc.md"
+    justification: >-
+      Both Criticals are in the Module::Load module of perl-base, and no fixed
+      package exists (fix state: not-fixed) in the newest DHI digest of
+      3-debian13-dev on 2026-12-27. We copy DHI images by digest, so only a
+      Docker rebuild clears them. A program must pass untrusted module names to
+      Module::Load to be at risk. Only the dev variant has the package; the
+      runtime variant is clean. 30 days: re-pin at the next DHI rebuild and
+      delete this entry.

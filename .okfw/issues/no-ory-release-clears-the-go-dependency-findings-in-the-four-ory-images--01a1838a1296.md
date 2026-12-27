@@ -10,7 +10,7 @@ tags:
   - "cve"
   - "waiver"
 created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+timestamp: "2026-12-27T10:38:11-06:00"
 description: "On 2026-10-28, Ory v26.2.0 was the newest release and carried blocking Go module findings; on 2026-11-14 the owner decided to keep all four."
 x:
   github: 7
@@ -33,6 +33,18 @@ x:
     - "EXC-2026-0024"
     - "EXC-2026-0025"
     - "EXC-2026-0027"
+    - "EXC-2026-0044"
+    - "EXC-2026-0045"
+    - "EXC-2026-0046"
+    - "EXC-2026-0047"
+    - "EXC-2026-0048"
+    - "EXC-2026-0049"
+    - "EXC-2026-0050"
+    - "EXC-2026-0051"
+    - "EXC-2026-0052"
+    - "EXC-2026-0053"
+    - "EXC-2026-0054"
+    - "EXC-2026-0055"
 status: "draft"
 generated:
   by: "claude-code/opus-5-5"
@@ -71,6 +83,7 @@ The four Ory images (`hydra`, `kratos`, `keto` and `oathkeeper`) have blocking f
 * On 2026-11-14, HALO and Chit depend on kratos, hydra and oathkeeper. They moved from keto to keto-cue (PR #47).
 * On 2026-11-14, the owner decided to keep the keto image for now.
 * **Decision, 2026-11-14:** the owner keeps all four Ory images (hydra, keto, kratos and oathkeeper). HALO and Chit depend on hydra, kratos and oathkeeper. The owner keeps keto for now.
+* **Decision, 2026-12-27:** Ory `v26.2.0` is still the newest release. The owner accepts the findings until 2027-02-25 with `EXC-2026-0044`, `EXC-2026-0045`, `EXC-2026-0046`, `EXC-2026-0047`, `EXC-2026-0048`, `EXC-2026-0049`, `EXC-2026-0050`, `EXC-2026-0051`, `EXC-2026-0052`, `EXC-2026-0053`, `EXC-2026-0054`, `EXC-2026-0055`. They replace every earlier Ory waiver. govulncheck finds call paths to the HTTP/2 findings of x/net, with `GO-2026-6612` (Critical), and to `GHSA-374v-j3m9-frpm` in phonenumbers. No Ory image runs the `grpc-gateway` server code of `GHSA-6gx8-r37x-4vw8` (Critical).
 
 ## Acceptance criteria
 

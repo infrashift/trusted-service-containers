@@ -7,7 +7,7 @@ tags:
   - "workflow"
   - "conventions"
 created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+timestamp: "2026-12-27T11:51:58-06:00"
 description: "The rules for every workflow: actions pinned by SHA, tools from tools.lock, empty top-level permissions, untrusted values through env, and the required checks."
 status: "draft"
 generated:
@@ -42,7 +42,7 @@ One `build.yml` serves both tracks. See [CI Build & Audit workflow](/supply-chai
 ## Rules for every workflow
 
 1. Pin every `uses:` to a 40-character commit SHA. Put the version in a comment.
-2. Pin every tool version in `tools.lock`. Install tools only with `scripts/install-tools.sh`. Never install from an unpinned `latest` into a job that holds a signing key.
+2. Pin every tool version in `tools.lock`. Install tools only with `scripts/install-tools.sh`. Never install from an unpinned `latest` into a job that holds a signing key. The script retries a temporary download error for about two minutes. It does not retry a 404, because a 404 is a wrong pin. `scripts/test-tool-download.sh` tests both.
 3. Install `cosign` only with `scripts/install-tools.sh`. Do not use the `cosign-installer` action.
 4. Set `permissions: {}` at the top. Give each job only the permissions that it needs. Give `id-token: write` only to a job that needs it.
 5. Pass an untrusted value to the shell through `env:`, and use it as `"$VAR"`. Do not interpolate it into the script. Pass it to `jq` with `--arg`.

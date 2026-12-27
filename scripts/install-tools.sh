@@ -13,7 +13,13 @@ set -euo pipefail
 # curl's own --retry covers what curl classes as transient: timeouts, 5xx, 429,
 # and -- with --retry-connrefused -- a refused connection.
 #
-#   --retry 3 --retry-delay 2   the release CDN or the registry having a bad second
+#   --retry 7                   the release CDN or the registry having a bad
+#                               minute. Without --retry-delay curl doubles the
+#                               wait: 1+2+4+8+16+32+64 = 127 s in total. The
+#                               old --retry 3 --retry-delay 2 gave up after 6 s,
+#                               and a 503 that lasted longer failed three builds
+#                               of #80 on 2026-12-27.
+#   --retry-max-time 180        no new retry starts after 180 s
 #   --retry-connrefused         a refused connection, which curl does not count
 #                               as transient on its own
 #
@@ -27,7 +33,7 @@ set -euo pipefail
 #
 # --retry-all-errors would cover them and is still the wrong flag: combined
 # with -f it also retries a 404, and a 404 here means a wrong pin in tools.lock
-# rather than a flaky network. Three retries would turn a clear "this version
+# rather than a flaky network. Retries would turn a clear "this version
 # does not exist" into a slow one.
 #
 # So the retry happens here, keyed on the curl exit code, and the list is an
@@ -36,11 +42,12 @@ set -euo pipefail
 # transient. A wrong pin still fails on the first attempt, loudly.
 #
 # --max-time bounds a SINGLE curl attempt, not the whole sequence.
+# scripts/test-tool-download.sh runs this function against a local server.
 fetch() {
   local attempt=1 rc delay
   while :; do
     rc=0
-    curl -sSfL --retry 3 --retry-delay 2 --retry-connrefused --max-time 120 "$@" || rc=$?
+    curl -sSfL --retry 7 --retry-max-time 180 --retry-connrefused --max-time 120 "$@" || rc=$?
     if [[ "$rc" -eq 0 ]]; then
       return 0
     fi

@@ -186,6 +186,7 @@ lint-shell:
 
 .PHONY: test-scripts
 test-scripts:
+	./scripts/test-tool-download.sh
 	./scripts/test-propose-drift.sh
 	./scripts/test-drift-upstream.sh
 	./scripts/test-provenance-mode.sh

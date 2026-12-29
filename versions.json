@@ -102,11 +102,11 @@
     },
     "seaweedfs": {
       "track": "^4\\.[0-9]+$",
-      "ref": "4.54",
+      "ref": "4.59",
       "url": "https://github.com/seaweedfs/seaweedfs",
-      "commit": "5ef99c1d8dbbeb4a035c055e3b464620506aefac",
-      "shortCommit": "5ef99c1d8",
-      "shortCommitNote": "Upstream's container build stamps COMMIT from `git rev-parse --short HEAD`, git's DYNAMIC abbreviation for the full repo: 9 characters on 4.48 (`weed version`: \"version 30GB 4.48 530be3e37 linux amd64\", 2026-10-08). fetch-source.sh's --depth 1 clone would abbreviate to 7, so it is pinned as data; drift PRs must update it alongside `commit`. 4.51 exception (2026-10-28): the vendor's 4.51 image reports ffa87c25f, one commit past the 4.51 tag on master (ffa87c25 changes only three .github/workflows files, so the Go sources are identical). We build the tag and stamp what we built, 153ab668c; the vendor revision string will differ on this release.",
+      "commit": "60e76eee9075655a9020b59f1251431b2241f40a",
+      "shortCommit": "60e76eee9",
+      "shortCommitNote": "Upstream's container build stamps COMMIT from `git rev-parse --short HEAD`, git's DYNAMIC abbreviation for the full repo: 9 characters on 4.48 (`weed version`: \"version 30GB 4.48 530be3e37 linux amd64\", 2026-10-08). fetch-source.sh's --depth 1 clone would abbreviate to 7, so it is pinned as data; drift PRs must update it alongside `commit`. 4.51 exception (2026-10-28): the vendor's 4.51 image reports ffa87c25f, one commit past the 4.51 tag on master (ffa87c25 changes only three .github/workflows files, so the Go sources are identical). We build the tag and stamp what we built, 153ab668c; the vendor revision string will differ on this release. 4.59 (2026-12-28): the vendor image reports 60e76eee9, the commit of the tag.",
       "note": "Initial pin, the newest release (2026-09-28). Tags carry no leading v (4.48, 4.47, ...), and every release bumps the minor, so the track is the whole 4.x line. go.mod requires go 1.26.6, the patch our go1.26 toolchain pin carried at the time; it has since moved to 1.26.9 (see toolchains.go1.26.goVersion)."
     },
     "prometheus-nats-exporter": {
@@ -164,7 +164,7 @@
       "arm64": {
         "digest": "sha256:18472be64fa41bf765d64a23f6e4098f52cc60f10bfb9e17fd217a08010a58ae"
       },
-      "note": "Added 2026-11-20 for agentic-iam-controlplane, whose go.mod asks for go 1.27.3. GOTOOLCHAIN=local refuses to build a module that asks for a newer Go than the local compiler, so the go1.26 toolchain cannot build it, and a version-string GOTOOLCHAIN would download a compiler (lint-containerfiles.sh rejects that). Digests are the linux/amd64 and linux/arm64 children of 1.27-trixie. First resolved with regctl on 2026-11-20; re-pinned 2026-11-28 because the rolling tag was rebuilt on 2026-11-24 with the same compiler: both configs still carry GOLANG_VERSION=1.27.4, the newest 1.27 patch on Docker Hub that day. 1.27.5 (re-pinned 2026-12-27) clears GO-2026-7037, 7038, 7051 and 7052, which 1.27.4 carries. Also the donor for /usr/share/zoneinfo for the images that use it. scripts/drift-upstream.sh re-pins it as it does go1.26. nats moved here on 2026-12-28, because v2.14.11 asks for go 1.27.0. The other build images stay on go1.26: moving them is a separate change with its own rebuild and scan."
+      "note": "Added 2026-11-20 for agentic-iam-controlplane, whose go.mod asks for go 1.27.3. GOTOOLCHAIN=local refuses to build a module that asks for a newer Go than the local compiler, so the go1.26 toolchain cannot build it, and a version-string GOTOOLCHAIN would download a compiler (lint-containerfiles.sh rejects that). Digests are the linux/amd64 and linux/arm64 children of 1.27-trixie. First resolved with regctl on 2026-11-20; re-pinned 2026-11-28 because the rolling tag was rebuilt on 2026-11-24 with the same compiler: both configs still carry GOLANG_VERSION=1.27.4, the newest 1.27 patch on Docker Hub that day. 1.27.5 (re-pinned 2026-12-27) clears GO-2026-7037, 7038, 7051 and 7052, which 1.27.4 carries. Also the donor for /usr/share/zoneinfo for the images that use it. scripts/drift-upstream.sh re-pins it as it does go1.26. nats and seaweedfs moved here on 2026-12-28, because v2.14.11 asks for go 1.27.0 and 4.59 asks for go 1.27.4. The other build images stay on go1.26: moving them is a separate change with its own rebuild and scan."
     }
   },
   "bases": {
@@ -1206,7 +1206,7 @@
       "kind": "build",
       "source": "seaweedfs",
       "upstreamTrust": "internal",
-      "toolchain": "go1.26",
+      "toolchain": "go1.27",
       "base": "ubi9-micro",
       "caSource": "ubi9-minimal",
       "enforcement": "observe",
@@ -1236,12 +1236,12 @@
         "trustClass": "none",
         "reproducibilityTier": "best-effort",
         "amd64": {
-          "tag": "4.54",
-          "digest": "sha256:e7d4b80af9bd49b2630a60ac6fbb7ffb620ac6a2c501f689c22a71b9f89f0203"
+          "tag": "4.59",
+          "digest": "sha256:0ae9cc12ad39b7e8a6dcbe492051e4087cb260dc42c6dbcf006eca3a81a94c44"
         },
         "arm64": {
-          "tag": "4.54",
-          "digest": "sha256:6f6fc8c7586c6c8f97ed4f9ab4c5a19d11dd97beecf20486e02155bcef7f0fd2"
+          "tag": "4.59",
+          "digest": "sha256:3eeacbcc0cbbca3ee73d63162f630f9fb3d9c35ac402acfb4970ee4165df81a7"
         },
         "note": "Upstream's own image (Alpine 3.23, ENTRYPOINT /entrypoint.sh, CMD mini -dir=/data, unsigned), per-platform children of the 4.51 index sha256:f7a49e3f... resolved 2026-10-28. best-effort: upstream builds without -trimpath on golang:1.26-alpine with a floating patch, so a byte mismatch is expected and proves nothing."
       },
@@ -1272,7 +1272,7 @@
         "tzdata": true,
         "configNote": "CMD is ours, not upstream's `mini` (which also opens an admin UI and WebDAV): a single-node master + volume + filer + S3 gateway, so the image runs standalone. Real deployments pass their own flags and an -s3.config identity file; without one the S3 gateway is open to anonymous requests."
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-28",
       "reason": "Initial pin. Replaces MinIO, whose public images (quay.io/minio/minio, docker.io/minio/minio) answer 401 since 2026-10-07, as the S3 blob store of Sonatype Nexus. The vendor image is Alpine and unsigned; no UBI-based SeaweedFS exists. Built from source onto ubi9-micro. Onboarded in observe per adding-an-upstream.md. Licence Apache-2.0; unmodified and run internally. Consumer: infrashift/ansible-collection-infrashift-hashistack terraform/live/nexus-uar (PLAN-SeaweedFS.md Part A)."
     },
     "prometheus-nats-exporter": {

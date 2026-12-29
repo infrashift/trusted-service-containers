@@ -7,7 +7,7 @@ tags:
   - "prometheus"
   - "build"
 created: "2026-10-28T12:16:14-05:00"
-timestamp: "2026-10-28T12:23:41-05:00"
+timestamp: "2026-12-28T20:14:48-06:00"
 description: "The Prometheus monitoring server with promtool and the prebuilt web UI of the vendor, built from source onto ubi9-micro."
 status: "draft"
 generated:
@@ -27,7 +27,7 @@ prometheus is the Prometheus monitoring server, with `promtool`. We build it fro
 
 ## Track
 
-Build track. We compile `prometheus` and `promtool` from the pinned `sources.prometheus` commit with `Containerfiles/prometheus.Containerfile`. The source track is the 3.15 minor line. See [Build track](/architecture/build-track--01a18382f2d2.md).
+Build track. We compile `prometheus` and `promtool` from the pinned `sources.prometheus` commit with `Containerfiles/prometheus.Containerfile`. The source track is the 3.17 minor line. It moved from the 3.15 line on 2026-12-28, because 3.15 had no release with a fixed `klauspost/compress`. See [Build track](/architecture/build-track--01a18382f2d2.md).
 
 No usable UBI-based Prometheus exists. The Red Hat image needs an entitled, authenticated pull. It contains the OpenShift fork on the OpenShift release train. The DHI image uses Debian.
 

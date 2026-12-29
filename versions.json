@@ -78,18 +78,18 @@
       "note": "One source repo produces all three images. Moved up from 1.14.4, which is outside Dapr's N-2 support window. Scheduler is included because from 1.15+ actor reminders and workflows require it. v1.18.9 (lightweight tag on 7b4c3832) replaced the v1.18.4 pin on 2026-10-28; the earlier untagged release-1.18 pin, taken because v1.18.3 vendored etcd 3.5.30 (GO-2026-6107, GO-2026-6114), is superseded by tagged releases. ref must be OCI-tag-safe: build-leg.sh interpolates it into DEST_TAG=pr-<n>-<ref>-<arch>, and a '+' there is rejected by the registry grammar, which surfaces only as buildah exit 125."
     },
     "prometheus": {
-      "track": "^v3\\.15\\.[0-9]+$",
-      "ref": "v3.15.1",
+      "track": "^v3\\.17\\.[0-9]+$",
+      "ref": "v3.17.0",
       "url": "https://github.com/prometheus/prometheus",
-      "commit": "bae3eced0a5369e050e83ea73bc381d7c4b1a719",
+      "commit": "09044a3c117f4690a75518ae0ef591a9c7181939",
       "assets": {
         "web-ui": {
-          "url": "https://github.com/prometheus/prometheus/releases/download/v3.15.1/prometheus-web-ui-3.15.1.tar.gz",
-          "sha256": "adf30f35abf0d23ffd25616afe75d1966a7ceb18ddad4161fe8ad76e28f2b48f",
-          "note": "The compiled web UI. A source build without Node and pnpm has no UI (`builtinassets` embeds web/ui/static, which only `make assets` populates), and upstream publishes this tarball for exactly that case -- its Makefile honours PREBUILT_ASSETS_STATIC_DIR. Its paths are static/..., the shape scripts/package_assets.sh writes. sha256 for v3.15.1 copied 2026-10-28 from the release's sha256sums.txt and confirmed against the downloaded tarball. Prometheus does not sign release assets, so this hash IS the trust claim. A drift bump moves the URL but cannot re-pin the hash; scripts/fetch-assets.sh refuses a URL that does not name the release being built."
+          "url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-web-ui-3.17.0.tar.gz",
+          "sha256": "7ccce00ce1179e1b9efb28c82b63b6bed11b6503be9a371cb364f6be9cb84d01",
+          "note": "The compiled web UI. A source build without Node and pnpm has no UI (`builtinassets` embeds web/ui/static, which only `make assets` populates), and upstream publishes this tarball for exactly that case -- its Makefile honours PREBUILT_ASSETS_STATIC_DIR. Its paths are static/..., the shape scripts/package_assets.sh writes. sha256 for v3.17.0 copied 2026-12-28 from the release's sha256sums.txt and confirmed against the downloaded tarball. Prometheus does not sign release assets, so this hash IS the trust claim. A drift bump moves the URL but cannot re-pin the hash; scripts/fetch-assets.sh refuses a URL that does not name the release being built."
         }
       },
-      "note": "Initial pin, the newest release (2026-09-24). Track is the 3.15 minor line, like nats. Upstream's .promu.yml builds with Go 1.27; go.mod only requires 1.26.0, so our go1.26 toolchain builds it with GOTOOLCHAIN=local (no toolchain download) and the cross-check is best-effort."
+      "note": "Moved on 2026-12-28 from the 3.15 line to the 3.17 line (v3.17.0, 2026-12-11), because 3.15 had no release after v3.15.1 (2026-10-21) and pins klauspost/compress v1.20.0 (GHSA-fpmh-frq8-7rj8). Track is the 3.17 minor line, like nats; prometheus releases a new minor about every six weeks, so expect the next track change soon. Upstream's .promu.yml builds with Go 1.27; go.mod only requires 1.26.10, so our go1.26 toolchain builds it with GOTOOLCHAIN=local (no toolchain download) and the cross-check is best-effort."
     },
     "loki": {
       "track": "^v3\\.7\\.[0-9]+$",
@@ -1086,7 +1086,7 @@
           "buildUser": "github.com/prometheus/common/version.BuildUser",
           "buildDate": "github.com/prometheus/common/version.BuildDate"
         },
-        "note": "Binaries, tags and ldflags are upstream's .promu.yml at v3.15.0. Version takes the ref WITHOUT the leading v (promu stamps {{.Version}} from the VERSION file, 3.15.0). BuildDate is the source commit date, not wall-clock, so a rerun stamps the same string. promtool ships on purpose: it is the image's only HTTP client (ubi9-micro has no curl), and consumers use `promtool check healthy --http.config.file` as a health check that can present a client certificate.",
+        "note": "Binaries, tags and ldflags are upstream's .promu.yml, which did not change from v3.15.1 to v3.17.0. Version takes the ref WITHOUT the leading v (promu stamps {{.Version}} from the VERSION file, 3.17.0). BuildDate is the source commit date, not wall-clock, so a rerun stamps the same string. promtool ships on purpose: it is the image's only HTTP client (ubi9-micro has no curl), and consumers use `promtool check healthy --http.config.file` as a health check that can present a client certificate.",
         "extraLdflags": "-s -w"
       },
       "crosscheck": {
@@ -1095,14 +1095,14 @@
         "trustClass": "none",
         "reproducibilityTier": "best-effort",
         "amd64": {
-          "tag": "v3.15.1",
-          "digest": "sha256:d445d1806b38f85b5c394a1b87f94113fde0473b45245922c2e8b1bd41fa68ae"
+          "tag": "v3.17.0",
+          "digest": "sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9"
         },
         "arm64": {
-          "tag": "v3.15.1",
-          "digest": "sha256:13020b7e520d56fef031135b91f5635888de441d6c4cfda3608bfbf6f4916dcb"
+          "tag": "v3.17.0",
+          "digest": "sha256:edf14390f821ce04e6544c7e32624348af1e366f896774009b22ca626f8fc6e7"
         },
-        "note": "Upstream's own image (busybox base, USER nobody, ENTRYPOINT /bin/prometheus), per-platform children of the v3.15.1 index sha256:fa330227... resolved 2026-10-28. Unsigned, so trust class none. best-effort: upstream compiles with Go 1.27 and we use 1.26, so a mismatch is expected and proves nothing."
+        "note": "Upstream's own image (busybox base, USER nobody, ENTRYPOINT /bin/prometheus), per-platform children of the v3.17.0 index sha256:6f3b8b7e... resolved 2026-12-28. Unsigned, so trust class none. best-effort: upstream compiles with Go 1.27 and we use 1.26, so a mismatch is expected and proves nothing."
       },
       "runtime": {
         "ports": [
@@ -1122,7 +1122,7 @@
         "tzdata": true,
         "configNote": "CMD and /etc/prometheus/prometheus.yml are upstream's (documentation/examples/prometheus.yml, from the pinned source tree), so the image runs standalone exactly as quay.io/prometheus/prometheus does. Real deployments mount their own config, and a web config for TLS."
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-28",
       "reason": "Initial pin. No usable UBI-based Prometheus exists: Red Hat's registry.redhat.io/openshift4/ose-prometheus-rhel9 needs an entitled, authenticated pull and ships OpenShift's fork on the OCP release train (v4.22), not upstream; DHI's is Debian-based. Built from source onto ubi9-micro. Onboarded in observe per adding-an-upstream.md; moved to enforce 2026-10-01 after the first review (PR #25) came back clean on both arches: allow=true, blocking=0, waived=0, 6 recorded (non-blocking), so no exception was needed. Consumer: infrashift/ansible-collection-infrashift-hashistack terraform/live/prometheus."
     },
     "loki": {

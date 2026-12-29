@@ -10,7 +10,7 @@ tags:
   - "dapr"
   - "prometheus"
 created: "2026-12-27T10:38:11-06:00"
-timestamp: "2026-12-27T10:38:11-06:00"
+timestamp: "2026-12-28T20:14:48-06:00"
 description: "EXC-2026-0044 to EXC-2026-0061 accept Go module findings: six for dapr and prometheus until 2027-01-26, and twelve for Ory until 2027-02-25."
 x:
   waivers:
@@ -49,6 +49,7 @@ PR #80 rebuilt the images on a new `ubi9-micro` and new Go toolchains. Eighteen 
 | `EXC-2026-0059` | dapr-scheduler | 2027-01-26 | [The etcd in dapr-scheduler serves a grpc-gateway v1 that has no fixed release](/issues/the-etcd-in-dapr-scheduler-serves-a-grpc-gateway-v1-that-has-no-fixed-release--01a2b85de5e2.md) |
 | `EXC-2026-0060` | prometheus | 2027-01-26 | [daprd and prometheus carry brotli and compress findings until upstream releases a fix](/issues/daprd-and-prometheus-carry-brotli-and-compress-findings-until-upstream-releases-a-fix--01a1dce6a75b.md) |
 
+* `EXC-2026-0060` is deleted on 2026-12-28. prometheus `v3.17.0` clears its finding.
 * Issued 2026-12-27. Owner `@ryancraig`. The owner accepted the Ory risks on that date.
 * `EXC-2026-0009` to `EXC-2026-0032` and `EXC-2026-0035` to `EXC-2026-0040` are deleted. The new waivers replace them, or they match no finding now. dapr `v1.18.12` cleared the go-jose, brotli and compress findings of the dapr images.
 

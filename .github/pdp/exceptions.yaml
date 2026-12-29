@@ -448,22 +448,6 @@ exceptions:
       waiver is not valid for a deployment that sets
       --etcd-client-listen-address to another address.
 
-  - id: EXC-2026-0060
-    image: prometheus
-    variant: "*"
-    package: "github.com/klauspost/compress"
-    cves:
-      - GHSA-fpmh-frq8-7rj8
-    issued:  "2026-12-27T00:00:00Z"
-    expires: "2027-01-26T00:00:00Z"
-    owner:   "@ryancraig"
-    ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/daprd-and-prometheus-carry-brotli-and-compress-findings-until-upstream-releases-a-fix--01a1dce6a75b.md"
-    justification: >-
-      prometheus v3.15.1 is the newest release in the 3.15 track and pins
-      compress v1.20.0; the fix is v1.20.2. A crafted frame can cause a panic,
-      and govulncheck finds a call path. v3.17.0 clears it, but that is a track
-      change with its own pull request. 30 days to make that change.
-
   - id: EXC-2026-0061
     image: prometheus
     variant: "*"
@@ -475,8 +459,8 @@ exceptions:
     owner:   "@ryancraig"
     ticket:  "https://github.com/infrashift/trusted-service-containers/blob/main/.okfw/issues/dapr-and-prometheus-pin-an-x-net-version-with-two-idna-and-http-2-findings--01a2b85de5ce.md"
     justification: >-
-      prometheus v3.15.1 pins x/net v0.60.0, and v3.17.0, the newest release,
-      pins v0.63.0; the fix is v0.64.0, which is on prometheus main. CPU denial
+      prometheus v3.17.0, the newest release, pins x/net v0.63.0; the fix is
+      v0.64.0, which is on prometheus main. CPU denial
       of service; govulncheck finds a call path to 7051. 30 days, because the
       fix is upstream.
 

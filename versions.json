@@ -58,10 +58,10 @@
     },
     "nats": {
       "track": "^v2\\.14\\.[0-9]+$",
-      "ref": "v2.14.10",
+      "ref": "v2.14.11",
       "url": "https://github.com/nats-io/nats-server",
-      "commit": "d3b938b8e7045e2fba2d218eb14118ebf2e4e9dc",
-      "shortCommit": "d3b938b8e",
+      "commit": "a74c7d07bb87915a19695c95d59ed32c34690a0c",
+      "shortCommit": "a74c7d07b",
       "shortCommitNote": "goreleaser stamps {{.ShortCommit}}, whose length is git's DYNAMIC abbreviation for the full repo. Verified empirically: the released v2.14.5 binary embeds 9 characters. It cannot be derived from our build, because fetch-source.sh makes a --depth 1 clone and git then abbreviates to the 7-char minimum. Pinning it as data is the only way to reproduce the vendor's binary; drift PRs must update it alongside `commit`.",
       "note": "Moved up from the 2.11 line the user ran previously. Upstream pins GOTOOLCHAIN and uses -trimpath, so this is the one service where a byte-identical cross-check is realistic."
     },
@@ -93,11 +93,11 @@
     },
     "loki": {
       "track": "^v3\\.7\\.[0-9]+$",
-      "ref": "v3.7.10",
+      "ref": "v3.7.11",
       "url": "https://github.com/grafana/loki",
-      "commit": "c792f58577a46c64b0a8e808d7c643ed0e8c5e83",
-      "shortCommit": "c792f58577",
-      "shortCommitNote": "Loki's Makefile stamps Revision from `git rev-parse --short HEAD`, git's DYNAMIC abbreviation for the full repo. Verified on the vendor's v3.7.9 binary (`loki -version`, 2026-10-28): revision d3b4a2f7, 8 characters. drift-upstream.sh proposed d3b4a2f76b (10) from its own clone, so the vendor binary, not the clone, is the reference. fetch-source.sh's --depth 1 clone would abbreviate to 7, so it is pinned as data; drift PRs must update it alongside `commit`.",
+      "commit": "56f8c86a518e652c21f4d13db10e193b729115d8",
+      "shortCommit": "56f8c86a",
+      "shortCommitNote": "Loki's Makefile stamps Revision from `git rev-parse --short HEAD`, git's DYNAMIC abbreviation for the full repo. Verified on the vendor's v3.7.9 binary (`loki -version`, 2026-10-28): revision d3b4a2f7, 8 characters. drift-upstream.sh proposed d3b4a2f76b (10) from its own clone, so the vendor binary, not the clone, is the reference. Verified again on the v3.7.11 image (2026-12-28): revision 56f8c86a, 8 characters, where drift-upstream.sh proposed 56f8c86a51. fetch-source.sh's --depth 1 clone would abbreviate to 7, so it is pinned as data; drift PRs must update it alongside `commit`.",
       "note": "Initial pin, the newest release (2026-09-17). v3.7.8 is a lightweight tag on 09e6ce2f. Track is the 3.7 minor line, like prometheus and nats. go.mod requires go 1.26.5 and upstream's cmd/loki/Dockerfile builds with 1.26.6, the patch our go1.26 toolchain pin carried at the time; it has since moved to 1.26.9 (see toolchains.go1.26.goVersion)."
     },
     "seaweedfs": {
@@ -118,16 +118,16 @@
     },
     "valkey": {
       "track": "^9\\.1\\.[0-9]+$",
-      "ref": "9.1.3",
+      "ref": "9.1.5",
       "url": "https://github.com/valkey-io/valkey",
-      "commit": "29173b67508b2de4c0f0ed551f3b47cf19fc3ca8",
+      "commit": "0c5bff54799b795a4c8c960a93a54febaa907ed2",
       "archive": {
-        "url": "https://github.com/valkey-io/valkey/archive/refs/tags/9.1.3.tar.gz",
-        "sha256": "184e34ed2d9b51879b682b5b15205e2b9d677c60280e3cb453be8f520d04e293",
-        "hashSource": "https://github.com/valkey-io/valkey-hashes/blob/cbac0d5b488497ac5928a0e1df8a6f0da7d5b948/README",
-        "note": "The sha256 is the `hash valkey-9.1.3.tar.gz sha256 ...` line of valkey-io/valkey-hashes (README at cbac0d5b, 2026-11-04), a repository separate from the source. Confirmed 2026-11-15: the downloaded archive has that sha256, and its file tree is identical to the tree of commit 29173b67 (diff -r, no .gitattributes export-ignore). Valkey does not sign its tags or archives, so this hash is the independent check on the commit."
+        "url": "https://github.com/valkey-io/valkey/archive/refs/tags/9.1.5.tar.gz",
+        "sha256": "5cf90c3d46a482aaa9e4b73fdd56ed08efde5a84f79ade9ce6f40f019fc8b66b",
+        "hashSource": "https://github.com/valkey-io/valkey-hashes/blob/67a28fbefa13de3422390a1acd78c74da5756c5b/README",
+        "note": "The sha256 is the `hash valkey-9.1.5.tar.gz sha256 ...` line of valkey-io/valkey-hashes (README at 67a28fbe, 2026-12-09), a repository separate from the source. Confirmed 2026-12-28: the downloaded archive has that sha256, and scripts/fetch-archive.sh found its file tree identical to the tree of commit 0c5bff54. Valkey does not sign its tags or archives, so this hash is the independent check on the commit."
       },
-      "note": "Initial pin, the newest Valkey release (9.1.3, 2026-10-26; lightweight tag on 29173b67). Upgrade urgency SECURITY: it fixes GHSA-f4q9-j22m-xqq9, a heap buffer overflow in cluster Pub/Sub message construction (#5030). Track is the 9.1 minor line, like nats. Native build (ADR-010): compiled on UBI with TLS, no vendor binary comparison."
+      "note": "9.1.5 (2026-12-09; lightweight tag on 0c5bff54), moved from 9.1.3 on 2026-12-28. Upgrade urgency SECURITY for both releases between: 9.1.4 fixes CVE-2026-130822 (use-after-free in client eviction), and 9.1.5 fixes CVE-2026-125939 to -125941 and CVE-2026-125943 to -125947 (RESTORE, FUNCTION RESTORE, the script debugger, HSETEX and Sentinel). Track is the 9.1 minor line, like nats. Native build (ADR-010): compiled on UBI with TLS, no vendor binary comparison."
     },
     "sshadowforge": {
       "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
@@ -164,7 +164,7 @@
       "arm64": {
         "digest": "sha256:18472be64fa41bf765d64a23f6e4098f52cc60f10bfb9e17fd217a08010a58ae"
       },
-      "note": "Added 2026-11-20 for agentic-iam-controlplane, whose go.mod asks for go 1.27.3. GOTOOLCHAIN=local refuses to build a module that asks for a newer Go than the local compiler, so the go1.26 toolchain cannot build it, and a version-string GOTOOLCHAIN would download a compiler (lint-containerfiles.sh rejects that). Digests are the linux/amd64 and linux/arm64 children of 1.27-trixie. First resolved with regctl on 2026-11-20; re-pinned 2026-11-28 because the rolling tag was rebuilt on 2026-11-24 with the same compiler: both configs still carry GOLANG_VERSION=1.27.4, the newest 1.27 patch on Docker Hub that day. 1.27.5 (re-pinned 2026-12-27) clears GO-2026-7037, 7038, 7051 and 7052, which 1.27.4 carries. Also the donor for /usr/share/zoneinfo for the images that use it. scripts/drift-upstream.sh re-pins it as it does go1.26. The other build images stay on go1.26: moving them is a separate change with its own rebuild and scan."
+      "note": "Added 2026-11-20 for agentic-iam-controlplane, whose go.mod asks for go 1.27.3. GOTOOLCHAIN=local refuses to build a module that asks for a newer Go than the local compiler, so the go1.26 toolchain cannot build it, and a version-string GOTOOLCHAIN would download a compiler (lint-containerfiles.sh rejects that). Digests are the linux/amd64 and linux/arm64 children of 1.27-trixie. First resolved with regctl on 2026-11-20; re-pinned 2026-11-28 because the rolling tag was rebuilt on 2026-11-24 with the same compiler: both configs still carry GOLANG_VERSION=1.27.4, the newest 1.27 patch on Docker Hub that day. 1.27.5 (re-pinned 2026-12-27) clears GO-2026-7037, 7038, 7051 and 7052, which 1.27.4 carries. Also the donor for /usr/share/zoneinfo for the images that use it. scripts/drift-upstream.sh re-pins it as it does go1.26. nats moved here on 2026-12-28, because v2.14.11 asks for go 1.27.0. The other build images stay on go1.26: moving them is a separate change with its own rebuild and scan."
     }
   },
   "bases": {
@@ -270,10 +270,10 @@
         "dev": {
           "tag": "16-debian-dev",
           "track": "^16-debian-dev$",
-          "digest": "sha256:8f5d779957610cb0c347a1ce0319599ada4c43a8edff9154b1eedce8462575c8"
+          "digest": "sha256:fac5dbabaceec8aafb54bb43ea936bc158fe4c212d33dc75d320fc4294012852"
         }
       },
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "reason": "Initial pin, runtime + dev, PostgreSQL 16. Exact tags rather than a regex range: DHI repoints the tag itself, so only the digest moves, and drift-upstream proposes it. The PostgreSQL 17 pair (runtime17/dev17, tags 17-debian and 17-debian-dev, added 2026-09-15) was removed 2026-11-14: HALO and Chit, its only consumers, moved to the postgresql17 package-track image (PR #55), which replaces it. The 16 pair stays because ansible-collection-infrashift-hashistack still pins trusted/postgres 16 by digest; remove this entry once that consumer moves. Removing the variants does not delete the images already published to GHCR."
     },
     "nexus3": {
@@ -289,12 +289,12 @@
       ],
       "variants": {
         "runtime": {
-          "tag": "3.90.6-ubi",
+          "tag": "3.90.8-ubi",
           "track": "^3\\.90\\.[0-9]+-ubi$",
-          "digest": "sha256:d4c4931c3e6402401c3945283be9468215f02c684b188dfbb8288fa243b5cf1d"
+          "digest": "sha256:10f74dce602eb628995410223c6aacdca4f407499d0b52fd3a1d7778a92174bd"
         }
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-28",
       "reason": "Tracks the 3.90 patch line only; 3.91.0-ubi and 3.91.1-ubi already exist upstream, so a naive newest-tag check would jump a minor on its first run. Trust class none: public Docker Hub image with unsigned BuildKit attestations only. Onboarded in `observe` until the day-one CVE triage lands in exceptions.yaml -- a ~700MB JVM image will very likely quarantine."
     },
     "mssql": {
@@ -316,10 +316,10 @@
         "runtime": {
           "tag": "2025-latest",
           "track": "^2025-latest$",
-          "digest": "sha256:9e7e6119ffe39c635365ec380937f37e4c27e16d07deea763d138fb4d5cfd650"
+          "digest": "sha256:86cdd358f1a4726e2a2efa0b621a20d167d5e0001a090068f51c3d49b5fe0c49"
         }
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-28",
       "reason": "Pin moved 2026-09-15 from 2025-CU8-GDR1-rhel-10 (17.0.4085.5, sha256:54b58c3a) to 2025-CU9-rhel-10 (17.0.5005.3), the manifest 2025-latest now resolves to. Same repository, same RHEL 10 base, same bare amd64 manifest shape, Notary signature still present as an OCI referrer. This is the FIRST observed move of this rolling tag and it confirms the shape the initial pin predicted. Initial pin was SQL Server 2025 on the RHEL 10 base (mcr.microsoft.com/mssql/rhel/server, not the Ubuntu mssql/server repo) to match the repo's UBI posture. Rolling tag: Microsoft repoints 2025-latest on every CU and GDR, and a CU regex track would be a trap because `sort -V` orders 2025-CU8-GDR1-rhel-10 BEFORE 2025-CU8-rhel-10, so drift-upstream.sh would never propose a GDR security release. Track is therefore the exact tag and only the digest moves. Note this move goes GDR -> CU, which a CU-ordered track would also have mishandled. Trust class notation: the image carries a Notary Project signature as an OCI referrer, chained to Microsoft Supply Chain RSA Root CA 2022, which we vendor and verify against with the signing identity pinned. There is no cosign signature and no SBOM or provenance referrer, so no attestations are required of this class. Still `observe` until the day-one CVE triage lands in exceptions.yaml; CU9 is newer than the CU8-GDR1 it replaces, so the finding count should not rise.",
       "note": "amd64 ONLY, and a BARE manifest: the tag resolves to a single application/vnd.docker.distribution.manifest.v2+json with no index. Microsoft supports x86-64 hosts only and states emulation is untested. scripts/manifest-platforms.sh derives the platform set from the config os/arch for this shape. Runtime config: user mssql, port 1433, entrypoint /opt/mssql/bin/launch_sqlservr.sh, no declared volumes (data lives under /var/opt/mssql; mount it). The container starts only with ACCEPT_EULA=Y and a password supplied via the MSSQL_SA_PASSWORD environment variable at run time; MSSQL_PID defaults to developer and selecting a production edition asserts that the consumer holds a licence. The SQL build number is not in the tag; read the com.microsoft.version label from the evidence. The notation signature is an OCI referrer in the image's own repository; the mirror copies it with --referrers, and the first run's upstream-referrers.json should list artifactType application/vnd.cncf.notary.signature."
     },
@@ -361,12 +361,12 @@
       ],
       "variants": {
         "runtime": {
-          "tag": "0.40.13-debian13-cuda",
+          "tag": "0.40.22-debian13-cuda",
           "track": "^0\\.40\\.[0-9]+-debian13-cuda$",
-          "digest": "sha256:25047db279f059d87c62607f351e7f2d4dec77c581adad34556b4ee13f4ffb7a"
+          "digest": "sha256:bcfbcb79eeb08110605bb580e39e1f3557d192839d754f10e2ae6980443a71a2"
         }
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-28",
       "reason": "Initial pin for HALO's NVIDIA GPU nodes (ADR-011, accepted 2026-11-15): the DHI Debian 13 CUDA variant, verified with the DHI key, UID 65532, CUDA 13.2 or later on the host driver. The owner accepted the Debian base, the lag behind upstream (DHI 0.40.13, Ollama 0.40.16 on 2026-11-15) and NVIDIA only; AMD (ROCm) needs a new decision. The track allows only 0.40 patch releases of the debian13-cuda variant (not -dev, -fips or the Alpine CPU variant); a new Ollama minor is a reviewed track change. Onboarded in observe."
     },
     "kratos": {
@@ -792,7 +792,7 @@
       "kind": "build",
       "source": "nats",
       "upstreamTrust": "internal",
-      "toolchain": "go1.26",
+      "toolchain": "go1.27",
       "base": "ubi9-micro",
       "caSource": "ubi9-minimal",
       "enforcement": "enforce",
@@ -824,18 +824,18 @@
         "trustClass": "docker-official",
         "reproducibilityTier": "best-effort",
         "amd64": {
-          "tag": "2.14.10-alpine3.22",
-          "digest": "sha256:9bfe7d4c18d64f9af67cf94a09699b5864ca82245cc07d5e2387f9b9545e84c3"
+          "tag": "2.14.11-alpine3.25",
+          "digest": "sha256:d5498d881ee6b4c7d4189bbb7df19f0ad21ae4708b67f8be6601ceb5f8ca4001"
         },
         "arm64": {
-          "tag": "2.14.10-alpine3.22",
-          "digest": "sha256:8032c4b0a32f0d2ce577b9cf76b1c65189feaa94232db45406f7377f58129f5c"
+          "tag": "2.14.11-alpine3.25",
+          "digest": "sha256:16a4d20910d35e919d3b6c523d9a3f763d403a4a07b561a524457f59a23e596a"
         },
         "releaseTarballSha256": {
-          "amd64": "74f20433c5b39d7cc6db54155ec1e669671c728f625e54cf307298924b2b4259",
-          "arm64": "e4f437b27c5966f65efdc5c17e5e50a02daea424cd2efc71df2ca514119ee4bc"
+          "amd64": "8f3a687c2bce0c5fb24755ed8ba2538dce7ac55b8d2076749da2660599abe883",
+          "arm64": "c85b76fab00e8b11471bfed1ad4456ad049977154078ffa7fb6d2c3fb9fe9087"
         },
-        "note": "Second, independent anchor: the official image does not compile the binary, it downloads the GitHub release tarball and verifies these sha256 values inline in nats-docker/2.14.x/alpine3.22/Dockerfile. Both were confirmed to match on 2026-08-18, and the binary inside the official image is byte-identical to the released tarball. Re-confirmed for v2.14.9 on 2026-10-28: the hashes equal both the release's SHA256SUMS and nats-docker 2027d0acef (2.14.x/alpine3.22/Dockerfile at NATS_SERVER=2.14.9), and the nats-server in each 2.14.9-alpine3.22 child is byte-identical to its tarball's (amd64 and arm64). The vendor binary embeds the 9-char short commit 9ece58841. TIER DOWNGRADED from flag-matched to best-effort after empirical testing: we reproduced every observable build input -- Go 1.26.5, identical dep set, -trimpath, CGO_ENABLED=0, GOAMD64=v1, DefaultGODEBUG, mod=v2.14.5, vcs.revision/time/modified=false, and the 9-char short commit -- and the binary still differs. Whatever remains is not visible in `go version -m`. Do not treat a NATS mismatch as alarming until someone identifies the residual input."
+        "note": "Second, independent anchor: the official image does not compile the binary, it downloads the GitHub release tarball and verifies these sha256 values inline in nats-docker/2.14.x/alpine3.22/Dockerfile. Both were confirmed to match on 2026-08-18, and the binary inside the official image is byte-identical to the released tarball. Re-confirmed for v2.14.9 on 2026-10-28: the hashes equal both the release's SHA256SUMS and nats-docker 2027d0acef (2.14.x/alpine3.22/Dockerfile at NATS_SERVER=2.14.9), and the nats-server in each 2.14.9-alpine3.22 child is byte-identical to its tarball's (amd64 and arm64). The vendor binary embeds the 9-char short commit 9ece58841. Re-confirmed for v2.14.11 on 2026-12-28: the hashes equal the release's SHA256SUMS, nats-docker b7a60907ba (2.14.x/alpine3.25/Dockerfile) and the downloaded tarballs, and the nats-server in each 2.14.11-alpine3.25 child is byte-identical to its tarball's. The vendor moved the image from Alpine 3.22 to 3.25 on 2026-12-04, so the crosscheck tag moved with it. TIER DOWNGRADED from flag-matched to best-effort after empirical testing: we reproduced every observable build input -- Go 1.26.5, identical dep set, -trimpath, CGO_ENABLED=0, GOAMD64=v1, DefaultGODEBUG, mod=v2.14.5, vcs.revision/time/modified=false, and the 9-char short commit -- and the binary still differs. Whatever remains is not visible in `go version -m`. Do not treat a NATS mismatch as alarming until someone identifies the residual input."
       },
       "runtime": {
         "ports": [
@@ -858,7 +858,7 @@
         "configFile": "rootfs/nats/etc/nats/nats-server.conf",
         "configNote": "Ours, not upstream's. nats-docker ships a cluster block with hardcoded credentials ruser/T0pS3cr3t. All three ports are >1024 so non-root binding is fine."
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-28",
       "reason": "Initial pin on the 2.14 line, moved up from the 2.11-alpine image previously in use."
     },
     "daprd": {
@@ -1173,12 +1173,12 @@
         "trustClass": "none",
         "reproducibilityTier": "best-effort",
         "amd64": {
-          "tag": "3.7.10",
-          "digest": "sha256:6d789ab9a603ee4429d0fdc4d11512bf2423e8a8c5fc898a9e5aa2d8471ce459"
+          "tag": "3.7.11",
+          "digest": "sha256:a553c31d41ebd82bc676c87835bbfd6d7625b5382d1884fe124fc81de01c3461"
         },
         "arm64": {
-          "tag": "3.7.10",
-          "digest": "sha256:a2a64cb6d64855d13a4578581de191bebce9e6722fdddaa22f0904e698d3697b"
+          "tag": "3.7.11",
+          "digest": "sha256:a9d83124c7e145c5829ba41899ae369a1d311f65a6eb01f4b4f5a6a09b9c24dc"
         },
         "note": "Upstream's own image (distroless/static:nonroot, USER 10001, ENTRYPOINT /usr/bin/loki), per-platform children of the 3.7.9 index sha256:0db216b6... resolved 2026-10-28. best-effort: upstream builds without -trimpath and stamps a wall-clock BuildDate and root@buildkitsandbox, so a byte mismatch is expected and proves nothing even on the same Go patch."
       },
@@ -1199,7 +1199,7 @@
         "tzdata": true,
         "configNote": "CMD and /etc/loki/local-config.yaml are upstream's (cmd/loki/loki-docker-config.yaml, from the pinned source tree), so the image runs standalone exactly as docker.io/grafana/loki does. Real deployments mount their own config."
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-28",
       "reason": "Initial pin. No usable UBI-based Loki exists: Red Hat's logging-loki-rhel9 is an entitled, authenticated pull on the OpenShift Logging release train; the vendor image is distroless/static (Debian). Built from source onto ubi9-micro. Onboarded in observe per adding-an-upstream.md. Licence AGPL-3.0-only (LICENSING.md; pkg/ subfolders Apache-2.0); unmodified and run internally. Consumer: infrashift/ansible-collection-infrashift-hashistack terraform/live/loki (PLAN-Logging.md Part A)."
     },
     "seaweedfs": {
@@ -1441,7 +1441,7 @@
         "configFile": "rootfs/valkey/etc/valkey/valkey.conf",
         "note": "Ours, not upstream's. Arguments passed to the container are appended to the config and override it: `--save \"\" --appendonly no` turns persistence off, `--requirepass` or an ACL file opens the network. Protected mode stays on, so with no password Valkey refuses every non-loopback client. The data directory is /data, owned by 1001:0 with g=u."
       },
-      "updated": "2026-11-18",
+      "updated": "2026-12-28",
       "reason": "Initial pin for HALO (P-TSC-6): Valkey is HALO's shared cache and state store, and LiteLLM's router and rate-limit store. Built in this repository (ADR-010): no free signed EL9 package exists, the vendor image is unsigned, and DHI Valkey had two Debian Criticals with no fix. Onboarded in observe."
     },
     "litellm": {

@@ -8,17 +8,17 @@ tags:
   - "build"
   - "first-party"
 created: "2026-11-20T11:03:04-06:00"
-timestamp: "2026-12-26T19:50:00-06:00"
+timestamp: "2026-12-29T11:46:30-06:00"
 description: "The infrashift control plane for agent identity and access: control-plane, acp-deploy, ssh-bastion and acpctl, built first-party from a pinned infrashift commit onto ubi9-micro with the go1.27 toolchain."
 status: "draft"
 generated:
   by: "claude-code/opus-5-6"
-  at: "2026-12-26T19:50:00-06:00"
+  at: "2026-12-29T11:46:30-06:00"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/versions.json"
 sources:
   - resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/agentic-iam-controlplane.Containerfile"
     title: "agentic-iam-controlplane.Containerfile"
-  - resource: "https://github.com/infrashift/agentic-iam-controlplane/blob/2a7e700fca3e5ab817acc396715b148f595ef6ff/deploy/Containerfile"
+  - resource: "https://github.com/infrashift/agentic-iam-controlplane/blob/748ba408c7a41da4586d21d8a8afdadc14ef85a5/deploy/Containerfile"
     title: "agentic-iam-controlplane deploy/Containerfile"
 ---
 
@@ -30,11 +30,13 @@ agentic-iam-controlplane is the infrashift control plane for agent identity and 
 
 Build track. We compile the four binaries from the pinned `sources.agentic-iam-controlplane` commit onto our `ubi9-micro` base, with `Containerfiles/agentic-iam-controlplane.Containerfile`. See [Build track](/architecture/build-track--01a18382f2d2.md).
 
-The pin is the release tag `v0.6.0`. Its annotated tag object `9faaa644` points to the commit `2a7e700f`, the merge of pull request 22 of the control plane. When TSC publishes this image, SSHadowForge moves its `go.mod` to this version. The track admits the `v0.6` release line. The track moved from the `v0.5` line with this pin, as it moved with `v0.5.0`.
+The pin is the release tag `v0.6.1`. Its annotated tag object `4b18bcc5` points to the commit `748ba408`, the merge of pull request 23 of the control plane. When TSC publishes this image, SSHadowForge moves its `go.mod` to this version. The track admits the `v0.6` release line, and it did not change with this pin.
 
-`v0.6.0` adds the native OpenRonin form of the deployment (its ADR-0046). `acp-deploy` renders OpenRonin jobs, and a manifest of the secret files of each task. Of the four binaries, only `acp-deploy` imports the changed packages. The code of `control-plane`, `ssh-bastion` and `acpctl` did not change. `go.mod` and `go.sum` did not change. The usage text of `acpctl` did not change, so the builder smoke test looks for the same text as with `v0.5.0`.
+`v0.6.1` gives each task and sidecar of the OpenRonin render a memory maximum above its reservation (its ADR-0046). Without a maximum, OpenRonin uses the reservation as the limit of the container. Of the four binaries, only `acp-deploy` imports the changed package. The code of `control-plane`, `ssh-bastion` and `acpctl` did not change. `go.mod`, `go.sum` and the usage text of `acpctl` did not change.
 
-The pin before was `v0.5.0` (commit `035d159e`, the merge of pull request 21). It added the sponsors of a declared Agent, the stop of a runner, client certificates for federated tokens and OpenBao PKI with a CRL check (ADR-0040 to ADR-0044, all in `v0.4.0`). It also added person delegations to a deputy (ADR-0045) and the SSH relay reply before the close of the channel (its ISSUE-037).
+The pin before was `v0.6.0` (commit `2a7e700f`, the merge of pull request 22). It added the native OpenRonin form of the deployment (ADR-0046). `acp-deploy` renders OpenRonin jobs, and a manifest of the secret files of each task.
+
+The pin before `v0.6.0` was `v0.5.0` (commit `035d159e`, the merge of pull request 21). It added the sponsors of a declared Agent, the stop of a runner, client certificates for federated tokens and OpenBao PKI with a CRL check (ADR-0040 to ADR-0044, all in `v0.4.0`). It also added person delegations to a deputy (ADR-0045) and the SSH relay reply before the close of the channel (its ISSUE-037).
 
 The pin before `v0.5.0` was `v0.3.0` (commit `beee7507`, the merge of pull request 16). It added the kube form of the deployment, the consumer overlay, second factors, the person SSH CA, `acpctl login` (all in `v0.2.0`), and the retirement of the static SSH keys of people, declared Agents and the signer of the agent CA (ADR-0037 to ADR-0039).
 
@@ -87,6 +89,16 @@ The binaries embed the database migrations, the catalog and the Quadlet template
 * User: 1001 (`acp`), group 0, home `/home/acp`, with tzdata. The Quadlet units run the image read-only with `User=1001`.
 * Build: `CGO_ENABLED=0`, `GOWORK=off`, `-trimpath`, `-s -w`, `GOTOOLCHAIN=local`.
 * The control plane has no version variable. The entry sets `noVersionSymbol` and an empty `ldflagsVars`, and the build passes no `-X`. The server reads the module version from the Go build info.
+
+## Smoke tests and scan on 2026-12-29 (`v0.6.1`)
+
+We fetched `v0.6.1` from a local clone of the control plane with `scripts/fetch-source.sh`. The script checked that the commit is the commit of the tag. We built the image for amd64 on the local machine. This does not show that CI can fetch the source.
+
+1. The smoke tests of the builder stage passed.
+2. In the image, the user is `uid=1001(acp) gid=0(root)`. `acp-deploy probe http://127.0.0.1:1/` exited 1.
+3. `acp-deploy images` with the test inventory `inventory.compose-test.json` listed `echo` as an image. With `inventory.example.json` and `inventory.ronin.json`, it did not list `echo`.
+4. `go version -m` on the four binaries shows go1.27.5, the module version `v0.6.1`, `vcs.revision=748ba408…` and `vcs.modified=false`.
+5. The scan has no Critical and no High finding (grype 0.115.0, database built 2026-12-29). It has 32 Low and Medium findings (15 Low, 17 Medium). The new pins of the `go1.27` toolchain and the base removed the 22 High findings of the `v0.6.0` scan.
 
 ## Smoke tests and scan on 2026-12-26 (`v0.6.0`)
 

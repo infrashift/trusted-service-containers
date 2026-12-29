@@ -50,11 +50,11 @@
     },
     "agentic-iam-controlplane": {
       "track": "^v0\\.6\\.[0-9]+$",
-      "ref": "v0.6.0",
+      "ref": "v0.6.1",
       "url": "https://github.com/infrashift/agentic-iam-controlplane",
-      "commit": "2a7e700fca3e5ab817acc396715b148f595ef6ff",
+      "commit": "748ba408c7a41da4586d21d8a8afdadc14ef85a5",
       "private": true,
-      "note": "First-party (ADR-008) and private (ADR-013): the repository is private, so CI fetches it with PRIVATE_SOURCE_READ_TOKEN in the private fetch step; the image is published to the public namespaces like every other image. The pin is the release tag v0.6.0 (annotated tag object 9faaa64446d0ca3b8368291e44e48a3d92a80cf8, commit 2a7e700f, committed 2026-12-26T18:33:21-06:00), the merge of its PR #22. SSHadowForge moves its go.mod to v0.6.0 after this image is published. Over v0.5.0 (commit 035d159e, the previous pin) it adds the native OpenRonin form of the deployment (its ADR-0046): acp-deploy renders OpenRonin jobs and a manifest of the secret files of each task. Of the four binaries, only acp-deploy imports the changed packages; the code of control-plane, ssh-bastion and acpctl did not change. go.mod and go.sum did not change, and go.mod requires no private module. The usage of acpctl did not change, so the builder smoke test stays. The track moves to the v0.6 release line (^v0\\.6\\.[0-9]+$). drift-upstream.sh skips a private source, so every bump is a reviewed manual edit of commit and ref together."
+      "note": "First-party (ADR-008) and private (ADR-013): the repository is private, so CI fetches it with PRIVATE_SOURCE_READ_TOKEN in the private fetch step; the image is published to the public namespaces like every other image. The pin is the release tag v0.6.1 (annotated tag object 4b18bcc57710915f6001e8da0974512690ddcdfb, commit 748ba408, committed 2026-12-29T11:29:59-06:00), the merge of its PR #23. SSHadowForge moves its go.mod to v0.6.1 after this image is published. Over v0.6.0 (commit 2a7e700f, the previous pin) it gives each task and sidecar of the OpenRonin render a memory maximum (MemoryMaxMB) above its reservation (its ADR-0046). Of the four binaries, only acp-deploy imports the changed package; the code of control-plane, ssh-bastion and acpctl did not change. go.mod and go.sum did not change, and go.mod requires no private module. The usage of acpctl did not change, so the builder smoke test stays. The track (^v0\\.6\\.[0-9]+$) did not change. drift-upstream.sh skips a private source, so every bump is a reviewed manual edit of commit and ref together."
     },
     "nats": {
       "track": "^v2\\.14\\.[0-9]+$",

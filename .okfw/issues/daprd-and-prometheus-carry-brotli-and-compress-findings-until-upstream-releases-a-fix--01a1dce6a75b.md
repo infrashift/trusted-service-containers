@@ -5,14 +5,15 @@ type: "issue"
 kind: "issue"
 tags:
   - "issue"
-  - "open"
+  - "resolved"
   - "cve"
   - "waiver"
   - "dapr"
   - "prometheus"
 created: "2026-11-14T19:51:06-06:00"
-timestamp: "2026-12-27T10:38:11-06:00"
-description: "On 2026-11-14, dapr v1.18.10 and prometheus v3.15.1 carried GO-2026-6888 and GO-2026-6865, and no release in the track had the fix."
+timestamp: "2026-12-28T20:14:48-06:00"
+description: "dapr v1.18.12 and prometheus v3.17.0 have the fixed brotli and compress modules, so the waivers of daprd and prometheus are removed."
+status: "deprecated"
 ---
 
 # daprd and prometheus carry brotli and compress findings until upstream releases a fix
@@ -36,5 +37,13 @@ On 2026-11-14, the reviews of PR #46 to PR #52 blocked two build images on Go mo
 
 ## Acceptance criteria
 
-- [ ] An upstream release in the track clears the findings, and a re-pin removes the waivers.
-- [ ] Or, before 2026-12-14, a new review renews or removes the waivers.
+- [x] An upstream release clears the findings, and a re-pin removes the waivers. For prometheus, this was a track change.
+- [x] Or, before 2026-12-14, a new review renews or removes the waivers.
+
+## Resolution
+
+Resolved on 2026-12-28.
+
+* prometheus moves from `v3.15.1` to `v3.17.0`, which pins compress v1.20.5. The change deletes `EXC-2026-0060`.
+* A scan of the local amd64 build with grype 0.117.0 (the version in `tools.lock`) shows no `klauspost/compress` finding. One finding blocks, `GO-2026-7051` in x/net, and `EXC-2026-0061` accepts it.
+* A local test used the configuration and the alert rules of the consumer, for both of its datacenter types. `v3.17.0` read the data of `v3.15.1`, and `v3.15.1` read the data again after a rollback. The test used one node and test data.

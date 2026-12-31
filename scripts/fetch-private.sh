@@ -90,20 +90,24 @@ if [[ -n "$MODULES" ]]; then
   CTR=$(buildah from --pull=missing --platform "linux/${ARCH}" "${TC_IMG}@${TC_DIGEST}")
   # shellcheck disable=SC2064
   trap "buildah rm '${CTR}' >/dev/null 2>&1 || true; rm -rf '${SECRETS}'" EXIT
-  buildah run \
-    --volume "${PWD}/src/${SERVICE}:/src:ro" \
-    --volume "${PWD}/${CACHE}:/gomodcache:rw" \
-    --volume "${SECRETS}/gitconfig:/run/fetch/gitconfig:ro" \
-    --env GIT_CONFIG_GLOBAL=/run/fetch/gitconfig \
-    --env GIT_TERMINAL_PROMPT=0 \
-    --env GOMODCACHE=/gomodcache \
-    --env GOPRIVATE="$MODULES" \
-    --env GOFLAGS="-mod=readonly -modcacherw" \
-    --env GOTOOLCHAIN=local \
-    --env GOWORK=off \
-    --workingdir /src \
-    "$CTR" -- go mod download \
-    || fail "go mod download failed for the private module(s) ${MODULES}"
+  # The root module, then each directory with a go.mod of its own.
+  for dir in . $(jq -r '.dirs[]' <<<"$CLS"); do
+    [[ -f "src/${SERVICE}/${dir}/go.mod" ]] || fail "sources.${SRC_KEY}.goModuleDirs names ${dir}, which has no go.mod"
+    buildah run \
+      --volume "${PWD}/src/${SERVICE}:/src:ro" \
+      --volume "${PWD}/${CACHE}:/gomodcache:rw" \
+      --volume "${SECRETS}/gitconfig:/run/fetch/gitconfig:ro" \
+      --env GIT_CONFIG_GLOBAL=/run/fetch/gitconfig \
+      --env GIT_TERMINAL_PROMPT=0 \
+      --env GOMODCACHE=/gomodcache \
+      --env GOPRIVATE="$MODULES" \
+      --env GOFLAGS="-mod=readonly -modcacherw" \
+      --env GOTOOLCHAIN=local \
+      --env GOWORK=off \
+      --workingdir "/src/${dir}" \
+      "$CTR" -- go mod download \
+      || fail "go mod download failed in ${dir} for the private module(s) ${MODULES}"
+  done
 
   for m in $(jq -r '.modules[]' <<<"$CLS"); do
     ls -d "${CACHE}/cache/download/${m}/@v" >/dev/null 2>&1 \

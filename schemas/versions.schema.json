@@ -96,6 +96,13 @@
             "items": { "type": "string", "pattern": "^github\\.com/infrashift/[A-Za-z0-9][A-Za-z0-9._-]*$" },
             "description": "ADR-013. Private Go modules (each a repository under github.com/infrashift/) that go.mod requires. scripts/fetch-private.sh downloads every module with `go mod download` in the pinned toolchain image, with the credential, outside the build; the Containerfile builds from that cache with GOPROXY=off. Requires private: true, because only a private source is fetched with the credential."
           },
+          "goModuleDirs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*$" },
+            "description": "ADR-013. More directories of the private source with a go.mod of their own, for example tools/cuix of sshadowforge. scripts/fetch-private.sh runs `go mod download` in each of them too, into the same module cache. Requires privateGoModules."
+          },
           "assets": {
             "type": "object",
             "minProperties": 1,

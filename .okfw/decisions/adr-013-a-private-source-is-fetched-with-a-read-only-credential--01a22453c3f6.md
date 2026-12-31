@@ -44,6 +44,7 @@ Two first-party sources are private: `github.com/infrashift/agentic-iam-controlp
 * `sources.<name>.private: true` marks a private source. It means only "the fetch needs the read-only credential". Absent is false. Only a boolean is valid.
 * A private source must have one `url` under `https://github.com/infrashift/` (no `repos`), only kind `build` may use it, and the image must declare `firstParty` ([ADR-008](/decisions/adr-008-a-first-party-build-declares-that-no-vendor-binary-exists--01a1dbc581d4.md)).
 * `sources.<name>.privateGoModules` lists private Go modules that `go.mod` requires. Each is a module under `github.com/infrashift/`. It requires `private: true`, because only a private source is fetched with the credential that reads the module.
+* `sources.<name>.goModuleDirs` (2026-12-31) lists more directories of the source with a `go.mod` of their own, for example `tools/cuix` of sshadowforge. The fetch runs `go mod download` in each one, into the same module cache. It requires `privateGoModules`, and a path out of the source is refused.
 * The JSON Schema, the repo gate (`VERSIONS_PRIVATE_*`) and `scripts/private-source.sh` hold these rules. Each script decides from the checked-out `versions.json`, never from the build matrix. The matrix guard is byte-identical in three workflows, and `review.yml` runs from the default branch, so a new matrix key would stop the review of the pull request that adds it.
 
 ### The fetch

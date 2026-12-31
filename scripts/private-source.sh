@@ -7,7 +7,7 @@
 #
 # Usage:
 #   private-source.sh classify   <service> [versions.json]
-#       One JSON object: {"service","private","source","url","commit","modules"}.
+#       One JSON object: {"service","private","source","url","commit","modules","dirs"}.
 #       Fails on a malformed or contradictory declaration.
 #   private-source.sh is-private <service> [versions.json]
 #       Prints `true` or `false`.
@@ -24,12 +24,13 @@ CMD="${1:?usage: private-source.sh classify|is-private ...}"
 shift
 
 PRIVATE_URL_RE='^https://github\.com/infrashift/[A-Za-z0-9][A-Za-z0-9._-]*$'
+MODULE_DIR_RE='^[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*$'
 PRIVATE_MODULE_RE='^github\.com/infrashift/[A-Za-z0-9][A-Za-z0-9._-]*$'
 
 fail() { echo "::error::private-source: $*" >&2; exit 1; }
 
 classify() {
-  local svc="$1" versions="$2" img kind src private url repo_key commit modules
+  local svc="$1" versions="$2" img kind src private url repo_key commit modules dirs d
   img=$(jq -ce --arg s "$svc" '.images[$s] | select(type == "object")' "$versions") \
     || fail "${svc}: no image entry in ${versions}"
   kind=$(jq -r '.kind // ""' <<<"$img")
@@ -37,7 +38,7 @@ classify() {
 
   # A mirror has no source; a native python image pins a lock, not a source.
   if [[ -z "$src" ]]; then
-    jq -cn --arg s "$svc" '{service: $s, private: false, source: "", url: "", commit: "", modules: []}'
+    jq -cn --arg s "$svc" '{service: $s, private: false, source: "", url: "", commit: "", modules: [], dirs: []}'
     return 0
   fi
   jq -e --arg k "$src" '.sources[$k] | type == "object"' "$versions" >/dev/null \
@@ -59,6 +60,17 @@ classify() {
     fail "${svc}: sources.${src} declares privateGoModules but not private: true; only a private source is fetched with the credential that reads the module"
   fi
 
+  # Directories with a go.mod of their own. A path out of the checkout is
+  # refused: the fetch runs there while it holds the credential.
+  dirs=$(jq -c --arg k "$src" '.sources[$k].goModuleDirs // []' "$versions")
+  jq -e 'type == "array"' <<<"$dirs" >/dev/null || fail "${svc}: sources.${src}.goModuleDirs is not an array"
+  while read -r d; do
+    [[ "$d" =~ $MODULE_DIR_RE ]] || fail "${svc}: sources.${src}.goModuleDirs entry '${d}' is not a directory of the source"
+  done < <(jq -r '.[] | if type == "string" then . else "<not-a-string>" end' <<<"$dirs")
+  if [[ "$(jq 'length' <<<"$dirs")" -gt 0 && "$(jq 'length' <<<"$modules")" -eq 0 ]]; then
+    fail "${svc}: sources.${src} declares goModuleDirs but no privateGoModules; only the private fetch reads them"
+  fi
+
   if [[ "$private" == true ]]; then
     [[ "$kind" == build ]] \
       || fail "${svc}: kind '${kind}' may not use the private source '${src}'; only kind build has the private fetch"
@@ -76,8 +88,8 @@ classify() {
   fi
 
   jq -cn --arg s "$svc" --argjson p "$private" --arg src "$src" --arg u "$url" \
-         --arg c "$commit" --argjson m "$modules" \
-    '{service: $s, private: $p, source: $src, url: $u, commit: $c, modules: $m}'
+         --arg c "$commit" --argjson m "$modules" --argjson d "$dirs" \
+    '{service: $s, private: $p, source: $src, url: $u, commit: $c, modules: $m, dirs: $d}'
 }
 
 case "$CMD" in

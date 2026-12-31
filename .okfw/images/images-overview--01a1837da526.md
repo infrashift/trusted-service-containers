@@ -62,6 +62,12 @@ The enforcement column shows a state that can change. See `versions.json` for th
 | [agentic-iam-controlplane](/images/agentic-iam-controlplane--01a1f9e962c2.md) | build, first-party, private source | `internal` | `observe` (2026-11-20) | infrashift |
 | [sshadowforge](/images/sshadowforge--01a2246860da.md) | build, first-party, private source | `internal` | `observe` (2026-11-28) | infrashift |
 | [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md) | build, first-party, private source | `internal` | `observe` (2026-11-28) | infrashift |
+| [omni-tuf-signer](/images/omni-tuf-signer--01a2cd13a8c3.md) | build, first-party, private source | `internal` | `observe` (2026-12-31) | infrashift |
+| [omni-tuf-registry](/images/omni-tuf-registry--01a2cd13a8db.md) | build, first-party, private source | `internal` | `observe` (2026-12-31) | infrashift |
+| [sshadowforge-runner](/images/sshadowforge-runner--01a2cd13a8ed.md) | build, first-party, private source | `internal` | `observe` (2026-12-31) | infrashift |
+| [sshadowforge-build-agent](/images/sshadowforge-build-agent--01a2cd13a902.md) | build, first-party, private source | `internal` | `observe` (2026-12-31) | infrashift |
+| [cuix-signer](/images/cuix-signer--01a2cd13a919.md) | build, first-party, private source | `internal` | `observe` (2026-12-31) | infrashift |
+| [omni-tuf-edge](/images/omni-tuf-edge--01a2cd13a931.md) | build, first-party, private source | `internal` | `observe` (2026-12-31) | infrashift |
 | [postgresql17](/images/postgresql17--01a1dd2247ba.md) | package (ADR-009) | `internal` | `enforce` (2026-11-14) | Database |
 | [valkey](/images/valkey--01a1df5f8878.md) | native, `c` (ADR-010) | `internal` | `observe` (2026-11-15) | Cache and state store |
 | [litellm](/images/litellm--01a1df710394.md) | native, `python` (ADR-010) | `internal` | `observe` (2026-11-15) | Model gateway |

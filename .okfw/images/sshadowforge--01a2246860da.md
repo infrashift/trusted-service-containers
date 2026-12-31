@@ -79,13 +79,13 @@ We do not build `sfd-forgery`. It publishes forged bus events for the stack test
 * User: 1001 (`sfd`), group 0. 1001:0 owns `/run/sfd-door`, with the mode 0750, as in the forge's image. The gateway listens there on the Unix socket of `sfd-door`.
 * Build: `CGO_ENABLED=0`, `GOWORK=off`, `-trimpath`, `-s -w`, `GOTOOLCHAIN=local`, `GOPROXY=off`. No `-X`: the forge has no version variable (`noVersionSymbol`).
 
-## Smoke tests and scan on 2026-12-31 (`60f14ebf`)
+## Smoke tests and scan on 2026-12-31 (`0cf897d3`)
 
-We built the pin `60f14ebf` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
+We built the pin `0cf897d3` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
 
 1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed.
 2. In the image, the user is `uid=1001(sfd) gid=0(root)`, and `/usr/bin` has the 11 binaries of the table.
-3. `go version -m` shows go1.27.5, `vcs.revision=60f14ebf…` and `vcs.modified=false`, `github.com/infrashift/agentic-iam-controlplane` v0.6.1.
+3. `go version -m` shows go1.27.5, `vcs.revision=0cf897d3…` and `vcs.modified=false`, `github.com/infrashift/agentic-iam-controlplane` v0.6.1.
 4. `grype --fail-on critical` and `grype --only-fixed --fail-on high` passed. The findings: 17 Medium, 15 Low. None of them are in a Go module. We used the grype database built on 2026-12-31.
 5. The forge's `stack-test` on Docker passed with this image and [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md) in place of its pins.
 

@@ -131,15 +131,15 @@
     },
     "sshadowforge": {
       "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
-      "ref": "v0.0.0-20261231165655-8ef4a7b5d474",
+      "ref": "v0.0.0-20261231191502-54a8a248baeb",
       "url": "https://github.com/infrashift/sshadowforge",
-      "commit": "8ef4a7b5d474997025daef923f23e178fb674884",
+      "commit": "54a8a248baeb1757d1cbf0482a0ef5779263e9e2",
       "private": true,
       "privateGoModules": [
         "github.com/infrashift/agentic-iam-controlplane",
         "github.com/infrashift/cuix"
       ],
-      "note": "First-party (ADR-008) and private (ADR-013). The pin is sshadowforge 8ef4a7b5 (committed 2026-12-31T16:56:55Z), PLAN v18 of the forge. Over the previous pin feb9f3c2 it adds the builds and releases for the openhashistack, and tools/cuix, a Go module of its own that pins the private module github.com/infrashift/cuix at 23af0911 (goModuleDirs), so that the images with cuix keep one source. SSHadowForge publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix), and the track admits only that shape, as for chit; when it starts tagging releases, replace the track with one for its release line in its own reviewed PR. go.mod requires the private module github.com/infrashift/agentic-iam-controlplane v0.6.0 (go.sum pins its h1 hashes), so the private fetch step downloads the module cache with the credential and the build runs with GOPROXY=off. One source, four images: sshadowforge and sshadowforge-build-agent (ubi9-micro), sshadowforge-git and sshadowforge-runner (ubi9-minimal with git and ssh), as its Containerfile and scripts/build-images.sh build them. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together.",
+      "note": "First-party (ADR-008) and private (ADR-013). The pin is sshadowforge 54a8a248 (committed 2026-12-31T19:15:02Z), PLAN v18 of the forge. Over the previous pin feb9f3c2 it adds the builds and releases for the openhashistack, the digests of a release whose two builders do not agree, and tools/cuix, a Go module of its own that pins the private module github.com/infrashift/cuix at 23af0911 (goModuleDirs), so that the images with cuix keep one source. SSHadowForge publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix), and the track admits only that shape, as for chit; when it starts tagging releases, replace the track with one for its release line in its own reviewed PR. go.mod requires the private module github.com/infrashift/agentic-iam-controlplane v0.6.0 (go.sum pins its h1 hashes), so the private fetch step downloads the module cache with the credential and the build runs with GOPROXY=off. One source, four images: sshadowforge and sshadowforge-build-agent (ubi9-micro), sshadowforge-git and sshadowforge-runner (ubi9-minimal with git and ssh), as its Containerfile and scripts/build-images.sh build them. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together.",
       "goModuleDirs": [
         "tools/cuix"
       ]
@@ -1613,7 +1613,7 @@
         "tzdata": true
       },
       "updated": "2026-12-31",
-      "reason": "Initial pin: sshadowforge main cbaab9ae. Re-pin 8ef4a7b5 (2026-12-31): builds and releases on the openhashistack. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 8080 is HTTP_ADDR of every service (the gateway's HTTP and the /healthz that sfd-probe reads), 9464 is METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
+      "reason": "Initial pin: sshadowforge main cbaab9ae. Re-pin 54a8a248 (2026-12-31): builds and releases on the openhashistack. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 8080 is HTTP_ADDR of every service (the gateway's HTTP and the /healthz that sfd-probe reads), 9464 is METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
     },
     "sshadowforge-git": {
       "kind": "build",
@@ -1689,7 +1689,7 @@
         "tzdata": true
       },
       "updated": "2026-12-31",
-      "reason": "Initial pin: sshadowforge main cbaab9ae. Re-pin 8ef4a7b5 (2026-12-31): builds and releases on the openhashistack. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 23231 is SFD_GITD_ADDR, 8080 HTTP_ADDR (health), 9464 METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
+      "reason": "Initial pin: sshadowforge main cbaab9ae. Re-pin 54a8a248 (2026-12-31): builds and releases on the openhashistack. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 23231 is SFD_GITD_ADDR, 8080 HTTP_ADDR (health), 9464 METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
     },
     "sshadowforge-runner": {
       "kind": "build",

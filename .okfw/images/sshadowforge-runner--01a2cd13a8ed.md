@@ -39,11 +39,11 @@ Build track, enforcement `observe` (2026-12-31). See [Build track](/architecture
 
 ## Smoke tests and scan on 2026-12-31
 
-We built the pin `8ef4a7b5` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
+We built the pin `54a8a248` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
 
 1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed.
 2. In the image, the user is `uid=1001(sfd) gid=0(root)`, and `/usr/bin` has the 4 binaries of the table.
-3. `go version -m` shows go1.27.5, `vcs.revision=8ef4a7b5…` and `vcs.modified=false`, `github.com/infrashift/cuix` v0.0.0-20261231163829-23af09115b5b.
+3. `go version -m` shows go1.27.5, `vcs.revision=54a8a248…` and `vcs.modified=false`, `github.com/infrashift/cuix` v0.0.0-20261231163829-23af09115b5b.
 4. `grype --fail-on critical` and `grype --only-fixed --fail-on high` passed. The findings: 5 High, 124 Medium, 125 Low. None of them are in a Go module. We used the grype database built on 2026-12-31.
 
 ## Related

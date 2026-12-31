@@ -56,13 +56,13 @@ The runtime stage runs `microdnf upgrade` first, as the native images do. On 202
 * User: 1001 (`sfd`), group 0, `HOME=/tmp`, as the forge's image. `/var/lib/sfd-gitd/repos` is owned by 1001:0. The forge's compose mounts a volume at `/var/lib/sfd-gitd`.
 * 1001:0 owns `/run/sfd-door`, with the mode 0750, as in the forge's image. `sfd-gitd` listens there on the Unix socket of `sfd-door`. A new volume of the sockets that the forge mounts there gets this owner.
 
-## Smoke tests and scan on 2026-12-31 (`8ef4a7b5`)
+## Smoke tests and scan on 2026-12-31 (`54a8a248`)
 
-We built the pin `8ef4a7b5` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
+We built the pin `54a8a248` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
 
 1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed.
 2. In the image, the user is `uid=1001(sfd) gid=0(root)`, and `/usr/bin` has the 6 binaries of the table.
-3. `go version -m` shows go1.27.5, `vcs.revision=8ef4a7b5…` and `vcs.modified=false`, `github.com/infrashift/agentic-iam-controlplane` v0.6.1.
+3. `go version -m` shows go1.27.5, `vcs.revision=54a8a248…` and `vcs.modified=false`, `github.com/infrashift/agentic-iam-controlplane` v0.6.1.
 4. `grype --fail-on critical` and `grype --only-fixed --fail-on high` passed. The findings: 5 High, 124 Medium, 125 Low. None of them are in a Go module. We used the grype database built on 2026-12-31.
 5. The forge's `stack-test` on Docker passed with the two local images in place of its pins.
 

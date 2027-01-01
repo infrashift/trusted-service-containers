@@ -1,5 +1,5 @@
 ---
-id: "01a22468-60da-72d1-a207-118b7bdfae1a"
+x-okfw-id: "01a22468-60da-72d1-a207-118b7bdfae1a"
 title: "sshadowforge"
 type: "image"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "build"
   - "first-party"
   - "private-source"
-created: "2026-11-28T17:10:00-06:00"
-timestamp: "2026-12-27T14:54:43-06:00"
+x-okfw-created: "2026-11-28T17:10:00-06:00"
+x-okfw-timestamp: "2026-12-27T14:54:43-06:00"
 description: "The application image of SSHadowForge: the gateway, projector, oneshots, probe, keytool and the two hooks, built first-party from a private pinned commit onto ubi9-micro with go1.27."
 status: "draft"
 generated:

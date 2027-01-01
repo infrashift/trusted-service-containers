@@ -1,5 +1,5 @@
 ---
-id: "01a2b85d-e5f6-7680-82a3-59d9f22ab017"
+x-okfw-id: "01a2b85d-e5f6-7680-82a3-59d9f22ab017"
 title: "Eighteen waivers accept the Ory, dapr and prometheus findings after the December rebuild"
 type: "finding"
 tags:
@@ -9,8 +9,8 @@ tags:
   - "ory"
   - "dapr"
   - "prometheus"
-created: "2026-12-27T10:38:11-06:00"
-timestamp: "2026-12-28T20:14:48-06:00"
+x-okfw-created: "2026-12-27T10:38:11-06:00"
+x-okfw-timestamp: "2026-12-28T20:14:48-06:00"
 description: "EXC-2026-0044 to EXC-2026-0061 accept Go module findings: six for dapr and prometheus until 2027-01-26, and twelve for Ory until 2027-02-25."
 x:
   waivers:

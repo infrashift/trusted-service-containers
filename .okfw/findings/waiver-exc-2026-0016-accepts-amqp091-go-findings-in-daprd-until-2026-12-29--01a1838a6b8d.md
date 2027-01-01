@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6b8d-79e3-9fda-e5c368f0df1c"
+x-okfw-id: "01a1838a-6b8d-79e3-9fda-e5c368f0df1c"
 title: "Waiver EXC-2026-0016 accepts amqp091-go findings in daprd until 2026-12-29"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "waiver"
   - "cve"
   - "dapr"
-created: "2026-10-28T12:24:09-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:09-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "EXC-2026-0016 waives 10 amqp091-go advisories that daprd compiles but does not run; dapr v1.18.9 cleared them on 2026-10-28."
 x:
   github:

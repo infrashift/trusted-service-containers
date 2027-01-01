@@ -1,5 +1,5 @@
 ---
-id: "01a1df71-0394-7037-8895-05bcec42eea5"
+x-okfw-id: "01a1df71-0394-7037-8895-05bcec42eea5"
 title: "litellm"
 type: "image"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "litellm"
   - "native"
   - "python"
-created: "2026-11-15T07:41:28-06:00"
-timestamp: "2026-12-27T17:11:42-06:00"
+x-okfw-created: "2026-11-15T07:41:28-06:00"
+x-okfw-timestamp: "2026-12-27T17:11:42-06:00"
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/litellm.Containerfile"
 sources:

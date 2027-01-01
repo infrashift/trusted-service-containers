@@ -1,15 +1,15 @@
 ---
-id: "01a1838a-16fa-71b2-94f1-341946cce84b"
+x-okfw-id: "01a1838a-16fa-71b2-94f1-341946cce84b"
 title: "CI does not validate the wiki"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "okfw"
   - "ci"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "okfw is not in tools.lock, so pr-gate.yml cannot run okfw validate; only the local check-wiki target validates the wiki."
 status: "draft"
 generated:

@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a594-7769-9c60-3e7c2a93f718"
+x-okfw-id: "01a1837d-a594-7769-9c60-3e7c2a93f718"
 title: "Operations overview"
 type: "overview"
 tags:
   - "hub"
   - "operations"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "Runbooks: add an upstream, bump a source, re-pin a toolchain or base, waive a CVE, move to enforce, read the review, and run the checks."
 status: "draft"
 generated:

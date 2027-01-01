@@ -1,12 +1,12 @@
 ---
-id: "01a18383-dac5-76c0-befe-432760c57a9e"
+x-okfw-id: "01a18383-dac5-76c0-befe-432760c57a9e"
 title: "Move an image from observe to enforce"
 type: "runbook"
 tags:
   - "runbook"
   - "enforcement"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:42-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:42-05:00"
 description: "Change the enforcement of an image to enforce after a review shows zero blocking findings on every leg."
 status: "draft"
 generated:

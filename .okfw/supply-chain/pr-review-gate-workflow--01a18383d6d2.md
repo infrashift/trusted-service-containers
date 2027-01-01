@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d6d2-7d47-b59b-ccd2622182a3"
+x-okfw-id: "01a18383-d6d2-7d47-b59b-ccd2622182a3"
 title: "PR Review Gate workflow"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "pr-gate"
-created: "2026-10-28T12:16:57-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:57-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "How pr-gate.yml runs the static checks and the repository half of the PDP on every pull request, and seeds review/cve-policy."
 status: "draft"
 generated:

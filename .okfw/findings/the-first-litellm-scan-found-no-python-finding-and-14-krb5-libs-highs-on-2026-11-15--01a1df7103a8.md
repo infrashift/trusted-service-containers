@@ -1,5 +1,5 @@
 ---
-id: "01a1df71-03a8-7ae4-a2c8-575d5edb88a0"
+x-okfw-id: "01a1df71-03a8-7ae4-a2c8-575d5edb88a0"
 title: "The first litellm scan found no Python finding and 14 krb5-libs Highs on 2026-11-15"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "litellm"
   - "cve"
   - "native"
-created: "2026-11-15T07:41:28-06:00"
-timestamp: "2026-11-15T07:41:28-06:00"
+x-okfw-created: "2026-11-15T07:41:28-06:00"
+x-okfw-timestamp: "2026-11-15T07:41:28-06:00"
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/litellm.Containerfile"
 sources:

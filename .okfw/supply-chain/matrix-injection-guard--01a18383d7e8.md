@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d7e8-76d3-b089-cf45057f0544"
+x-okfw-id: "01a18383-d7e8-76d3-b089-cf45057f0544"
 title: "Matrix injection guard"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "injection-guard"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The jq schema check on build-matrix.json, byte-identical in build.yml, review.yml and release.yml, and the lint check that keeps the three copies equal."
 status: "draft"
 generated:

@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6d6d-7371-a0a8-5a43a0c16762"
+x-okfw-id: "01a1838a-6d6d-7371-a0a8-5a43a0c16762"
 title: "The first nexus3 scan found 32 blocking findings on 2026-08-24"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "measurement"
   - "cve"
   - "nexus3"
-created: "2026-10-28T12:24:09-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:09-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "The first scan of the nexus3 3.90.5-ubi mirror found 32 blocking findings, 2 of them Critical, in the Sonatype jar files."
 x:
   github:

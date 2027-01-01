@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f392-7969-93d9-e85a2f6c8253"
+x-okfw-id: "01a18382-f392-7969-93d9-e85a2f6c8253"
 title: "Release tags and manifest lists"
 type: "component"
 tags:
   - "architecture"
   - "promotion"
   - "tags"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "Which tags each track gets in trusted/ and quarantine/, why there is no latest tag, and why only the build track gets manifest lists."
 status: "draft"
 generated:

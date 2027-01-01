@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f486-74bb-9da8-cc2541391404"
+x-okfw-id: "01a18382-f486-74bb-9da8-cc2541391404"
 title: "ADR-003: Quarantine is a documented state"
 type: "decision"
 tags:
   - "decision"
   - "quarantine"
-created: "2026-10-28T12:16:00-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:16:00-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "ADR-003 makes quarantine/ a permanent state for images with violations, with full evidence and only an immutable tag."
 status: "draft"
 generated:

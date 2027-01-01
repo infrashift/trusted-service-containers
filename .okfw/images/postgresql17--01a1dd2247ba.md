@@ -1,13 +1,13 @@
 ---
-id: "01a1dd22-47ba-7825-b424-745c7afba1af"
+x-okfw-id: "01a1dd22-47ba-7825-b424-745c7afba1af"
 title: "postgresql17"
 type: "image"
 tags:
   - "image"
   - "postgresql17"
   - "package"
-created: "2026-11-14T20:56:13-06:00"
-timestamp: "2026-11-14T20:56:13-06:00"
+x-okfw-created: "2026-11-14T20:56:13-06:00"
+x-okfw-timestamp: "2026-11-14T20:56:13-06:00"
 description: "PostgreSQL 17 from signed PGDG RPMs at pinned NEVRAs on our ubi9-minimal; package track, UID 26, the postgres env contract of the DHI image."
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/postgresql17.Containerfile"

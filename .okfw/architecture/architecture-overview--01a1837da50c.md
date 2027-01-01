@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a50c-7526-9b3a-44be052472a5"
+x-okfw-id: "01a1837d-a50c-7526-9b3a-44be052472a5"
 title: "Architecture overview"
 type: "overview"
 tags:
   - "hub"
   - "architecture"
-created: "2026-10-28T12:10:11-05:00"
-timestamp: "2026-10-28T12:10:11-05:00"
+x-okfw-created: "2026-10-28T12:10:11-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:11-05:00"
 description: "The parts of the system, the two tracks, the three actors, and how an image moves from build to trusted or quarantine."
 status: "draft"
 generated:

@@ -1,16 +1,16 @@
 ---
-id: "01a18395-b4f1-7b92-9c2c-e77b67a368e4"
+x-okfw-id: "01a18395-b4f1-7b92-9c2c-e77b67a368e4"
 title: "The nats config cites a runtime document that does not exist"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "docs"
   - "lint"
   - "nats"
-created: "2026-10-28T12:36:28-05:00"
-timestamp: "2026-10-28T12:36:43-05:00"
+x-okfw-created: "2026-10-28T12:36:28-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:43-05:00"
 description: "nats-server.conf points at a docs/build-track runtime file that never existed; lint-skills.sh does not scan rootfs/."
 status: "draft"
 generated:

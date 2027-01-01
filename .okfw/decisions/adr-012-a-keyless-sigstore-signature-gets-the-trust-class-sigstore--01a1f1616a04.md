@@ -1,5 +1,5 @@
 ---
-id: "01a1f161-6a04-7545-8162-e6b163ce10a7"
+x-okfw-id: "01a1f161-6a04-7545-8162-e6b163ce10a7"
 title: "ADR-012: A keyless Sigstore signature gets the trust class sigstore"
 type: "decision"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "sigstore"
   - "trust-class"
   - "cosign"
-created: "2026-11-18T19:17:35-06:00"
-timestamp: "2026-11-18T19:17:35-06:00"
+x-okfw-created: "2026-11-18T19:17:35-06:00"
+x-okfw-timestamp: "2026-11-18T19:17:35-06:00"
 description: "The class sigstore verifies a keyless signature offline against a TUF-pinned Sigstore trusted root, with a closed issuer set and a narrow identity regex; cosign v2.6.1 needs --new-bundle-format."
 ---
 

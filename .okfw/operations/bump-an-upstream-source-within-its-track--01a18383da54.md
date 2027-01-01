@@ -1,13 +1,13 @@
 ---
-id: "01a18383-da54-76a9-8b64-942c67d65d0b"
+x-okfw-id: "01a18383-da54-76a9-8b64-942c67d65d0b"
 title: "Bump an upstream source within its track"
 type: "runbook"
 tags:
   - "runbook"
   - "source"
   - "drift"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:42-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:42-05:00"
 description: "Take a drift-upstream proposal for a build-track source, add the hashes that it cannot compute, and merge it after a clean review."
 status: "draft"
 generated:

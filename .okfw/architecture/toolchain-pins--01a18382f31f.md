@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f31f-785c-aaa2-87379230a0c8"
+x-okfw-id: "01a18382-f31f-785c-aaa2-87379230a0c8"
 title: "Toolchain pins"
 type: "component"
 tags:
   - "architecture"
   - "build"
   - "toolchain"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "Why the Go toolchain pin goes stale, why a stdlib finding is our compiler's, and why GOTOOLCHAIN is never a version string."
 status: "draft"
 generated:

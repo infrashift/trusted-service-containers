@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6f77-7c14-ac30-a2ed6f639901"
+x-okfw-id: "01a1838a-6f77-7c14-ac30-a2ed6f639901"
 title: "dapr v1.18.9 cleared the grpc, x/net and amqp091-go findings on 2026-10-28"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "measurement"
   - "cve"
   - "dapr"
-created: "2026-10-28T12:24:10-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:10-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "The rebuild of the three dapr images on v1.18.9 removed the grpc, x/net and amqp091-go findings; one go-jose High finding stayed."
 x:
   github:

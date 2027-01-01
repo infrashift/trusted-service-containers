@@ -1,5 +1,5 @@
 ---
-id: "01a1df60-16ea-7d3a-9071-b8be035acde5"
+x-okfw-id: "01a1df60-16ea-7d3a-9071-b8be035acde5"
 title: "The first valkey scan found no Critical and 14 krb5-libs Highs on 2026-11-15"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "valkey"
   - "cve"
   - "native"
-created: "2026-11-15T07:22:58-06:00"
-timestamp: "2026-11-15T07:22:58-06:00"
+x-okfw-created: "2026-11-15T07:22:58-06:00"
+x-okfw-timestamp: "2026-11-15T07:22:58-06:00"
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/valkey.Containerfile"
 sources:

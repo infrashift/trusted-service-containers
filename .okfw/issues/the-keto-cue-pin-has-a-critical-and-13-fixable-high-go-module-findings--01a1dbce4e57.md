@@ -1,15 +1,15 @@
 ---
-id: "01a1dbce-4e57-7421-b82c-9e1e0af93c65"
+x-okfw-id: "01a1dbce-4e57-7421-b82c-9e1e0af93c65"
 title: "The keto-cue pin has a Critical and 13 fixable High Go module findings"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "keto-cue"
   - "cve"
-created: "2026-11-14T14:44:53-06:00"
-timestamp: "2026-11-14T14:44:59-06:00"
+x-okfw-created: "2026-11-14T14:44:53-06:00"
+x-okfw-timestamp: "2026-11-14T14:44:59-06:00"
 description: "On 2026-11-14, the pinned keto-cue commit failed both local grype gates; an unmerged keto-cue dependency bump is the fix to pin."
 status: "draft"
 generated:

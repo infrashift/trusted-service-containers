@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6de3-77c2-b2e7-bc31ab6e8a69"
+x-okfw-id: "01a1838a-6de3-77c2-b2e7-bc31ab6e8a69"
 title: "The first DHI scans found Critical Debian findings in postgres and traefik-dev on 2026-08-24"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "cve"
   - "postgres"
   - "traefik"
-created: "2026-10-28T12:24:09-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:09-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "The first scans of the DHI mirrors found Critical Debian base findings in postgres runtime, postgres dev and traefik dev, and none in traefik runtime."
 x:
   github:

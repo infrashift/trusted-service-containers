@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f33a-79cf-aa8d-b7a9f6d6ac6f"
+x-okfw-id: "01a18382-f33a-79cf-aa8d-b7a9f6d6ac6f"
 title: "The three actors"
 type: "component"
 tags:
   - "architecture"
   - "actors"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The Build, Review and Release actors: what each one does, which GitHub environment holds its key, and why a Review signature proves human approval."
 status: "draft"
 generated:

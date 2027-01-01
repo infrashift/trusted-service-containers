@@ -1,15 +1,15 @@
 ---
-id: "01a22468-60dc-7a18-81c7-ab3b28daf31d"
+x-okfw-id: "01a22468-60dc-7a18-81c7-ab3b28daf31d"
 title: "SSHadowForge pins klauspost/compress v1.18.5 with a fixable High"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "resolved"
   - "sshadowforge"
   - "cve"
-created: "2026-11-28T17:10:00-06:00"
-timestamp: "2026-11-28T17:10:00-06:00"
+x-okfw-created: "2026-11-28T17:10:00-06:00"
+x-okfw-timestamp: "2026-11-28T17:10:00-06:00"
 description: "The go.mod of SSHadowForge 883c3c75 required github.com/klauspost/compress v1.18.5, with the fixable Highs GO-2026-6865 and GHSA-259r-337f-4rfw; the re-pin to cbaab9ae (v1.20.4) resolved it."
 status: "deprecated"
 generated:

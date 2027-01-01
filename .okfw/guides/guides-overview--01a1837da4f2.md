@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a4f2-7370-95b1-fe0f63465f32"
+x-okfw-id: "01a1837d-a4f2-7370-95b1-fe0f63465f32"
 title: "Guides overview"
 type: "overview"
 tags:
   - "hub"
   - "guides"
-created: "2026-10-28T12:10:11-05:00"
-timestamp: "2026-10-28T12:10:11-05:00"
+x-okfw-created: "2026-10-28T12:10:11-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:11-05:00"
 description: "The rules for this wiki: how to write, which words to use, and how to track issues and plans."
 status: "draft"
 generated:

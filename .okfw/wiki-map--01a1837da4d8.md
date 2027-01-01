@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a4d8-7813-a3d0-5db53c9090c4"
+x-okfw-id: "01a1837d-a4d8-7813-a3d0-5db53c9090c4"
 title: "Wiki map"
 type: "map"
 tags:
   - "hub"
   - "map"
-created: "2026-10-28T12:10:11-05:00"
-timestamp: "2026-10-28T12:10:11-05:00"
+x-okfw-created: "2026-10-28T12:10:11-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:11-05:00"
 description: "Start here: what this wiki holds, the bundles, and the commands for common questions."
 status: "draft"
 generated:

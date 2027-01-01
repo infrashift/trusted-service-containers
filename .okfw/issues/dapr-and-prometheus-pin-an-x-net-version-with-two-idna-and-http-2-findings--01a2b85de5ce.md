@@ -1,8 +1,8 @@
 ---
-id: "01a2b85d-e5ce-7fee-988f-aed883c6af74"
+x-okfw-id: "01a2b85d-e5ce-7fee-988f-aed883c6af74"
 title: "dapr and prometheus pin an x/net version with two IDNA and HTTP/2 findings"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -10,8 +10,8 @@ tags:
   - "waiver"
   - "dapr"
   - "prometheus"
-created: "2026-12-27T10:38:11-06:00"
-timestamp: "2026-12-28T20:14:48-06:00"
+x-okfw-created: "2026-12-27T10:38:11-06:00"
+x-okfw-timestamp: "2026-12-28T20:14:48-06:00"
 description: "dapr v1.18.12 and prometheus v3.17.0 carry GO-2026-7051, and dapr also carries GO-2026-7052; no release in the track has x/net v0.64.0."
 ---
 

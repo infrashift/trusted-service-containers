@@ -1,5 +1,5 @@
 ---
-id: "01a22453-c3f6-7f5c-8086-84cb35cd5c52"
+x-okfw-id: "01a22453-c3f6-7f5c-8086-84cb35cd5c52"
 title: "ADR-013: A private source is fetched with a read-only credential"
 type: "decision"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "pipeline"
   - "registry"
   - "signing"
-created: "2026-11-28T16:45:00-06:00"
-timestamp: "2026-11-28T18:30:00-06:00"
+x-okfw-created: "2026-11-28T16:45:00-06:00"
+x-okfw-timestamp: "2026-11-28T18:30:00-06:00"
 description: "Accepted, amended 2026-11-28: a source marked private is fetched in one CI step with a read-only token; its images are published, signed, attested and reviewed like every other image, to the public namespaces."
 status: "draft"
 generated:

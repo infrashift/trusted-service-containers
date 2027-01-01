@@ -1,5 +1,5 @@
 ---
-id: "01a1dc1c-cc29-71f3-9d54-3b6119ec07c2"
+x-okfw-id: "01a1dc1c-cc29-71f3-9d54-3b6119ec07c2"
 title: "Three waivers accept GO-2026-6860 in hydra, keto and kratos until 2026-11-27"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "waiver"
   - "cve"
   - "ory"
-created: "2026-11-14T16:10:37-06:00"
-timestamp: "2026-11-14T16:10:37-06:00"
+x-okfw-created: "2026-11-14T16:10:37-06:00"
+x-okfw-timestamp: "2026-11-14T16:10:37-06:00"
 description: "Three waivers accept the x/net/html advisory GO-2026-6860 in hydra, keto and kratos v26.2.0; the owner must decide again at expiry."
 x:
   waivers:

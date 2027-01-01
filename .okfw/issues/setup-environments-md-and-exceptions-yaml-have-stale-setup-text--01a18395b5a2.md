@@ -1,16 +1,16 @@
 ---
-id: "01a18395-b5a2-7a58-9f85-d6038b74b4c4"
+x-okfw-id: "01a18395-b5a2-7a58-9f85-d6038b74b4c4"
 title: "SETUP-ENVIRONMENTS.md and exceptions.yaml have stale setup text"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "docs"
   - "setup"
   - "waiver"
-created: "2026-10-28T12:36:29-05:00"
-timestamp: "2026-10-28T12:36:43-05:00"
+x-okfw-created: "2026-10-28T12:36:29-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:43-05:00"
 description: "The setup checklist asks for attestationRepo, §11 says exceptions.yaml is empty, and exceptions.yaml keeps a delete-me example block."
 status: "draft"
 generated:

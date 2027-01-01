@@ -1,13 +1,13 @@
 ---
-id: "01a22453-c3f7-75a9-a1ed-d761eb797a9c"
+x-okfw-id: "01a22453-c3f7-75a9-a1ed-d761eb797a9c"
 title: "Set up the private source path"
 type: "runbook"
 tags:
   - "runbook"
   - "private-source"
   - "onboarding"
-created: "2026-11-28T16:45:00-06:00"
-timestamp: "2026-11-28T18:30:00-06:00"
+x-okfw-created: "2026-11-28T16:45:00-06:00"
+x-okfw-timestamp: "2026-11-28T18:30:00-06:00"
 description: "The one-time owner step before the first image from a private source builds: the read-only token on Build-Actor; the image then publishes like every other image."
 status: "draft"
 generated:

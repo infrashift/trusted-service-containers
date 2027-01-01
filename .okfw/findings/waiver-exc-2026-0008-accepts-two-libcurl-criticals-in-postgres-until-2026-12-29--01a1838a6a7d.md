@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6a7d-7c66-a345-395f9e1728e7"
+x-okfw-id: "01a1838a-6a7d-7c66-a345-395f9e1728e7"
 title: "Waiver EXC-2026-0008 accepts two libcurl Criticals in postgres until 2026-12-29"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "waiver"
   - "cve"
   - "postgres"
-created: "2026-10-28T12:24:08-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:08-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "EXC-2026-0008 waives two Critical libcurl4t64 advisories in all postgres variants; Debian has no fix and postgres does not link libcurl."
 x:
   github:

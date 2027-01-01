@@ -1,13 +1,13 @@
 ---
-id: "01a18383-db12-7ac0-960a-1774124846fb"
+x-okfw-id: "01a18383-db12-7ac0-960a-1774124846fb"
 title: "Set up a new repository from scratch"
 type: "runbook"
 tags:
   - "runbook"
   - "setup"
   - "environments"
-created: "2026-10-28T12:16:59-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "A pointer to SETUP-ENVIRONMENTS.md: its twelve sections, from the preconditions to the first run, with the purpose of each section."
 status: "draft"
 generated:

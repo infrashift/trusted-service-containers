@@ -1,5 +1,5 @@
 ---
-id: "01a18383-2e6e-701b-a00e-9a685dd3d5b9"
+x-okfw-id: "01a18383-2e6e-701b-a00e-9a685dd3d5b9"
 title: "dapr-scheduler"
 type: "image"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "dapr-scheduler"
   - "dapr"
   - "build"
-created: "2026-10-28T12:16:14-05:00"
-timestamp: "2026-10-28T12:23:41-05:00"
+x-okfw-created: "2026-10-28T12:16:14-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:41-05:00"
 description: "The Dapr scheduler, which keeps actor reminders and workflow state in embedded etcd, built from the pinned Dapr source onto ubi9-micro."
 status: "draft"
 generated:

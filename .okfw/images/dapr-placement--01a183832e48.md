@@ -1,5 +1,5 @@
 ---
-id: "01a18383-2e48-7a0b-a06d-c32338773834"
+x-okfw-id: "01a18383-2e48-7a0b-a06d-c32338773834"
 title: "dapr-placement"
 type: "image"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "dapr-placement"
   - "dapr"
   - "build"
-created: "2026-10-28T12:16:14-05:00"
-timestamp: "2026-10-28T12:23:41-05:00"
+x-okfw-created: "2026-10-28T12:16:14-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:41-05:00"
 description: "The Dapr placement service for actors, built from the pinned Dapr source onto ubi9-micro in lockstep with daprd and dapr-scheduler."
 status: "draft"
 generated:

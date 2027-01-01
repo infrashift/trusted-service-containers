@@ -1,5 +1,5 @@
 ---
-id: "01a18383-2de0-79f3-815a-8ab0c96fb007"
+x-okfw-id: "01a18383-2de0-79f3-815a-8ab0c96fb007"
 title: "oathkeeper"
 type: "image"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "oathkeeper"
   - "ory"
   - "build"
-created: "2026-10-28T12:16:14-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:16:14-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "Ory Oathkeeper, the identity and access proxy, built from the pinned Ory source onto ubi9-micro in lockstep with the Ory images."
 status: "draft"
 generated:

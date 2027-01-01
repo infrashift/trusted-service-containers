@@ -1,13 +1,13 @@
 ---
-id: "01a1dfaa-6878-708b-8f39-b3948ba84314"
+x-okfw-id: "01a1dfaa-6878-708b-8f39-b3948ba84314"
 title: "ollama"
 type: "image"
 tags:
   - "image"
   - "ollama"
   - "mirror"
-created: "2026-11-15T08:44:09-06:00"
-timestamp: "2026-11-15T08:44:09-06:00"
+x-okfw-created: "2026-11-15T08:44:09-06:00"
+x-okfw-timestamp: "2026-11-15T08:44:09-06:00"
 description: "Ollama for the HALO NVIDIA GPU nodes, mirrored from the DHI Debian 13 CUDA image with its DHI signature and attestations; trust class dhi (ADR-011)."
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/versions.json"

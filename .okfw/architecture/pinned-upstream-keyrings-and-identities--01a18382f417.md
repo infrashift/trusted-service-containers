@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f417-7729-b7d7-3526e99e0810"
+x-okfw-id: "01a18382-f417-7729-b7d7-3526e99e0810"
 title: "Pinned upstream keyrings and identities"
 type: "component"
 tags:
   - "architecture"
   - "upstream-trust"
   - "keyring"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "Why we verify against a committed copy of each upstream keyring, and why the notation class pins a signing identity as well as a root."
 status: "draft"
 generated:

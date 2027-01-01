@@ -1,15 +1,15 @@
 ---
-id: "01a1838a-1782-7a10-8466-aaf906f6f602"
+x-okfw-id: "01a1838a-1782-7a10-8466-aaf906f6f602"
 title: "No check enforces Simplified Technical English"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "okfw"
   - "ste"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:23:47-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:47-05:00"
 description: "okfw has no prose linter, so only review checks STE; decide on a tool or record that review is the control."
 status: "draft"
 generated:

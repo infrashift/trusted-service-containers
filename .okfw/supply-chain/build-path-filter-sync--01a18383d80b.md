@@ -1,5 +1,5 @@
 ---
-id: "01a18383-d80b-7b56-bee0-65e00d8ced53"
+x-okfw-id: "01a18383-d80b-7b56-bee0-65e00d8ced53"
 title: "Build path filter sync"
 type: "component"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "workflow"
   - "pr-gate"
   - "build"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The BUILD_PATHS regex in pr-gate.yml must cover the paths filter of build.yml, or a pull request waits for a check that never resolves."
 status: "draft"
 generated:

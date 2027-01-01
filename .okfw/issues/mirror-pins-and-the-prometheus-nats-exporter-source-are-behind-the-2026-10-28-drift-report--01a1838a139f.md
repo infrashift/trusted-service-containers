@@ -1,8 +1,8 @@
 ---
-id: "01a1838a-139f-7e40-b8bf-30070517a51f"
+x-okfw-id: "01a1838a-139f-7e40-b8bf-30070517a51f"
 title: "Mirror pins and the prometheus-nats-exporter source are behind the 2026-10-28 drift report"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -12,8 +12,8 @@ tags:
   - "postgres"
   - "traefik"
   - "prometheus-nats-exporter"
-created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:46-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "The build-track bumps of the 2026-10-28 drift report are merged; the DHI, nexus3, mssql and prometheus-nats-exporter changes are not."
 x:
   github: 24

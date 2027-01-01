@@ -1,8 +1,8 @@
 ---
-id: "01a18395-b4ba-726d-aa23-277c4a2e008c"
+x-okfw-id: "01a18395-b4ba-726d-aa23-277c4a2e008c"
 title: "Eight build Containerfiles say that fetch-source.sh removes .git"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -11,8 +11,8 @@ tags:
   - "ory"
   - "dapr"
   - "nats"
-created: "2026-10-28T12:36:28-05:00"
-timestamp: "2026-10-28T12:36:42-05:00"
+x-okfw-created: "2026-10-28T12:36:28-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:42-05:00"
 description: "The Ory, dapr and nats Containerfiles say fetch-source.sh removes .git; the script keeps .git on purpose for VCS provenance."
 status: "draft"
 generated:

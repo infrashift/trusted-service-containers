@@ -1,15 +1,15 @@
 ---
-id: "01a1dbd5-3dd3-7d66-8e24-b802e268dc4e"
+x-okfw-id: "01a1dbd5-3dd3-7d66-8e24-b802e268dc4e"
 title: "The Chit pin has 9 Critical and 24 fixable High Go module findings"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "chit"
   - "cve"
-created: "2026-11-14T14:52:27-06:00"
-timestamp: "2026-11-15T10:26:28-06:00"
+x-okfw-created: "2026-11-14T14:52:27-06:00"
+x-okfw-timestamp: "2026-11-15T10:26:28-06:00"
 description: "On 2026-11-14, the pinned Chit commit failed both local grype gates; Chit dependency bumps in x/crypto, x/net, kin-openapi and compress clear them."
 status: "draft"
 generated:

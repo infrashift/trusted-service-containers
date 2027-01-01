@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f2d2-779c-b8ab-e40475dcd46d"
+x-okfw-id: "01a18382-f2d2-779c-b8ab-e40475dcd46d"
 title: "Build track"
 type: "component"
 tags:
   - "architecture"
   - "build"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "How the build track compiles a pinned source commit onto our ubi9-micro base, and what each of the three Containerfile stages does."
 status: "draft"
 generated:

@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f526-777c-828e-3929433559cf"
+x-okfw-id: "01a18382-f526-777c-828e-3929433559cf"
 title: "Defects of the reference repo and their guards"
 type: "decision"
 tags:
   - "decision"
   - "reference-repo"
-created: "2026-10-28T12:16:00-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:16:00-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The nine defects of trusted-base-oci-images that this repository did not repeat, and the mechanical guard for each one."
 status: "draft"
 generated:

@@ -1,5 +1,5 @@
 ---
-id: "01a1dbc5-81d4-73d2-afa6-0555d3a39ead"
+x-okfw-id: "01a1dbc5-81d4-73d2-afa6-0555d3a39ead"
 title: "ADR-008: A first-party build declares that no vendor binary exists"
 type: "decision"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "dual-provenance"
   - "build"
   - "first-party"
-created: "2026-11-14T14:35:16-06:00"
-timestamp: "2026-11-14T14:35:33-06:00"
+x-okfw-created: "2026-11-14T14:35:16-06:00"
+x-okfw-timestamp: "2026-11-14T14:35:33-06:00"
 description: "A build entry for our own infrashift service declares firstParty with a reason in place of crosscheck; absence never means first-party."
 status: "draft"
 generated:

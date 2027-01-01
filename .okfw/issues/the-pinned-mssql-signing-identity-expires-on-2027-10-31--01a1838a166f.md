@@ -1,16 +1,16 @@
 ---
-id: "01a1838a-166f-7af7-b250-2c3bffe581dd"
+x-okfw-id: "01a1838a-166f-7af7-b250-2c3bffe581dd"
 title: "The pinned mssql signing identity expires on 2027-10-31"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "prd"
   - "mssql"
   - "signing"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "The mssql Notary check pins the leaf subject of a certificate that expires on 2027-10-31; no check warns before a leaf change."
 status: "draft"
 generated:

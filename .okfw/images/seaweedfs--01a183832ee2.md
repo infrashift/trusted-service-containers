@@ -1,13 +1,13 @@
 ---
-id: "01a18383-2ee2-77fa-b725-0de8b144bdba"
+x-okfw-id: "01a18383-2ee2-77fa-b725-0de8b144bdba"
 title: "seaweedfs"
 type: "image"
 tags:
   - "image"
   - "seaweedfs"
   - "build"
-created: "2026-10-28T12:16:14-05:00"
-timestamp: "2026-10-28T12:23:41-05:00"
+x-okfw-created: "2026-10-28T12:16:14-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:41-05:00"
 description: "The SeaweedFS object store with an S3 gateway, the replacement for MinIO, built from source onto ubi9-micro; it joined in observe mode."
 status: "draft"
 generated:

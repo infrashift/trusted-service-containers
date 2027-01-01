@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f371-7c93-a00b-dd841a65bb5d"
+x-okfw-id: "01a18382-f371-7c93-a00b-dd841a65bb5d"
 title: "Promotion"
 type: "component"
 tags:
   - "architecture"
   - "promotion"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "How the release actor reads the signed verdict and copies an image, byte-identical, from development/ to trusted/ or quarantine/."
 status: "draft"
 generated:

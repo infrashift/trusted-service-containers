@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d92a-73a5-96c2-90ade034c5f6"
+x-okfw-id: "01a18383-d92a-73a5-96c2-90ade034c5f6"
 title: "Signing environments and key isolation"
 type: "component"
 tags:
   - "supply-chain"
   - "signing"
   - "environments"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "How three GitHub environments isolate three cosign keys under one secret name, with the designed and the live protection rules."
 status: "draft"
 generated:

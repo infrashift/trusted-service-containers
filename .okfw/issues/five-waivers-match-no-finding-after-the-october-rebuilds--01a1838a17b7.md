@@ -1,8 +1,8 @@
 ---
-id: "01a1838a-17b7-7b4a-8886-86eb322455a8"
+x-okfw-id: "01a1838a-17b7-7b4a-8886-86eb322455a8"
 title: "Five waivers match no finding after the October rebuilds"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -11,8 +11,8 @@ tags:
   - "dapr"
   - "postgres"
   - "traefik"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "On 2026-10-28, EXC-2026-0003 and EXC-2026-0013 to 0016 waived nothing, and EXC-2026-0002 matched 7 of its 15 ids."
 x:
   github:

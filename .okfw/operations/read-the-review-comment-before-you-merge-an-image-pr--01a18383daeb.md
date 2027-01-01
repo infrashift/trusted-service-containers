@@ -1,12 +1,12 @@
 ---
-id: "01a18383-daeb-798e-bb1f-2d8176803f33"
+x-okfw-id: "01a18383-daeb-798e-bb1f-2d8176803f33"
 title: "Read the review comment before you merge an image PR"
 type: "runbook"
 tags:
   - "runbook"
   - "review"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "How to read the review comment before you merge an image PR: merge only when Blocking is 0 or the PR explains quarantine."
 status: "draft"
 generated:

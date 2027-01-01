@@ -35,12 +35,13 @@ Build track, enforcement `observe` (2026-12-31). See [Build track](/architecture
 
 ## Smoke tests and scan on 2026-12-31
 
-We built the pin `dc47335f` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
+We built the pin `611a9b31` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
 
 1. The build ran `go mod verify`, and the smoke tests of the builder stage passed.
 2. In the image, the user is `uid=1001(omnituf) gid=0(root)`, and `/usr/bin` has the 1 binary of the table.
-3. `go version -m` shows go1.27.5, `vcs.revision=dc47335f…` and `vcs.modified=false`.
+3. `go version -m` shows go1.27.5, `vcs.revision=611a9b31…` and `vcs.modified=false`.
 4. `grype --fail-on critical` and `grype --only-fixed --fail-on high` passed. The findings: 17 Medium, 15 Low, 1 Unknown. 1 of them is in a Go module. We used the grype database built on 2026-12-31.
+5. We copied the signer out of the image and ran the acceptance tests of the registry with it. All 84 cases passed.
 
 ## Related
 

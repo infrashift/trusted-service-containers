@@ -146,11 +146,11 @@
     },
     "omni-tuf-registry": {
       "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
-      "ref": "v0.0.0-20261231165655-dc47335f6736",
+      "ref": "v0.0.0-20270101015030-611a9b3198e8",
       "url": "https://github.com/infrashift/omni-tuf-registry",
-      "commit": "dc47335f67361e01acacc22a1aca85508137c841",
+      "commit": "611a9b3198e8fe32f6397c6ee0906e8f9730d08a",
       "private": true,
-      "note": "First-party (ADR-008) and private (ADR-013). The pin is omni-tuf-registry dc47335f (committed 2026-12-31T16:56:55Z). All its Go modules are public, so it declares no privateGoModules. One source, three images: omni-tuf-registry (five programs), omni-tuf-signer, which is alone because only the signer can use the online TUF keys, and omni-tuf-edge, which is Caddy from the module pin in tools/caddy. It publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
+      "note": "First-party (ADR-008) and private (ADR-013). The pin is omni-tuf-registry 611a9b31 (committed 2027-01-01T01:50:30Z). Over dc47335f it adds the yank of a released version (upgrade the signer before the worker, and the worker before the ingestor) and a retry that repairs the mirror. All its Go modules are public, so it declares no privateGoModules. One source, three images: omni-tuf-registry (five programs), omni-tuf-signer, which is alone because only the signer can use the online TUF keys, and omni-tuf-edge, which is Caddy from the module pin in tools/caddy. It publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
     },
     "cuix": {
       "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",

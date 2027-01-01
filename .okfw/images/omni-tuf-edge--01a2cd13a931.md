@@ -41,7 +41,7 @@ On 2026-12-31 the newest release was v2.11.9. A build of its commit had four fix
 
 ## Smoke tests and scan on 2026-12-31
 
-We built the pin `dc47335f` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
+We built the pin `611a9b31` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
 
 1. The build ran `go mod verify`, and the smoke tests of the builder stage passed.
 2. In the image, the user is `uid=1001(omnituf) gid=0(root)`, and `/usr/bin` has the 1 binary of the table.

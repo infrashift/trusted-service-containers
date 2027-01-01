@@ -51,6 +51,12 @@ cat > "$W/versions.json" <<EOF
                  "privateGoModules": ["github.com/infrashift/acp"]},
     "badmod":   {"track": "^v0\\\\.1\\\\.[0-9]+\$", "ref": "v0.1.0", "url": "https://github.com/infrashift/b", "commit": "$C", "private": true,
                  "privateGoModules": ["github.com/ory/x"]},
+    "dirs":     {"track": "^v0\\\\.1\\\\.[0-9]+\$", "ref": "v0.1.0", "url": "https://github.com/infrashift/forge", "commit": "$C", "private": true,
+                 "privateGoModules": ["github.com/infrashift/acp"], "goModuleDirs": ["tools/acp"]},
+    "updir":    {"track": "^v0\\\\.1\\\\.[0-9]+\$", "ref": "v0.1.0", "url": "https://github.com/infrashift/forge", "commit": "$C", "private": true,
+                 "privateGoModules": ["github.com/infrashift/acp"], "goModuleDirs": ["tools/../../acp"]},
+    "dirsonly": {"track": "^v0\\\\.1\\\\.[0-9]+\$", "ref": "v0.1.0", "url": "https://github.com/infrashift/forge", "commit": "$C", "private": true,
+                 "goModuleDirs": ["tools/acp"]},
     "keyed":    {"track": "^v0\\\\.1\\\\.[0-9]+\$", "ref": "v0.1.0", "private": true, "repos": {"r": {"url": "https://github.com/infrashift/r", "commit": "$C"}}}
   },
   "toolchains": {"go": {"image": "docker.io/library/golang", "amd64": {"digest": "$D"}}},
@@ -70,6 +76,9 @@ cat > "$W/versions.json" <<EOF
     "vendimg":  {"kind": "build", "source": "vendor"},
     "modspubimg": {"kind": "build", "source": "modspub"},
     "badmodimg":  {"kind": "build", "source": "badmod"},
+    "dirsimg":  {"kind": "build", "source": "dirs"},
+    "updirimg": {"kind": "build", "source": "updir"},
+    "dirsonlyimg": {"kind": "build", "source": "dirsonly"},
     "keyedimg": {"kind": "build", "source": "keyed", "repo": "r"},
     "natimg":   {"kind": "native", "source": "priv"}
   }
@@ -83,6 +92,9 @@ PS=./scripts/private-source.sh
 [[ "$($PS is-private mir)" == false ]]     || fail "a mirror classified private"
 [[ "$($PS is-private privimg)" == true ]]  || fail "a private source classified public"
 [[ "$($PS classify modsimg | jq -c '.modules')" == '["github.com/infrashift/acp"]' ]] || fail "privateGoModules not classified"
+[[ "$($PS classify dirsimg | jq -c '.dirs')" == '["tools/acp"]' ]] || fail "goModuleDirs not classified"
+expect_fail "a directory out of the source" "is not a directory of the source" $PS is-private updirimg
+expect_fail "directories, no modules" "no privateGoModules" $PS is-private dirsonlyimg
 expect_fail "string flag"            "not a boolean"                          $PS is-private strimg
 expect_fail "vendor url"             "not a repository under https://github.com/infrashift/" $PS is-private vendimg
 expect_fail "modules, public source" "not private: true"                      $PS is-private modspubimg

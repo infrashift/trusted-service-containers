@@ -36,7 +36,7 @@ The Ory services, NATS and Dapr publish only distroless, Alpine and Windows vari
 | Observability | [prometheus](/images/prometheus--01a183832e94.md), [loki](/images/loki--01a183832eba.md) | `sources.prometheus`, `sources.loki` |
 | Storage | [seaweedfs](/images/seaweedfs--01a183832ee2.md) | `sources.seaweedfs` |
 | infrashift, first-party | [keto-cue](/images/keto-cue--01a1dbce4e47.md), [chit](/images/chit--01a1dbd53dc3.md) | `sources.keto-cue`, `sources.chit` |
-| infrashift, first-party, private source (ADR-013) | [agentic-iam-controlplane](/images/agentic-iam-controlplane--01a1f9e962c2.md), [sshadowforge](/images/sshadowforge--01a2246860da.md), [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md) | `sources.agentic-iam-controlplane`, `sources.sshadowforge` |
+| infrashift, first-party, private source (ADR-013) | [agentic-iam-controlplane](/images/agentic-iam-controlplane--01a1f9e962c2.md), [sshadowforge](/images/sshadowforge--01a2246860da.md), [sshadowforge-git](/images/sshadowforge-git--01a2246860db.md), [omni-tuf-signer](/images/omni-tuf-signer--01a2cd13a8c3.md), [omni-tuf-registry](/images/omni-tuf-registry--01a2cd13a8db.md), [sshadowforge-runner](/images/sshadowforge-runner--01a2cd13a8ed.md), [sshadowforge-build-agent](/images/sshadowforge-build-agent--01a2cd13a902.md), [cuix-signer](/images/cuix-signer--01a2cd13a919.md), [omni-tuf-edge](/images/omni-tuf-edge--01a2cd13a931.md) | `sources.agentic-iam-controlplane`, `sources.sshadowforge`, `sources.omni-tuf-registry`, `sources.cuix` |
 
 "Lockstep" means that one source tag produces all the images of the group. A partial bump is a defect. The drift workflow must propose all images of the group together.
 

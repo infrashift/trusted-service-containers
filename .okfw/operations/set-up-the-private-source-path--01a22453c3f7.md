@@ -27,11 +27,11 @@ A private source changes only the fetch. The image goes to the public namespaces
 
 ## 1. Declare the source
 
-In `versions.json`, set `private: true` on the source. If `go.mod` requires a private module, add it to `privateGoModules`. The image must be kind `build` and must declare `firstParty`. Run `make -f Ops.mk validate`.
+In `versions.json`, set `private: true` on the source. If `go.mod` requires a private module, add it to `privateGoModules`. If the private module is in a `go.mod` of a different directory, add that directory to `goModuleDirs`. The image must be kind `build` and must declare `firstParty`. Run `make -f Ops.mk validate`.
 
 ## 2. Make the read-only token
 
-Done for `agentic-iam-controlplane` and `sshadowforge`: the secret was set on `Build-Actor` on 2026-11-29T00:00:14Z.
+Done for `agentic-iam-controlplane` and `sshadowforge`: the secret was set on `Build-Actor` on 2026-11-29T00:00:14Z. On 2026-12-31 two private sources came: `cuix` and `omni-tuf-registry`. Add the two repositories to the token before the first build of their images.
 
 1. Make a fine-grained personal access token. Resource owner: `infrashift`. Repository access: only the private sources and the repositories of the `privateGoModules`. Permission: Contents read-only. Expiry: 90 days or less.
 2. If the organization requires approval for fine-grained tokens, approve it.

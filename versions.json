@@ -131,14 +131,34 @@
     },
     "sshadowforge": {
       "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
-      "ref": "v0.0.0-20261227204749-feb9f3c2edfe",
+      "ref": "v0.0.0-20270101034624-37ab2b9ccc5c",
       "url": "https://github.com/infrashift/sshadowforge",
-      "commit": "feb9f3c2edfeea68782ac8cfcfb423b109133df7",
+      "commit": "37ab2b9ccc5c2857e0a496940761443659072a21",
       "private": true,
       "privateGoModules": [
-        "github.com/infrashift/agentic-iam-controlplane"
+        "github.com/infrashift/agentic-iam-controlplane",
+        "github.com/infrashift/cuix"
       ],
-      "note": "First-party (ADR-008) and private (ADR-013). The pin is sshadowforge feb9f3c2 (committed 2026-12-27T20:47:49Z), the merge of its PR #8 to main. Over the previous pin 4b5f09b8 it changes the Go source of the forge: the gateway and sfd-gitd accept PROXY v2 on a loopback TCP listener (SFD_DOOR_LISTEN and SFD_GITD_DOOR_LISTEN, for its openhashistack target), and a review thread can be resolved and reopened. Its Containerfile and scripts/build-images.sh did not change, so both images ship the same binaries. The two new commands, sfd-ronin-render and sfd-mesh-forward, are tools of the operator host, and no image of the forge has them. go.mod now asks for go 1.27.5 and golang.org/x/net v0.64.0. SSHadowForge publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix), and the track admits only that shape, as for chit; when it starts tagging releases, replace the track with one for its release line in its own reviewed PR. go.mod requires the private module github.com/infrashift/agentic-iam-controlplane v0.6.0 (go.sum pins its h1 hashes), so the private fetch step downloads the module cache with the credential and the build runs with GOPROXY=off. One source, two images: sshadowforge (ubi9-micro) and sshadowforge-git (ubi9-minimal with git and ssh), as its Containerfile and scripts/build-images.sh build them. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
+      "note": "First-party (ADR-008) and private (ADR-013). The pin is sshadowforge 37ab2b9c (committed 2027-01-01T03:46:24Z), PLAN v18 of the forge. Over the previous pin feb9f3c2 it adds the builds and releases for the openhashistack, the digests of a release whose two builders do not agree, a merge gate that needs an open pull request, a record of each job that ended with no result, a retry of a failed release (database migration 0009: start the builders before the runner), an event for each new signing key and each repository change (database migration 0010: start the projector and the dispatcher before the gateway), an event for the withdrawal of a release and one that ends a waiver (database migration 0011: start the projector before the gateway), a yank in omni-tuf-registry for each withdrawn release (database migration 0012: start the registry first, then the builders, the projector and the gateway, and the dispatcher last), a record of each permission that an operator changes and of each request for a build, and a third build of each release on the CI builder that compares the files (database migration 0013: start the builders, the projector and the gateway before the runner and the dispatcher), and tools/cuix, a Go module of its own that pins the private module github.com/infrashift/cuix at 23af0911 (goModuleDirs), so that the images with cuix keep one source. SSHadowForge publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit (committer time in UTC, then the 12-char commit prefix), and the track admits only that shape, as for chit; when it starts tagging releases, replace the track with one for its release line in its own reviewed PR. go.mod requires the private module github.com/infrashift/agentic-iam-controlplane v0.6.1 (go.sum pins its h1 hashes), so the private fetch step downloads the module cache with the credential and the build runs with GOPROXY=off. One source, four images: sshadowforge and sshadowforge-build-agent (ubi9-micro), sshadowforge-git and sshadowforge-runner (ubi9-minimal with git and ssh), as its Containerfile and scripts/build-images.sh build them. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together.",
+      "goModuleDirs": [
+        "tools/cuix"
+      ]
+    },
+    "omni-tuf-registry": {
+      "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
+      "ref": "v0.0.0-20270101015030-611a9b3198e8",
+      "url": "https://github.com/infrashift/omni-tuf-registry",
+      "commit": "611a9b3198e8fe32f6397c6ee0906e8f9730d08a",
+      "private": true,
+      "note": "First-party (ADR-008) and private (ADR-013). The pin is omni-tuf-registry 611a9b31 (committed 2027-01-01T01:50:30Z). Over dc47335f it adds the yank of a released version (upgrade the signer before the worker, and the worker before the ingestor) and a retry that repairs the mirror. All its Go modules are public, so it declares no privateGoModules. One source, three images: omni-tuf-registry (five programs), omni-tuf-signer, which is alone because only the signer can use the online TUF keys, and omni-tuf-edge, which is Caddy from the module pin in tools/caddy. It publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
+    },
+    "cuix": {
+      "track": "^v0\\.0\\.0-[0-9]{14}-[0-9a-f]{12}$",
+      "ref": "v0.0.0-20261231163829-23af09115b5b",
+      "url": "https://github.com/infrashift/cuix",
+      "commit": "23af09115b5bf215349470ab7a3b0ab81641d32f",
+      "private": true,
+      "note": "First-party (ADR-008) and private (ADR-013). The pin is cuix 23af0911 (committed 2026-12-31T16:38:29Z). All its Go modules are public. Only cuix-signer is built from this source; cuix and cuix-repo of the forge's images come from the module pin in tools/cuix of sshadowforge. It publishes no release tags yet, so `ref` is the Go pseudo-version of the pinned commit, and the track admits only that shape. drift-upstream.sh skips a private source; every bump is a reviewed manual edit of commit and ref together."
     }
   },
   "toolchains": {
@@ -1592,8 +1612,8 @@
         "user": 1001,
         "tzdata": true
       },
-      "updated": "2026-12-27",
-      "reason": "Initial pin: sshadowforge main cbaab9ae. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 8080 is HTTP_ADDR of every service (the gateway's HTTP and the /healthz that sfd-probe reads), 9464 is METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
+      "updated": "2026-12-31",
+      "reason": "Initial pin: sshadowforge main cbaab9ae. Re-pin 37ab2b9c (2026-12-31): builds and releases on the openhashistack. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 8080 is HTTP_ADDR of every service (the gateway's HTTP and the /healthz that sfd-probe reads), 9464 is METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
     },
     "sshadowforge-git": {
       "kind": "build",
@@ -1668,8 +1688,328 @@
         "user": 1001,
         "tzdata": true
       },
-      "updated": "2026-12-27",
-      "reason": "Initial pin: sshadowforge main cbaab9ae. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 23231 is SFD_GITD_ADDR, 8080 HTTP_ADDR (health), 9464 METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
+      "updated": "2026-12-31",
+      "reason": "Initial pin: sshadowforge main cbaab9ae. Re-pin 37ab2b9c (2026-12-31): builds and releases on the openhashistack. Private source (ADR-013): only the fetch needs the read-only credential; the image is published to the public namespaces like every other image. Port 23231 is SFD_GITD_ADDR, 8080 HTTP_ADDR (health), 9464 METRICS_ADDR, as in its compose.yaml. Onboarded in observe."
+    },
+    "sshadowforge-runner": {
+      "kind": "build",
+      "source": "sshadowforge",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.27",
+      "base": "ubi9-minimal",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "containerfile": "Containerfiles/sshadowforge-runner.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "./cmd/sfd-runner",
+        "binary": "sfd-runner",
+        "installPath": "/usr/bin/sfd-runner",
+        "extraBinaries": [
+          {
+            "binary": "sfd-probe",
+            "mainPackage": "./cmd/sfd-probe",
+            "installPath": "/usr/bin/sfd-probe"
+          },
+          {
+            "binary": "cuix",
+            "mainPackage": "github.com/infrashift/cuix/cmd/cuix",
+            "installPath": "/usr/bin/cuix"
+          },
+          {
+            "binary": "cuix-repo",
+            "mainPackage": "github.com/infrashift/cuix/cmd/cuix-repo",
+            "installPath": "/usr/bin/cuix-repo"
+          }
+        ],
+        "extraLdflags": "-s -w",
+        "ldflagsVars": {},
+        "noVersionSymbol": "SSHadowForge and cuix declare no version variable: every binary is built with -ldflags='-s -w' and no -X. The module versions and vcs.revision are in the Go build info, and the image labels carry the pinned commit.",
+        "runtimePackages": [
+          "git-core",
+          "openssh-clients"
+        ],
+        "note": "The build runner of SSHadowForge, as its Containerfile target `sshadowforge-runner` ships it. sfd-runner needs git and ssh to fetch commits, and cuix and cuix-repo to pack and publish the build channel. The last two are built in tools/cuix, the module of the forge that pins cuix. /var/lib/sfd-runner is the state directory; the compose mounts a volume there, and the Containerfile declares no VOLUME, as the forge's."
+      },
+      "firstParty": {
+        "noVendorBinary": true,
+        "reason": "SSHadowForge is infrashift's own event-sourced Git forge. infrashift is its only publisher and releases no container image of it, so no vendor binary exists to cross-check against."
+      },
+      "runtime": {
+        "ports": [
+          8080,
+          8443,
+          9464
+        ],
+        "volumes": [],
+        "entrypoint": [
+          "sfd-runner"
+        ],
+        "user": 1001,
+        "tzdata": true
+      },
+      "updated": "2026-12-31",
+      "reason": "Initial pin, for the openhashistack (forge ADR-0098). Port 8443 serves the build channel, 8080 HTTP_ADDR (health), 9464 METRICS_ADDR. Private source (ADR-013): the image is published to the public namespaces like every other image. Onboarded in observe."
+    },
+    "sshadowforge-build-agent": {
+      "kind": "build",
+      "source": "sshadowforge",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.27",
+      "base": "ubi9-micro",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "containerfile": "Containerfiles/sshadowforge-build-agent.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "./cmd/sfd-build-agent",
+        "binary": "sfd-build-agent",
+        "installPath": "/usr/bin/sfd-build-agent",
+        "extraBinaries": [
+          {
+            "binary": "sfd-probe",
+            "mainPackage": "./cmd/sfd-probe",
+            "installPath": "/usr/bin/sfd-probe"
+          },
+          {
+            "binary": "cuix",
+            "mainPackage": "github.com/infrashift/cuix/cmd/cuix",
+            "installPath": "/usr/bin/cuix"
+          }
+        ],
+        "extraLdflags": "-s -w",
+        "ldflagsVars": {},
+        "noVersionSymbol": "SSHadowForge and cuix declare no version variable: every binary is built with -ldflags='-s -w' and no -X. The module versions and vcs.revision are in the Go build info, and the image labels carry the pinned commit.",
+        "note": "The build agent of SSHadowForge, as its Containerfile target `sshadowforge-build-agent` ships it. cuixd, which starts the microVMs, is a program of the host and is not in this image. The job of the forge runs the image as UID 1501, the ID of the relay to cuixd; the default user is 1001, as every image here."
+      },
+      "firstParty": {
+        "noVendorBinary": true,
+        "reason": "SSHadowForge is infrashift's own event-sourced Git forge. infrashift is its only publisher and releases no container image of it, so no vendor binary exists to cross-check against."
+      },
+      "runtime": {
+        "ports": [
+          8080
+        ],
+        "volumes": [],
+        "entrypoint": [
+          "sfd-build-agent"
+        ],
+        "user": 1001,
+        "tzdata": true
+      },
+      "updated": "2026-12-31",
+      "reason": "Initial pin, for the openhashistack (forge ADR-0098). Port 8080 is HTTP_ADDR (health). Private source (ADR-013): the image is published to the public namespaces like every other image. Onboarded in observe."
+    },
+    "omni-tuf-registry": {
+      "kind": "build",
+      "source": "omni-tuf-registry",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.27",
+      "base": "ubi9-micro",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "containerfile": "Containerfiles/omni-tuf-registry.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "./cmd/omni-tuf-ingestor",
+        "binary": "omni-tuf-ingestor",
+        "installPath": "/usr/bin/omni-tuf-ingestor",
+        "extraBinaries": [
+          {
+            "binary": "omni-tuf-worker",
+            "mainPackage": "./cmd/omni-tuf-worker",
+            "installPath": "/usr/bin/omni-tuf-worker"
+          },
+          {
+            "binary": "omni-tuf-symbol-indexer",
+            "mainPackage": "./cmd/omni-tuf-symbol-indexer",
+            "installPath": "/usr/bin/omni-tuf-symbol-indexer"
+          },
+          {
+            "binary": "omni-tuf-read-proxy",
+            "mainPackage": "./cmd/omni-tuf-read-proxy",
+            "installPath": "/usr/bin/omni-tuf-read-proxy"
+          },
+          {
+            "binary": "omni-tuf-bootstrap",
+            "mainPackage": "./cmd/omni-tuf-bootstrap",
+            "installPath": "/usr/bin/omni-tuf-bootstrap"
+          }
+        ],
+        "extraLdflags": "-s -w",
+        "ldflagsVars": {},
+        "noVersionSymbol": "The Omni TUF Registry declares no version variable: scripts/alpha-images.sh builds every binary with -ldflags='-s -w' and no -X. vcs.revision is in the Go build info, and the image labels carry the pinned commit.",
+        "note": "One image for the five programs that hold no signing key. ENTRYPOINT is the ingestor, as the policy requires one, so each job sets `entrypoint:`. omni-tuf-bootstrap makes the NATS streams and exits."
+      },
+      "firstParty": {
+        "noVendorBinary": true,
+        "reason": "The Omni TUF Registry is infrashift's own package registry. infrashift is its only publisher and releases no container image of it, so no vendor binary exists to cross-check against."
+      },
+      "runtime": {
+        "ports": [
+          8333,
+          18090,
+          18091,
+          18092
+        ],
+        "volumes": [],
+        "entrypoint": [
+          "omni-tuf-ingestor"
+        ],
+        "user": 1001,
+        "tzdata": true
+      },
+      "updated": "2026-12-31",
+      "reason": "Initial pin, for the openhashistack (forge ADR-0098). Port 18090 is the push API, 18091 the symbol push API, 18092 the status of the worker, 8333 the read proxy. All listen on loopback by default. Private source (ADR-013): the image is published to the public namespaces like every other image. Onboarded in observe."
+    },
+    "omni-tuf-signer": {
+      "kind": "build",
+      "source": "omni-tuf-registry",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.27",
+      "base": "ubi9-micro",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "containerfile": "Containerfiles/omni-tuf-signer.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "./cmd/omni-tuf-signer",
+        "binary": "omni-tuf-signer",
+        "installPath": "/usr/bin/omni-tuf-signer",
+        "extraLdflags": "-s -w",
+        "ldflagsVars": {},
+        "noVersionSymbol": "The Omni TUF Registry declares no version variable: scripts/alpha-images.sh builds every binary with -ldflags='-s -w' and no -X. vcs.revision is in the Go build info, and the image labels carry the pinned commit.",
+        "note": "The signer alone: it is the only service that can use the online TUF keys, which stay in OpenBao Transit."
+      },
+      "firstParty": {
+        "noVendorBinary": true,
+        "reason": "The Omni TUF Registry is infrashift's own package registry. infrashift is its only publisher and releases no container image of it, so no vendor binary exists to cross-check against."
+      },
+      "runtime": {
+        "ports": [
+          18093,
+          18094
+        ],
+        "volumes": [],
+        "entrypoint": [
+          "omni-tuf-signer"
+        ],
+        "user": 1001,
+        "tzdata": true
+      },
+      "updated": "2026-12-31",
+      "reason": "Initial pin, for the openhashistack (forge ADR-0098). Private source (ADR-013): the image is published to the public namespaces like every other image. Onboarded in observe."
+    },
+    "cuix-signer": {
+      "kind": "build",
+      "source": "cuix",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.27",
+      "base": "ubi9-micro",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "containerfile": "Containerfiles/cuix-signer.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "./cmd/cuix-signer",
+        "binary": "cuix-signer",
+        "installPath": "/usr/bin/cuix-signer",
+        "extraLdflags": "-s -w",
+        "ldflagsVars": {},
+        "noVersionSymbol": "cuix declares no version variable. vcs.revision is in the Go build info, and the image labels carry the pinned commit.",
+        "note": "The TUF signer of cuix as a service (`cuix-signer serve -service FILE`). The online keys stay in OpenBao Transit. The PKCS#11 helper of cuix-signer is not in this image."
+      },
+      "firstParty": {
+        "noVendorBinary": true,
+        "reason": "cuix is infrashift's own build system. infrashift is its only publisher and releases no container image of its signer, so no vendor binary exists to cross-check against."
+      },
+      "runtime": {
+        "ports": [
+          8080,
+          8443
+        ],
+        "volumes": [],
+        "entrypoint": [
+          "cuix-signer"
+        ],
+        "user": 1001,
+        "tzdata": true
+      },
+      "updated": "2026-12-31",
+      "reason": "Initial pin, for the openhashistack (forge ADR-0098). Private source (ADR-013): the image is published to the public namespaces like every other image. Onboarded in observe."
+    },
+    "omni-tuf-edge": {
+      "kind": "build",
+      "source": "omni-tuf-registry",
+      "upstreamTrust": "internal",
+      "toolchain": "go1.27",
+      "base": "ubi9-micro",
+      "caSource": "ubi9-minimal",
+      "enforcement": "observe",
+      "arches": [
+        "amd64",
+        "arm64"
+      ],
+      "containerfile": "Containerfiles/omni-tuf-edge.Containerfile",
+      "build": {
+        "cgo": false,
+        "trimpath": true,
+        "goToolchain": "local",
+        "mainPackage": "github.com/caddyserver/caddy/v2/cmd/caddy",
+        "binary": "caddy",
+        "installPath": "/usr/bin/caddy",
+        "extraLdflags": "-s -w",
+        "ldflagsVars": {},
+        "noVersionSymbol": "The version of Caddy is in tools/caddy/go.mod and in the Go build info of the binary (`go version -m`). A stamp would be a second copy of it. `caddy version` prints `unknown`.",
+        "note": "The standard Caddy with no plugin and no routes, for the read edge of the registry. It is built in tools/caddy of the registry, the Go module that pins Caddy v2.11.9 with later versions of golang.org/x/net, klauspost/compress and OpenTelemetry than the release requires: a build of the tag itself has four fixable Highs (2026-12-31). The job mounts the configuration."
+      },
+      "firstParty": {
+        "noVendorBinary": true,
+        "reason": "This is infrashift's own build of Caddy from the module pin of the Omni TUF Registry, with later libraries than the Caddy project uses. No vendor publishes this combination, so no vendor binary exists to cross-check against."
+      },
+      "runtime": {
+        "ports": [
+          8080
+        ],
+        "volumes": [],
+        "entrypoint": [
+          "caddy"
+        ],
+        "user": 1001,
+        "tzdata": true
+      },
+      "updated": "2026-12-31",
+      "reason": "Initial pin, for the openhashistack (forge ADR-0098). The configuration of the job sets the port; 8080 is an example. Private source (ADR-013): the image is published to the public namespaces like every other image. Onboarded in observe."
     }
   }
 }

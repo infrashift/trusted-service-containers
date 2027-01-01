@@ -53,6 +53,12 @@ pinned source **commit** onto our own `ubi9-micro`.
 | `agentic-iam-controlplane` (first-party: `control-plane` + `acp-deploy`, `ssh-bastion`, `acpctl`; go1.27) | `github.com/infrashift/agentic-iam-controlplane` (private source, ADR-013; public images) | `v0.6.1` |
 | `sshadowforge` (first-party: `sfd-gateway` + projector, migrate, streams, init, probe, keytool, hooks; go1.27) | `github.com/infrashift/sshadowforge` (private source, ADR-013; public images) | pinned commit; no release tags yet |
 | `sshadowforge-git` (first-party: `sfd-gitd` + dispatcher, hooks, probe; `git-core`, `openssh-clients` on ubi9-minimal) | `github.com/infrashift/sshadowforge` (private) | same pin as `sshadowforge` |
+| `sshadowforge-runner` (first-party: `sfd-runner`, probe, `cuix`, `cuix-repo`; `git-core`, `openssh-clients` on ubi9-minimal) | `github.com/infrashift/sshadowforge` (private) | same pin as `sshadowforge` |
+| `sshadowforge-build-agent` (first-party: `sfd-build-agent`, probe, `cuix`) | `github.com/infrashift/sshadowforge` (private) | same pin as `sshadowforge` |
+| `omni-tuf-registry` (first-party: ingestor, worker, symbol indexer, read proxy, bootstrap; go1.27) | `github.com/infrashift/omni-tuf-registry` (private source, ADR-013; public images) | pinned commit; no release tags yet |
+| `omni-tuf-signer` (first-party: the signer alone) | `github.com/infrashift/omni-tuf-registry` (private) | same pin as `omni-tuf-registry` |
+| `cuix-signer` (first-party; go1.27) | `github.com/infrashift/cuix` (private source, ADR-013; public images) | pinned commit; no release tags yet |
+| `omni-tuf-edge` (first-party: `caddy` with no routes, from the module pin in `tools/caddy`) | `github.com/infrashift/omni-tuf-registry` (private) | same pin as `omni-tuf-registry` |
 
 Our own `github.com/infrashift/*` services build on the same track, but no
 vendor binary exists to cross-check them against. Their entries declare

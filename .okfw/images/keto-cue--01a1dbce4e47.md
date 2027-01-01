@@ -1,5 +1,5 @@
 ---
-id: "01a1dbce-4e47-71b7-8fc6-4595f486c88e"
+x-okfw-id: "01a1dbce-4e47-71b7-8fc6-4595f486c88e"
 title: "keto-cue"
 type: "image"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "keto-cue"
   - "build"
   - "first-party"
-created: "2026-11-14T14:44:53-06:00"
-timestamp: "2026-11-14T14:44:59-06:00"
+x-okfw-created: "2026-11-14T14:44:53-06:00"
+x-okfw-timestamp: "2026-11-14T14:44:59-06:00"
 description: "The infrashift fork of Ory Keto with CUE permission schemas, built first-party from a pinned infrashift commit onto ubi9-micro."
 status: "draft"
 generated:

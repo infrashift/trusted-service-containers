@@ -1,8 +1,8 @@
 ---
-id: "01a1dd21-edb8-753b-805c-4ff50371559e"
+x-okfw-id: "01a1dd21-edb8-753b-805c-4ff50371559e"
 title: "The UBI repositories do not yet carry the krb5-libs fix for 14 Highs in postgresql17"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "resolved"
@@ -11,8 +11,8 @@ tags:
   - "litellm"
   - "cve"
   - "waiver"
-created: "2026-11-14T20:55:50-06:00"
-timestamp: "2026-12-27T17:11:42-06:00"
+x-okfw-created: "2026-11-14T20:55:50-06:00"
+x-okfw-timestamp: "2026-12-27T17:11:42-06:00"
 description: "RHEL fixed 14 krb5-libs Highs in 1.21.1-10.el9_9.2; UBI now has that build, so the waivers of postgresql17, valkey and litellm are removed."
 x:
   waivers:

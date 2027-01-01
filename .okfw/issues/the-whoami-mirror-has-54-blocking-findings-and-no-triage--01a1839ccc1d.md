@@ -1,15 +1,15 @@
 ---
-id: "01a1839c-cc1d-7da6-96f4-08bf357b0b80"
+x-okfw-id: "01a1839c-cc1d-7da6-96f4-08bf357b0b80"
 title: "The whoami mirror has 54 blocking findings and no triage"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "whoami"
   - "cve"
-created: "2026-10-28T12:44:13-05:00"
-timestamp: "2026-10-28T12:48:18-05:00"
+x-okfw-created: "2026-10-28T12:44:13-05:00"
+x-okfw-timestamp: "2026-10-28T12:48:18-05:00"
 description: "On 2026-10-28 whoami had 54 blocking Go findings, no waiver and no triage record, so it stays in quarantine under observe."
 status: "draft"
 generated:

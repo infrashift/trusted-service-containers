@@ -1,13 +1,13 @@
 ---
-id: "01a18383-2e94-74bc-8d71-5daf1548d972"
+x-okfw-id: "01a18383-2e94-74bc-8d71-5daf1548d972"
 title: "prometheus"
 type: "image"
 tags:
   - "image"
   - "prometheus"
   - "build"
-created: "2026-10-28T12:16:14-05:00"
-timestamp: "2026-12-28T20:14:48-06:00"
+x-okfw-created: "2026-10-28T12:16:14-05:00"
+x-okfw-timestamp: "2026-12-28T20:14:48-06:00"
 description: "The Prometheus monitoring server with promtool and the prebuilt web UI of the vendor, built from source onto ubi9-micro."
 status: "draft"
 generated:

@@ -1,13 +1,13 @@
 ---
-id: "01a1dc27-b857-7993-be36-71a70044ca14"
+x-okfw-id: "01a1dc27-b857-7993-be36-71a70044ca14"
 title: "Six waivers renew the 2026-11-22 expiries; traefik needs none"
 type: "finding"
 tags:
   - "finding"
   - "waiver"
   - "cve"
-created: "2026-11-14T16:22:33-06:00"
-timestamp: "2026-11-14T16:22:33-06:00"
+x-okfw-created: "2026-11-14T16:22:33-06:00"
+x-okfw-timestamp: "2026-11-14T16:22:33-06:00"
 description: "On 2026-11-14, EXC-2026-0033 to 0038 renewed the waivers that expired on 2026-11-22, with only the CVEs that still match; EXC-2026-0003 for traefik was not renewed."
 x:
   waivers:

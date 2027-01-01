@@ -1,16 +1,16 @@
 ---
-id: "01a2b85d-e5e2-7407-bf76-db8c3e370d68"
+x-okfw-id: "01a2b85d-e5e2-7407-bf76-db8c3e370d68"
 title: "The etcd in dapr-scheduler serves a grpc-gateway v1 that has no fixed release"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "cve"
   - "waiver"
   - "dapr"
-created: "2026-12-27T10:38:11-06:00"
-timestamp: "2026-12-27T10:38:11-06:00"
+x-okfw-created: "2026-12-27T10:38:11-06:00"
+x-okfw-timestamp: "2026-12-27T10:38:11-06:00"
 description: "GHSA-6gx8-r37x-4vw8 (Critical) applies to code that dapr-scheduler runs, on an etcd client port that listens only on localhost in the known deployments."
 ---
 

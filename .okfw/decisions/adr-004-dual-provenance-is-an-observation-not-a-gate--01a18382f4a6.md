@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f4a6-7591-8637-38c0ef5a2dc8"
+x-okfw-id: "01a18382-f4a6-7591-8637-38c0ef5a2dc8"
 title: "ADR-004: Dual provenance is an observation, not a gate"
 type: "decision"
 tags:
   - "decision"
   - "dual-provenance"
   - "build"
-created: "2026-10-28T12:16:00-05:00"
-timestamp: "2026-10-28T12:50:11-05:00"
+x-okfw-created: "2026-10-28T12:16:00-05:00"
+x-okfw-timestamp: "2026-10-28T12:50:11-05:00"
 description: "ADR-004 records our binary hash next to the vendor hash, gates only that the comparison is done and well-formed, and never gates on the result."
 status: "draft"
 generated:

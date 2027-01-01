@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a526-7bdc-bf99-902458b3d609"
+x-okfw-id: "01a1837d-a526-7bdc-bf99-902458b3d609"
 title: "Images overview"
 type: "overview"
 tags:
   - "hub"
   - "images"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "One concept for each image in versions.json: what it is, its track, its trust class, and its open issues and waivers."
 status: "draft"
 generated:

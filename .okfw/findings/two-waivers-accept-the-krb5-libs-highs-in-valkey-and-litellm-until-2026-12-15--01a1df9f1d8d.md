@@ -1,5 +1,5 @@
 ---
-id: "01a1df9f-1d8d-7115-9ed5-7a92a3214cf1"
+x-okfw-id: "01a1df9f-1d8d-7115-9ed5-7a92a3214cf1"
 title: "Two waivers accept the krb5-libs Highs in valkey and litellm until 2026-12-15"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "cve"
   - "valkey"
   - "litellm"
-created: "2026-11-15T08:31:49-06:00"
-timestamp: "2026-11-15T08:31:49-06:00"
+x-okfw-created: "2026-11-15T08:31:49-06:00"
+x-okfw-timestamp: "2026-11-15T08:31:49-06:00"
 description: "EXC-2026-0042 and EXC-2026-0043 accept the 14 krb5-libs Highs of the ubi9-minimal base in valkey and litellm until 2026-12-15, by the owner's decision of 2026-11-15."
 x:
   waivers:

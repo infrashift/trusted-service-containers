@@ -1,13 +1,13 @@
 ---
-id: "01a18383-db61-7ec2-8a64-1d2998a287ac"
+x-okfw-id: "01a18383-db61-7ec2-8a64-1d2998a287ac"
 title: "Adopt OKF Wiki for project knowledge"
 type: "plan"
 tags:
   - "plan"
   - "okfw"
   - "done"
-created: "2026-10-28T12:16:59-05:00"
-timestamp: "2026-10-28T20:51:02-05:00"
+x-okfw-created: "2026-10-28T12:16:59-05:00"
+x-okfw-timestamp: "2026-10-28T20:51:02-05:00"
 description: "Move the project knowledge from the PRD, the .ai cards, the docs and GitHub issues into one OKF wiki in .okfw/, written in STE."
 status: "deprecated"
 generated:

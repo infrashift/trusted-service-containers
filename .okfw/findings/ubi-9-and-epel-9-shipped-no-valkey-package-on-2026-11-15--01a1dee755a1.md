@@ -1,5 +1,5 @@
 ---
-id: "01a1dee7-55a1-7530-8a33-1c98eeb889b1"
+x-okfw-id: "01a1dee7-55a1-7530-8a33-1c98eeb889b1"
 title: "UBI 9 and EPEL 9 shipped no Valkey package on 2026-11-15"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "valkey"
   - "package"
   - "p-tsc-4"
-created: "2026-11-15T05:11:05-06:00"
-timestamp: "2026-11-15T05:11:05-06:00"
+x-okfw-created: "2026-11-15T05:11:05-06:00"
+x-okfw-timestamp: "2026-11-15T05:11:05-06:00"
 description: "UBI9 AppStream, BaseOS and CodeReady Builder, UBI10 AppStream and EPEL9 had no valkey RPM; EPEL9 retired it when RHEL 9.7 added it."
 status: "draft"
 resource: "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/repodata/repomd.xml"

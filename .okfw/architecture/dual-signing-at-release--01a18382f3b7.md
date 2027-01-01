@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f3b7-7bd6-89ce-f755dd5d4f0e"
+x-okfw-id: "01a18382-f3b7-7bd6-89ce-f755dd5d4f0e"
 title: "Dual signing at release"
 type: "component"
 tags:
   - "architecture"
   - "promotion"
   - "signing"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The release actor signs twice: a keyed signature with no transparency log entry, then a keyless signature with one."
 status: "draft"
 generated:

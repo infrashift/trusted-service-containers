@@ -1,5 +1,5 @@
 ---
-id: "01a1dd22-47cf-7716-81c2-723ab6078e54"
+x-okfw-id: "01a1dd22-47cf-7716-81c2-723ab6078e54"
 title: "The first postgresql17 scan found no Critical and 14 krb5-libs Highs on 2026-11-14"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "cve"
   - "waiver"
   - "postgresql17"
-created: "2026-11-14T20:56:13-06:00"
-timestamp: "2026-11-14T20:56:13-06:00"
+x-okfw-created: "2026-11-14T20:56:13-06:00"
+x-okfw-timestamp: "2026-11-14T20:56:13-06:00"
 description: "The local amd64 build had 0 Critical and 14 fixable Highs, all in krb5-libs from the base; EXC-2026-0041 waives them until 2026-12-14."
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/.github/pdp/exceptions.yaml"

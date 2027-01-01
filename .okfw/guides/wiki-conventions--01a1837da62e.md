@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a62e-7e42-931d-8b0b08dca51d"
+x-okfw-id: "01a1837d-a62e-7e42-931d-8b0b08dca51d"
 title: "Wiki conventions"
 type: "guide"
 tags:
   - "guide"
   - "okfw"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "The structure rules for the wiki: disclosure levels, bundles, types, tags, pointers, trust and lifecycle."
 status: "draft"
 generated:

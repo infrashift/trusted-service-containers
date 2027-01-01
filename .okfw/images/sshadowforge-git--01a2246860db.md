@@ -1,5 +1,5 @@
 ---
-id: "01a22468-60db-7144-a2de-61517cd17e3e"
+x-okfw-id: "01a22468-60db-7144-a2de-61517cd17e3e"
 title: "sshadowforge-git"
 type: "image"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "build"
   - "first-party"
   - "private-source"
-created: "2026-11-28T17:10:00-06:00"
-timestamp: "2026-12-27T14:54:43-06:00"
+x-okfw-created: "2026-11-28T17:10:00-06:00"
+x-okfw-timestamp: "2026-12-27T14:54:43-06:00"
 description: "The git image of SSHadowForge: sfd-gitd, sfd-dispatcher, the two hooks and the probe with git-core and openssh-clients, built first-party from a private pinned commit onto ubi9-minimal."
 status: "draft"
 generated:

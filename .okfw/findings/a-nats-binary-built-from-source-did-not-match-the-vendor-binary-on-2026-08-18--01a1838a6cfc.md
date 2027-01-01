@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6cfc-703f-be5d-5d6789c40405"
+x-okfw-id: "01a1838a-6cfc-703f-be5d-5d6789c40405"
 title: "A nats binary built from source did not match the vendor binary on 2026-08-18"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "measurement"
   - "dual-provenance"
   - "nats"
-created: "2026-10-28T12:24:09-05:00"
-timestamp: "2026-10-28T12:48:14-05:00"
+x-okfw-created: "2026-10-28T12:24:09-05:00"
+x-okfw-timestamp: "2026-10-28T12:48:14-05:00"
 description: "We matched every input that go version -m shows for nats-server v2.14.5, and the binary hash still differed from the vendor binary."
 status: "draft"
 generated:

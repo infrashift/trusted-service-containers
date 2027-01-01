@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d7c5-7da7-b06e-bc0ef11ee80b"
+x-okfw-id: "01a18383-d7c5-7da7-b06e-bc0ef11ee80b"
 title: "Build matrix selection"
 type: "component"
 tags:
   - "supply-chain"
   - "build"
   - "matrix"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "How build.yml selects the legs to rebuild, and why a change to scripts/, the PDP, tools.lock or rootfs/ rebuilds every image."
 status: "draft"
 generated:

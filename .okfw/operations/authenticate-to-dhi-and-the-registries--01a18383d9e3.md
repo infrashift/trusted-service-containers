@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d9e3-7b1a-8e9f-e5de76edce52"
+x-okfw-id: "01a18383-d9e3-7b1a-8e9f-e5de76edce52"
 title: "Authenticate to DHI and the registries"
 type: "runbook"
 tags:
   - "runbook"
   - "registry"
   - "dhi"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "Which registries the workflows log in to, which credential each login uses, and why the base image and mssql need no login."
 status: "draft"
 generated:

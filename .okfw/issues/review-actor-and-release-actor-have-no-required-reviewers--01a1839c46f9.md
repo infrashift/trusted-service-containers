@@ -1,16 +1,16 @@
 ---
-id: "01a1839c-46f9-730a-b80f-48321efb6e6e"
+x-okfw-id: "01a1839c-46f9-730a-b80f-48321efb6e6e"
 title: "Review-Actor and Release-Actor have no required reviewers"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "signing"
   - "environments"
   - "security"
-created: "2026-10-28T12:43:39-05:00"
-timestamp: "2026-10-28T12:48:18-05:00"
+x-okfw-created: "2026-10-28T12:43:39-05:00"
+x-okfw-timestamp: "2026-10-28T12:48:18-05:00"
 description: "The Review-Actor and Release-Actor environments have no required reviewers, so a Review signature does not prove a human approval."
 status: "draft"
 generated:

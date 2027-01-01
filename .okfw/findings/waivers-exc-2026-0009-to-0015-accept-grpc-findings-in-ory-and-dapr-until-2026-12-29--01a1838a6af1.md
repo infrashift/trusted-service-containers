@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6af1-7ca2-ac40-ce692f4c4c3d"
+x-okfw-id: "01a1838a-6af1-7ca2-ac40-ce692f4c4c3d"
 title: "Waivers EXC-2026-0009 to 0015 accept grpc findings in Ory and dapr until 2026-12-29"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "cve"
   - "ory"
   - "dapr"
-created: "2026-10-28T12:24:09-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:09-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "Seven waivers accept two High grpc advisories in the Ory and dapr images; dapr v1.18.9 cleared the dapr part on 2026-10-28."
 x:
   github:

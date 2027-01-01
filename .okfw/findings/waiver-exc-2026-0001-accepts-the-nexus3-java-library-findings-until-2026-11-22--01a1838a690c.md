@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-690c-7524-b09c-cf6e64613ca7"
+x-okfw-id: "01a1838a-690c-7524-b09c-cf6e64613ca7"
 title: "Waiver EXC-2026-0001 accepts the nexus3 Java library findings until 2026-11-22"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "waiver"
   - "cve"
   - "nexus3"
-created: "2026-10-28T12:24:08-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:08-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "EXC-2026-0001 waives 32 advisories in the Sonatype jar files of the nexus3 mirror, because only a Sonatype release can clear them."
 x:
   github:

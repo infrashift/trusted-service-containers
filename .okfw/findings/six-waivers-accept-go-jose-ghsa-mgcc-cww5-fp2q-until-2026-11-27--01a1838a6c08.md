@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6c08-7185-a6c3-2b1860afec1d"
+x-okfw-id: "01a1838a-6c08-7185-a6c3-2b1860afec1d"
 title: "Six waivers accept go-jose GHSA-mgcc-cww5-fp2q until 2026-11-27"
 type: "finding"
 tags:
@@ -9,8 +9,8 @@ tags:
   - "dapr"
   - "ory"
   - "seaweedfs"
-created: "2026-10-28T12:24:09-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:09-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "Six 30-day waivers accept the go-jose JWK parsing advisory on the dapr images, kratos, oathkeeper and seaweedfs until upstream ships v4.1.6."
 x:
   github:

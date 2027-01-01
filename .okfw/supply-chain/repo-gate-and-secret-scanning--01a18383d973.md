@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d973-7dee-87cb-80e4c6083441"
+x-okfw-id: "01a18383-d973-7dee-87cb-80e4c6083441"
 title: "Repo gate and secret scanning"
 type: "component"
 tags:
   - "supply-chain"
   - "repo-gate"
   - "gitleaks"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "How the repo gate evaluates the repository half of the PDP from measured facts, and the three guards that keep the gitleaks config real."
 status: "draft"
 generated:

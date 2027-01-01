@@ -1,15 +1,15 @@
 ---
-id: "01a1dfc5-71ae-7418-b27c-019501a296e9"
+x-okfw-id: "01a1dfc5-71ae-7418-b27c-019501a296e9"
 title: "The review summary finds no verdict when the PR has one review leg"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "review"
   - "workflow"
   - "resolved"
-created: "2026-11-15T09:13:41-06:00"
-timestamp: "2026-11-15T09:13:41-06:00"
+x-okfw-created: "2026-11-15T09:13:41-06:00"
+x-okfw-timestamp: "2026-11-15T09:13:41-06:00"
 description: "download-artifact puts a single review artifact directly in verdicts/, so the verdicts/*/ glob of review.yml found no verdict and failed a signed PASS."
 status: "deprecated"
 generated:

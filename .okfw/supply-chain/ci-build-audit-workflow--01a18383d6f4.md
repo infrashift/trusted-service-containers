@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d6f4-708b-b1b7-d5d5f5770e74"
+x-okfw-id: "01a18383-d6f4-708b-b1b7-d5d5f5770e74"
 title: "CI Build & Audit workflow"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "build"
-created: "2026-10-28T12:16:57-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:57-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The build.yml workflow mirrors or builds each selected leg as Build-Actor, scans and signs it, and reports one aggregate build/gate check."
 status: "draft"
 generated:

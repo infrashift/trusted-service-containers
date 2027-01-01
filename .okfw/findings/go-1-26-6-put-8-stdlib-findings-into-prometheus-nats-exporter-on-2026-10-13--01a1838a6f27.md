@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6f27-748a-b847-0d5a391bf5bc"
+x-okfw-id: "01a1838a-6f27-748a-b847-0d5a391bf5bc"
 title: "Go 1.26.6 put 8 stdlib findings into prometheus-nats-exporter on 2026-10-13"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "cve"
   - "toolchain"
   - "prometheus-nats-exporter"
-created: "2026-10-28T12:24:10-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:10-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "The review of PR #29 found 8 Go stdlib findings, one Critical, on both prometheus-nats-exporter legs; the go1.26 toolchain pin caused them."
 x:
   github:

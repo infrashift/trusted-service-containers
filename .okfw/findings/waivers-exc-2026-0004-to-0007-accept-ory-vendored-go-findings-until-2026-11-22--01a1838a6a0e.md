@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6a0e-7a4d-b0fc-6df5e38755d3"
+x-okfw-id: "01a1838a-6a0e-7a4d-b0fc-6df5e38755d3"
 title: "Waivers EXC-2026-0004 to 0007 accept Ory vendored Go findings until 2026-11-22"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "waiver"
   - "cve"
   - "ory"
-created: "2026-10-28T12:24:08-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:08-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "Four waivers accept the vendored Go module advisories in hydra, kratos, keto and oathkeeper at v26.2.0, the newest Ory release."
 x:
   github:

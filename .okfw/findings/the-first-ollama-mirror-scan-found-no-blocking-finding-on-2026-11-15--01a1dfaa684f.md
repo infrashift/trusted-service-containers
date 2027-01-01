@@ -1,5 +1,5 @@
 ---
-id: "01a1dfaa-684f-7338-b47f-837790f66da8"
+x-okfw-id: "01a1dfaa-684f-7338-b47f-837790f66da8"
 title: "The first ollama mirror scan found no blocking finding on 2026-11-15"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "ollama"
   - "cve"
   - "mirror"
-created: "2026-11-15T08:44:09-06:00"
-timestamp: "2026-11-15T08:44:09-06:00"
+x-okfw-created: "2026-11-15T08:44:09-06:00"
+x-okfw-timestamp: "2026-11-15T08:44:09-06:00"
 description: "dhi.io/ollama 0.40.13-debian13-cuda on amd64 and arm64: signature verified with the DHI key, both required attestations on each platform, 0 Critical, 0 fixable High, 18 unfixable Debian Highs per platform."
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/scripts/mirror-leg.sh"

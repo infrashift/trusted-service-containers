@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6fc5-781f-8004-90a8f920a0a9"
+x-okfw-id: "01a1838a-6fc5-781f-8004-90a8f920a0a9"
 title: "On 2026-10-28 every build leg was trusted and every mirror leg was quarantined"
 type: "finding"
 tags:
@@ -11,8 +11,8 @@ tags:
   - "postgres"
   - "traefik"
   - "whoami"
-created: "2026-10-28T12:24:10-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:10-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "The review of PR #39 gives the verdict, blocking and waived counts of every leg on 2026-10-28, after the October bumps and waivers."
 x:
   github:

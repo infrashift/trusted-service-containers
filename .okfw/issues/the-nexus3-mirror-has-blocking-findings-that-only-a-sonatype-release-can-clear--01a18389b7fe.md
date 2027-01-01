@@ -1,16 +1,16 @@
 ---
-id: "01a18389-b7fe-76c5-bf1e-45cdb295fa97"
+x-okfw-id: "01a18389-b7fe-76c5-bf1e-45cdb295fa97"
 title: "The nexus3 mirror has blocking findings that only a Sonatype release can clear"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "nexus3"
   - "cve"
   - "waiver"
-created: "2026-10-28T12:23:23-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:23-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "nexus3 is a mirror, so only a new Sonatype image clears its Java library findings; waiver EXC-2026-0033 expires on 2027-02-12."
 x:
   github: 5

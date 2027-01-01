@@ -1,8 +1,8 @@
 ---
-id: "01a1dce6-a75b-717b-ba03-5f47df12279e"
+x-okfw-id: "01a1dce6-a75b-717b-ba03-5f47df12279e"
 title: "daprd and prometheus carry brotli and compress findings until upstream releases a fix"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "resolved"
@@ -10,8 +10,8 @@ tags:
   - "waiver"
   - "dapr"
   - "prometheus"
-created: "2026-11-14T19:51:06-06:00"
-timestamp: "2026-12-28T20:14:48-06:00"
+x-okfw-created: "2026-11-14T19:51:06-06:00"
+x-okfw-timestamp: "2026-12-28T20:14:48-06:00"
 description: "dapr v1.18.12 and prometheus v3.17.0 have the fixed brotli and compress modules, so the waivers of daprd and prometheus are removed."
 status: "deprecated"
 ---

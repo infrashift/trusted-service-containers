@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f469-790d-886f-e7b0298c7ac0"
+x-okfw-id: "01a18382-f469-790d-886f-e7b0298c7ac0"
 title: "ADR-002: No latest tag"
 type: "decision"
 tags:
   - "decision"
   - "tags"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "ADR-002 publishes no latest tag for any image, because it has no clear meaning and invites a -dev image into production."
 status: "draft"
 generated:

@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d780-7f33-a8da-f28d99e2fe14"
+x-okfw-id: "01a18383-d780-7f33-a8da-f28d99e2fe14"
 title: "Base Image Drift workflow"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "drift"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The drift-base.yml workflow compares the base pins with the sibling repo each day, pushes a proposal branch and updates one tracking issue."
 status: "draft"
 generated:

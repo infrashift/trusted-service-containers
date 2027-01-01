@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d737-7db2-8c05-56df7b256e28"
+x-okfw-id: "01a18383-d737-7db2-8c05-56df7b256e28"
 title: "Release Images workflow"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "release"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The release.yml workflow runs on a push to main, finds the reviewed build, and promotes each leg byte-identical to trusted/ or quarantine/."
 status: "draft"
 generated:

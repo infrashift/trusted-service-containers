@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d906-7191-af56-b1b37087ad09"
+x-okfw-id: "01a18383-d906-7191-af56-b1b37087ad09"
 title: "Workflow lint checks"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "lint"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The eleven checks in scripts/lint-workflows.sh and the defect that each check prevents."
 status: "draft"
 generated:

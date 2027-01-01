@@ -1,15 +1,15 @@
 ---
-id: "01a18395-b64c-7abf-9b74-780030f2110d"
+x-okfw-id: "01a18395-b64c-7abf-9b74-780030f2110d"
 title: "Ops.mk skips the shell lint without shellcheck and has a wrong help line"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "lint"
   - "ops-mk"
-created: "2026-10-28T12:36:29-05:00"
-timestamp: "2026-10-28T12:36:43-05:00"
+x-okfw-created: "2026-10-28T12:36:29-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:43-05:00"
 description: "lint-shell passes when shellcheck is missing, the policy-test help line is wrong, and verify-mirror-pins sends track through @tsv."
 status: "draft"
 generated:

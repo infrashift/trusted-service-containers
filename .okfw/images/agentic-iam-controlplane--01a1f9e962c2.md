@@ -1,5 +1,5 @@
 ---
-id: "01a1f9e9-62c2-7c18-9081-ed66b8412ffa"
+x-okfw-id: "01a1f9e9-62c2-7c18-9081-ed66b8412ffa"
 title: "agentic-iam-controlplane"
 type: "image"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "agentic-iam-controlplane"
   - "build"
   - "first-party"
-created: "2026-11-20T11:03:04-06:00"
-timestamp: "2026-12-29T11:46:30-06:00"
+x-okfw-created: "2026-11-20T11:03:04-06:00"
+x-okfw-timestamp: "2026-12-29T11:46:30-06:00"
 description: "The infrashift control plane for agent identity and access: control-plane, acp-deploy, ssh-bastion and acpctl, built first-party from a pinned infrashift commit onto ubi9-micro with the go1.27 toolchain."
 status: "draft"
 generated:

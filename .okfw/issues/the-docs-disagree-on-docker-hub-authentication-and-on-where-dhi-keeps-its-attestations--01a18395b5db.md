@@ -1,8 +1,8 @@
 ---
-id: "01a18395-b5db-78d6-a8c5-478c0cb9c8ee"
+x-okfw-id: "01a18395-b5db-78d6-a8c5-478c0cb9c8ee"
 title: "The docs disagree on Docker Hub authentication and on where DHI keeps its attestations"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -11,8 +11,8 @@ tags:
   - "credentials"
   - "postgres"
   - "traefik"
-created: "2026-10-28T12:36:29-05:00"
-timestamp: "2026-10-28T12:36:43-05:00"
+x-okfw-created: "2026-10-28T12:36:29-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:43-05:00"
 description: "The code logs in with DOCKERHUB_OAT, but some text still says OIDC, and two files disagree on where the DHI attestations are."
 status: "draft"
 generated:

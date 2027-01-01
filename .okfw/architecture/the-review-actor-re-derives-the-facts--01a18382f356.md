@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f356-70df-a1b4-f5a363fc6247"
+x-okfw-id: "01a18382-f356-70df-a1b4-f5a363fc6247"
 title: "The review actor re-derives the facts"
 type: "component"
 tags:
   - "architecture"
   - "actors"
   - "review"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The review actor resolves digests live from GHCR and reads the trust class from versions.json, never from the build evidence."
 status: "draft"
 generated:

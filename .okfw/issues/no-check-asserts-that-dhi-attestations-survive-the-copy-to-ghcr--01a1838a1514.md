@@ -1,8 +1,8 @@
 ---
-id: "01a1838a-1514-7a1f-90c6-c6f5a8128e7a"
+x-okfw-id: "01a1838a-1514-7a1f-90c6-c6f5a8128e7a"
 title: "No check asserts that DHI attestations survive the copy to GHCR"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -10,8 +10,8 @@ tags:
   - "dhi"
   - "mirror"
   - "signing"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "The mirror asserts the Notary referrer after the copy but not the DHI referrers; the cosign v2 pin is already decided."
 status: "draft"
 generated:

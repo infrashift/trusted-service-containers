@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a55d-7180-9043-d2ff1112e2c6"
+x-okfw-id: "01a1837d-a55d-7180-9043-d2ff1112e2c6"
 title: "Supply chain overview"
 type: "overview"
 tags:
   - "hub"
   - "supply-chain"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "The seven workflows, the PDP, waivers, the signing environments and the lint rules that make, check, sign and promote the images."
 status: "draft"
 generated:

@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d94f-7b2f-89ec-7d77f16a9411"
+x-okfw-id: "01a18383-d94f-7b2f-89ec-7d77f16a9411"
 title: "Two jq traps"
 type: "component"
 tags:
   - "supply-chain"
   - "jq"
   - "shell"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "Two shell traps that give a wrong result with no error: @tsv doubles the backslashes in a regex, and a tab IFS joins empty fields."
 status: "draft"
 generated:

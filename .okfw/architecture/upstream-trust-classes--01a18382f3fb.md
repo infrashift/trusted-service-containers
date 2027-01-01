@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f3fb-70ec-92c8-374d34672b4d"
+x-okfw-id: "01a18382-f3fb-70ec-92c8-374d34672b4d"
 title: "Upstream trust classes"
 type: "component"
 tags:
   - "architecture"
   - "upstream-trust"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The four trust classes, the key that each class verifies the upstream signature against, and the three signature states that the policy accepts."
 status: "draft"
 generated:

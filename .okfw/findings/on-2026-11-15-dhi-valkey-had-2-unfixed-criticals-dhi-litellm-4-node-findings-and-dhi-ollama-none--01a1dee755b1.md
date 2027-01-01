@@ -1,5 +1,5 @@
 ---
-id: "01a1dee7-55b1-725b-b7ba-ab075f88c50f"
+x-okfw-id: "01a1dee7-55b1-725b-b7ba-ab075f88c50f"
 title: "On 2026-11-15 DHI Valkey had 2 unfixed Criticals, DHI LiteLLM 4 Node findings and DHI Ollama none"
 type: "finding"
 tags:
@@ -11,8 +11,8 @@ tags:
   - "litellm"
   - "ollama"
   - "p-tsc-4"
-created: "2026-11-15T05:11:05-06:00"
-timestamp: "2026-11-15T05:11:05-06:00"
+x-okfw-created: "2026-11-15T05:11:05-06:00"
+x-okfw-timestamp: "2026-11-15T05:11:05-06:00"
 description: "Signature checks and amd64 grype scans of the DHI and vendor images for Valkey, LiteLLM and Ollama, the candidates for the mirror track."
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/scripts/mirror-leg.sh"

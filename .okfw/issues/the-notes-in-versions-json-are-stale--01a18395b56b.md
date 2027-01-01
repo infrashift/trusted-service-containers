@@ -1,8 +1,8 @@
 ---
-id: "01a18395-b56b-797c-9fd7-7110dad4c67d"
+x-okfw-id: "01a18395-b56b-797c-9fd7-7110dad4c67d"
 title: "The notes in versions.json are stale"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -11,8 +11,8 @@ tags:
   - "loki"
   - "prometheus"
   - "seaweedfs"
-created: "2026-10-28T12:36:29-05:00"
-timestamp: "2026-10-28T12:36:43-05:00"
+x-okfw-created: "2026-10-28T12:36:29-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:43-05:00"
 description: "The versions.json _comment describes placeholder digests that no longer exist, and the loki, prometheus and seaweedfs notes name older versions."
 status: "draft"
 generated:

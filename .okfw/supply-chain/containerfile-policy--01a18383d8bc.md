@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d8bc-77ee-a697-6e6de63a81a4"
+x-okfw-id: "01a18383-d8bc-77ee-a697-6e6de63a81a4"
 title: "Containerfile policy"
 type: "component"
 tags:
   - "supply-chain"
   - "containerfile"
   - "build-track"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The rules for build-track Containerfiles that the lint enforces: three stages, ARGs after the runtime FROM, five labels, non-root, no digests."
 status: "draft"
 generated:

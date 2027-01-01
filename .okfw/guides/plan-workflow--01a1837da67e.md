@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a67e-72ac-876c-3a3da4fc69f4"
+x-okfw-id: "01a1837d-a67e-72ac-876c-3a3da4fc69f4"
 title: "Plan workflow"
 type: "guide"
 tags:
   - "guide"
   - "plan-workflow"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "How to record a multi-step plan in the wiki, link it to its issues, and move it through its state tags."
 status: "draft"
 generated:

@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f304-79e5-97e7-b913567872b6"
+x-okfw-id: "01a18382-f304-79e5-97e7-b913567872b6"
 title: "Pins and tracks in versions.json"
 type: "component"
 tags:
   - "architecture"
   - "pins"
   - "versions-json"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The rules for pins and tracks in versions.json: full digests only, 40-hex source commits, anchored track regexes that change only in their own PR."
 status: "draft"
 generated:

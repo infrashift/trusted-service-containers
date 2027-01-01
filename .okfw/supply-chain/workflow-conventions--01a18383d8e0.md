@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d8e0-7a50-baf1-5da52bbb90ef"
+x-okfw-id: "01a18383-d8e0-7a50-baf1-5da52bbb90ef"
 title: "Workflow conventions"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "conventions"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-12-27T11:51:58-06:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-12-27T11:51:58-06:00"
 description: "The rules for every workflow: actions pinned by SHA, tools from tools.lock, empty top-level permissions, untrusted values through env, and the required checks."
 status: "draft"
 generated:

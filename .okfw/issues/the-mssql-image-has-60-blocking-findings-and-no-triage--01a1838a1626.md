@@ -1,16 +1,16 @@
 ---
-id: "01a1838a-1626-7930-8221-3f96b536f7fe"
+x-okfw-id: "01a1838a-1626-7930-8221-3f96b536f7fe"
 title: "The mssql image has 60 blocking findings and no triage"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "prd"
   - "mssql"
   - "cve"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "On 2026-10-28 mssql had 60 blocking findings, no waiver and no triage record, so it stays in quarantine under observe."
 status: "draft"
 generated:

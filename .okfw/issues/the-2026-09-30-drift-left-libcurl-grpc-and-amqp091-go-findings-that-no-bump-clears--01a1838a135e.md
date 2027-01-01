@@ -1,8 +1,8 @@
 ---
-id: "01a1838a-135e-735e-acd7-f9192138eb03"
+x-okfw-id: "01a1838a-135e-735e-acd7-f9192138eb03"
 title: "The 2026-09-30 drift left libcurl, grpc and amqp091-go findings that no bump clears"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -11,8 +11,8 @@ tags:
   - "postgres"
   - "ory"
   - "dapr"
-created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:46-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "PR #21 waived libcurl, grpc and amqp091-go findings until 2026-12-29; dapr v1.18.9 later cleared the dapr part."
 x:
   github: 22

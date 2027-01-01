@@ -128,6 +128,7 @@ exceptions:
       - GHSA-r9w3-57w2-gch2
       - GHSA-vp52-pcj8-j9qc
       - GHSA-xgrm-4fwx-7qm8
+      - GHSA-jpjm-c3r5-q96r
       - GO-2026-5970
       - GO-2026-6629
     issued:  "2026-12-27T00:00:00Z"
@@ -201,6 +202,7 @@ exceptions:
       - GHSA-mh2q-q3fh-2475
       - GHSA-vp52-pcj8-j9qc
       - GHSA-xgrm-4fwx-7qm8
+      - GHSA-jpjm-c3r5-q96r
       - GO-2026-5970
       - GO-2026-6629
     issued:  "2026-12-27T00:00:00Z"
@@ -271,6 +273,7 @@ exceptions:
       - GHSA-mh2q-q3fh-2475
       - GHSA-vp52-pcj8-j9qc
       - GHSA-xgrm-4fwx-7qm8
+      - GHSA-jpjm-c3r5-q96r
       - GO-2026-5970
       - GO-2026-6629
     issued:  "2026-12-27T00:00:00Z"
@@ -344,6 +347,7 @@ exceptions:
       - GHSA-mgcc-cww5-fp2q
       - GHSA-mh2q-q3fh-2475
       - GHSA-vp52-pcj8-j9qc
+      - GHSA-jpjm-c3r5-q96r
       - GO-2026-5970
     issued:  "2026-12-27T00:00:00Z"
     expires: "2027-02-25T00:00:00Z"

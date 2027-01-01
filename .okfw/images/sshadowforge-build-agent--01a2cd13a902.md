@@ -15,7 +15,7 @@ description: "The build agent of SSHadowForge with cuix, built first-party from 
 
 # sshadowforge-build-agent
 
-sshadowforge-build-agent takes a job, gives the build to cuixd of its host, and sends the result. A release builder also votes for the files and publishes them. The builder that publishes also yanks a withdrawn release in omni-tuf-registry. cuixd starts the microVMs. It is a program of the host, and this image does not have it.
+sshadowforge-build-agent takes a job, gives the build to cuixd of its host, and sends the result. A release builder also votes for the files and publishes them. The builder that publishes also yanks a withdrawn release in omni-tuf-registry. The CI builder can build each release a third time and compare its files with the records of the release builders. It has no vote. cuixd starts the microVMs. It is a program of the host, and this image does not have it.
 
 ## Track
 
@@ -36,11 +36,11 @@ Build track, enforcement `observe` (2026-12-31). See [Build track](/architecture
 
 ## Smoke tests and scan on 2026-12-31
 
-We built the pin `23c7b507` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
+We built the pin `37ab2b9c` for amd64 on the local machine, with the build arguments that `scripts/build-leg.sh` gives. The source came from a local clone. We did not push the image. This does not show that CI can fetch the source.
 
 1. The build ran `go mod verify` with `GOPROXY=off`, and the smoke tests of the builder stage passed.
 2. In the image, the user is `uid=1001(sfd) gid=0(root)`, and `/usr/bin` has the 3 binaries of the table.
-3. `go version -m` shows go1.27.5, `vcs.revision=23c7b507…` and `vcs.modified=false`, `github.com/infrashift/cuix` v0.0.0-20261231163829-23af09115b5b.
+3. `go version -m` shows go1.27.5, `vcs.revision=37ab2b9c…` and `vcs.modified=false`, `github.com/infrashift/cuix` v0.0.0-20261231163829-23af09115b5b.
 4. `grype --fail-on critical` and `grype --only-fixed --fail-on high` passed. The findings: 17 Medium, 15 Low. None of them are in a Go module. We used the grype database built on 2026-12-31.
 
 ## Related

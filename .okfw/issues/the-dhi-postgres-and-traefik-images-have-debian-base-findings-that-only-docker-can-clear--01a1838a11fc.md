@@ -1,8 +1,8 @@
 ---
-id: "01a1838a-11fc-7bfb-aa5d-a670c0733746"
+x-okfw-id: "01a1838a-11fc-7bfb-aa5d-a670c0733746"
 title: "The DHI postgres and traefik images have Debian base findings that only Docker can clear"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -10,8 +10,8 @@ tags:
   - "traefik"
   - "cve"
   - "waiver"
-created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-12-27T17:11:42-06:00"
+x-okfw-created: "2026-10-28T12:23:46-05:00"
+x-okfw-timestamp: "2026-12-27T17:11:42-06:00"
 description: "postgres and traefik are DHI mirrors with Critical Debian base findings that only a Docker rebuild clears; their waivers expire on 2026-11-22."
 x:
   github: 6

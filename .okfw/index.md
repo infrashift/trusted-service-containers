@@ -1,5 +1,7 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
+description: "Architecture, decisions, image pages, supply-chain rules, runbooks and open issues of the Infrashift service images. Use it before you change a pin, a waiver, a build or the release pipeline."
+title: "Trusted Service Containers"
 ---
 
 # /

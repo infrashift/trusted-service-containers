@@ -1,16 +1,16 @@
 ---
-id: "01a1838a-13e9-7398-b0a4-2da3933dd5e7"
+x-okfw-id: "01a1838a-13e9-7398-b0a4-2da3933dd5e7"
 title: "The go1.26 toolchain pin 1.26.6 put 8 stdlib findings into every Go build"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "resolved"
   - "toolchain"
   - "cve"
   - "prometheus-nats-exporter"
-created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:46-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "Go 1.26.6 carried 8 stdlib findings into every Go build; PR #31 moved the toolchain to 1.26.9 on 2026-10-13. GitHub still shows it open."
 x:
   github: 30

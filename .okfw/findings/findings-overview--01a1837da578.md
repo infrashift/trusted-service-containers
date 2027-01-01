@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a578-790f-872c-e7b6a748b3b9"
+x-okfw-id: "01a1837d-a578-790f-872c-e7b6a748b3b9"
 title: "Findings overview"
 type: "overview"
 tags:
   - "hub"
   - "findings"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-12-27T17:11:42-06:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-12-27T17:11:42-06:00"
 description: "Dated facts: waivers with an expiry date, CVE measurements, and the dual-provenance measurement."
 status: "draft"
 generated:

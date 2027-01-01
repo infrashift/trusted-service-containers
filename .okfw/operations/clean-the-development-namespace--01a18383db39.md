@@ -1,13 +1,13 @@
 ---
-id: "01a18383-db39-78aa-b65e-62e212203efb"
+x-okfw-id: "01a18383-db39-78aa-b65e-62e212203efb"
 title: "Clean the development namespace"
 type: "runbook"
 tags:
   - "runbook"
   - "ghcr"
   - "cleanup"
-created: "2026-10-28T12:16:59-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "Remove the development/ image versions of one PR with the cleanup workflow, or list and clean the namespace with Ops.mk."
 status: "draft"
 generated:

@@ -1,16 +1,16 @@
 ---
-id: "01a18395-b484-7a8a-a5be-1a985ff0c9c3"
+x-okfw-id: "01a18395-b484-7a8a-a5be-1a985ff0c9c3"
 title: "The drift workflow validates its proposal with asserted gitleaks values"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "drift"
   - "pdp"
   - "gitleaks"
-created: "2026-10-28T12:36:28-05:00"
-timestamp: "2026-10-28T12:36:42-05:00"
+x-okfw-created: "2026-10-28T12:36:28-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:42-05:00"
 description: "drift-upstream.yml gives the PDP a literal gitleaks result and config size, against the measured-facts rule of repo-gate.sh."
 status: "draft"
 generated:

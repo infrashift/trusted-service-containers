@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a541-7b06-b225-1971aca8d08a"
+x-okfw-id: "01a1837d-a541-7b06-b225-1971aca8d08a"
 title: "Decisions overview"
 type: "overview"
 tags:
   - "hub"
   - "decisions"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "The decisions that shape this project, one ADR concept each, and the defects of the reference repo that we guard against."
 status: "draft"
 generated:

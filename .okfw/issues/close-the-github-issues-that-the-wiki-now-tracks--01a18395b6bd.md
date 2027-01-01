@@ -1,15 +1,15 @@
 ---
-id: "01a18395-b6bd-7cba-8df2-6c5e5ef67689"
+x-okfw-id: "01a18395-b6bd-7cba-8df2-6c5e5ef67689"
 title: "Close the GitHub issues that the wiki now tracks"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "okfw"
   - "github"
   - "resolved"
-created: "2026-10-28T12:36:29-05:00"
-timestamp: "2026-10-28T20:51:02-05:00"
+x-okfw-created: "2026-10-28T12:36:29-05:00"
+x-okfw-timestamp: "2026-10-28T20:51:02-05:00"
 description: "After the merge, comment each open GitHub issue with its wiki issue URL and close it, and close the superseded PR #16."
 x:
   github:

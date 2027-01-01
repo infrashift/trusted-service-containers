@@ -1,8 +1,8 @@
 ---
-id: "01a1838a-1552-73ab-9aa2-3494ad4e0323"
+x-okfw-id: "01a1838a-1552-73ab-9aa2-3494ad4e0323"
 title: "The four DHI digests and attestationRepo were placeholders"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "resolved"
@@ -10,8 +10,8 @@ tags:
   - "dhi"
   - "postgres"
   - "traefik"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "versions.json shipped placeholder DHI digests and an attestationRepo field; PR #2 resolved the digests and removed the field on 2026-08-24."
 status: "deprecated"
 generated:

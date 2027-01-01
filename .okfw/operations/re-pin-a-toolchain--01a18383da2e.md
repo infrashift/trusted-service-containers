@@ -1,13 +1,13 @@
 ---
-id: "01a18383-da2e-74ab-b374-3a51d448e424"
+x-okfw-id: "01a18383-da2e-74ab-b374-3a51d448e424"
 title: "Re-pin a toolchain"
 type: "runbook"
 tags:
   - "runbook"
   - "toolchain"
   - "pin"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:42-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:42-05:00"
 description: "Move a Go toolchain pin to the current patch release, record goVersion, and rebuild every image that compiles with it."
 status: "draft"
 generated:

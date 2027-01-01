@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d999-761b-9ba8-ac34c8e7f856"
+x-okfw-id: "01a18383-d999-761b-9ba8-ac34c8e7f856"
 title: "Ops.mk validate targets"
 type: "component"
 tags:
   - "supply-chain"
   - "validate"
   - "ops-mk"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The checks that make -f Ops.mk validate runs, in order, including check-wiki for this wiki, and what each check catches."
 status: "draft"
 generated:

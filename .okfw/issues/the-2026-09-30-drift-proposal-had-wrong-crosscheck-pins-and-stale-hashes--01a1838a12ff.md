@@ -1,8 +1,8 @@
 ---
-id: "01a1838a-12ff-77d9-9717-89330623a7a0"
+x-okfw-id: "01a1838a-12ff-77d9-9717-89330623a7a0"
 title: "The 2026-09-30 drift proposal had wrong crosscheck pins and stale hashes"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "resolved"
@@ -11,8 +11,8 @@ tags:
   - "nats"
   - "postgres"
   - "traefik"
-created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:46-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "The 2026-09-30 drift found DHI rebuilds, dapr v1.18.4 and nats v2.14.7; PR #20, #21 and #23 fixed the proposal and merged it."
 x:
   github: 19

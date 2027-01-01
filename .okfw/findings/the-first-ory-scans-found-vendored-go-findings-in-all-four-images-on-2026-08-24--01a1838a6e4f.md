@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6e4f-77ef-adee-5181aff4aa8c"
+x-okfw-id: "01a1838a-6e4f-77ef-adee-5181aff4aa8c"
 title: "The first Ory scans found vendored Go findings in all four images on 2026-08-24"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "measurement"
   - "cve"
   - "ory"
-created: "2026-10-28T12:24:09-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:09-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "The first scans of hydra, kratos, keto and oathkeeper at v26.2.0 found blocking findings in seven vendored Go modules, one Critical."
 x:
   github:

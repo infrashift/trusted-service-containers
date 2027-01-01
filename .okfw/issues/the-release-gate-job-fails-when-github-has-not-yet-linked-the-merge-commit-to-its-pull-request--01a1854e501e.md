@@ -1,15 +1,15 @@
 ---
-id: "01a1854e-501e-7811-b0e8-7109c9daa1f3"
+x-okfw-id: "01a1854e-501e-7811-b0e8-7109c9daa1f3"
 title: "The release Gate job fails when GitHub has not yet linked the merge commit to its pull request"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "release"
   - "workflow"
   - "resolved"
-created: "2026-10-28T20:37:44-05:00"
-timestamp: "2026-10-28T20:56:14-05:00"
+x-okfw-created: "2026-10-28T20:37:44-05:00"
+x-okfw-timestamp: "2026-10-28T20:56:14-05:00"
 description: "The Gate job of release.yml looks up the merged pull request once, so a short GitHub API delay after a merge stops the release."
 status: "deprecated"
 generated:

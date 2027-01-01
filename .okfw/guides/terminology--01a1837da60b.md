@@ -1,13 +1,13 @@
 ---
-id: "01a1837d-a60b-7ca5-b9d5-01e2015fbe8e"
+x-okfw-id: "01a1837d-a60b-7ca5-b9d5-01e2015fbe8e"
 title: "Terminology"
 type: "guide"
 tags:
   - "guide"
   - "ste"
   - "terminology"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "The controlled words of this project: one word for one thing, and one meaning for each word."
 status: "draft"
 generated:

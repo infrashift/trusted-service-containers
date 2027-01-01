@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d9be-702a-a36e-71746d24572b"
+x-okfw-id: "01a18383-d9be-702a-a36e-71746d24572b"
 title: "Add an upstream image"
 type: "runbook"
 tags:
   - "runbook"
   - "onboarding"
   - "versions"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The seven steps to add an image to versions.json: track, trust class, anchored track, pin, observe, a local scan, and the review comment."
 status: "draft"
 generated:

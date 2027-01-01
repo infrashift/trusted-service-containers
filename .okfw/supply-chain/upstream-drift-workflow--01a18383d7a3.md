@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d7a3-7969-8a4e-1276f708362d"
+x-okfw-id: "01a18383-d7a3-7969-8a4e-1276f708362d"
 title: "Upstream Drift workflow"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "drift"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The drift-upstream.yml workflow finds newer releases, sources and toolchains inside each track, validates the change, and proposes it to a human."
 status: "draft"
 generated:

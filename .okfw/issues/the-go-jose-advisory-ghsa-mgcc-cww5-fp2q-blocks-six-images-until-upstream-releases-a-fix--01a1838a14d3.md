@@ -1,8 +1,8 @@
 ---
-id: "01a1838a-14d3-7cde-ab08-9bad976b557d"
+x-okfw-id: "01a1838a-14d3-7cde-ab08-9bad976b557d"
 title: "The go-jose advisory GHSA-mgcc-cww5-fp2q blocks six images until upstream releases a fix"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
@@ -11,8 +11,8 @@ tags:
   - "dapr"
   - "ory"
   - "seaweedfs"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "dapr, kratos, oathkeeper and seaweedfs carry go-jose below v4.1.6 and no release on their tracks fixes it; six waivers expire 2026-11-27."
 x:
   github: 37

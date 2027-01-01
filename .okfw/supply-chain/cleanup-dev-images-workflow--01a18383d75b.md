@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d75b-7305-ae28-b5a2418f0788"
+x-okfw-id: "01a18383-d75b-7305-ae28-b5a2418f0788"
 title: "Cleanup Dev Images workflow"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "cleanup"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "How cleanup-dev.yml deletes the development/ image versions of one PR after its release, and why a manual run is a dry run by default."
 status: "draft"
 generated:

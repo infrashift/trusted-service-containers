@@ -1,16 +1,16 @@
 ---
-id: "01a18395-b44e-78d5-a25c-53df203d6782"
+x-okfw-id: "01a18395-b44e-78d5-a25c-53df203d6782"
 title: "The main ruleset requires only the Repo Gate check"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "ci"
   - "ruleset"
   - "pipeline"
-created: "2026-10-28T12:36:28-05:00"
-timestamp: "2026-10-28T12:36:42-05:00"
+x-okfw-created: "2026-10-28T12:36:28-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:42-05:00"
 description: "The main branch ruleset requires only Repo Gate, not review/cve-policy, so a red CVE review does not stop a merge."
 status: "draft"
 generated:

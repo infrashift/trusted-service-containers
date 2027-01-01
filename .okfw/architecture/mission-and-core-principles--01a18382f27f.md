@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f27f-7167-9195-35f8dd046d18"
+x-okfw-id: "01a18382-f27f-7167-9195-35f8dd046d18"
 title: "Mission and core principles"
 type: "component"
 tags:
   - "architecture"
   - "principles"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The mission of the repository and its seven core principles, each with a link to the concept that explains it."
 status: "draft"
 generated:

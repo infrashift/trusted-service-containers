@@ -1,15 +1,15 @@
 ---
-id: "01a1838a-173b-7546-ac9b-280017b6567d"
+x-okfw-id: "01a1838a-173b-7546-ac9b-280017b6567d"
 title: "Two code comments point at moved skill cards"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "okfw"
   - "docs"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "Comments in policies.rego and exceptions.yaml cite skill cards that are now stubs; fix them with the next change to .github/pdp/."
 status: "draft"
 generated:

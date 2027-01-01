@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6c7a-7e10-90ea-4b7cabb81880"
+x-okfw-id: "01a1838a-6c7a-7e10-90ea-4b7cabb81880"
 title: "Seven waivers accept the October x/net and x/text findings in Ory until 2026-11-27"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "waiver"
   - "cve"
   - "ory"
-created: "2026-10-28T12:24:09-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:09-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "Seven waivers accept the October x/net HTTP/2 and x/text advisories in the four Ory images; the owner must decide again at expiry."
 x:
   github:

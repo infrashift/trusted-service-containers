@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6981-78e5-8997-c8971864f281"
+x-okfw-id: "01a1838a-6981-78e5-8997-c8971864f281"
 title: "Waivers EXC-2026-0002 and 0003 accept DHI Debian base findings until 2026-11-22"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "cve"
   - "postgres"
   - "traefik"
-created: "2026-10-28T12:24:08-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:08-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "Two waivers accept Debian base-layer advisories in the DHI postgres images and traefik dev, because only a Docker rebuild can clear them."
 x:
   github:

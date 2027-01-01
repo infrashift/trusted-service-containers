@@ -1,13 +1,13 @@
 ---
-id: "01a18383-da79-7ef3-8c80-c1d998559fc8"
+x-okfw-id: "01a18383-da79-7ef3-8c80-c1d998559fc8"
 title: "Re-pin a base image"
 type: "runbook"
 tags:
   - "runbook"
   - "base"
   - "pin"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:42-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:42-05:00"
 description: "Move a base pin to the newest sibling release with drift-base.sh, check the toolchain at the same time, and rebuild every build-track image."
 status: "draft"
 generated:

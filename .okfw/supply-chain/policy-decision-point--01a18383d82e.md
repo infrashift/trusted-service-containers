@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d82e-7bbb-b839-fdf93ba421c1"
+x-okfw-id: "01a18383-d82e-7bbb-b839-fdf93ba421c1"
 title: "Policy decision point"
 type: "component"
 tags:
   - "supply-chain"
   - "pdp"
   - "policy"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The PDP: one Rego file with one package and two entrypoints, which decide the repository check and the verdict of each leg."
 status: "draft"
 generated:

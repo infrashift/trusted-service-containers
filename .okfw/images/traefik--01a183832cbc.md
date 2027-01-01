@@ -1,13 +1,13 @@
 ---
-id: "01a18383-2cbc-7946-8561-0363a4db821d"
+x-okfw-id: "01a18383-2cbc-7946-8561-0363a4db821d"
 title: "traefik"
 type: "image"
 tags:
   - "image"
   - "traefik"
   - "mirror"
-created: "2026-10-28T12:16:14-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:16:14-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The traefik reverse proxy, mirrored from Docker Hardened Images with its DHI signature and attestations; trust class dhi."
 status: "draft"
 generated:

@@ -1,5 +1,5 @@
 ---
-id: "01a1dd22-47a6-7b88-8386-0ea6b48207e0"
+x-okfw-id: "01a1dd22-47a6-7b88-8386-0ea6b48207e0"
 title: "ADR-009: A package build installs signed RPMs at pinned NEVRAs"
 type: "decision"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "build"
   - "package"
   - "p-tsc-4"
-created: "2026-11-14T20:56:13-06:00"
-timestamp: "2026-11-15T05:14:02-06:00"
+x-okfw-created: "2026-11-14T20:56:13-06:00"
+x-okfw-timestamp: "2026-11-15T05:14:02-06:00"
 description: "Non-Go software that a vendor ships as signed RPMs is built as kind package: exact NEVRAs from one pinned repository and key, verified with rpm -q."
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/.github/pdp/policies.rego"

@@ -1,15 +1,15 @@
 ---
-id: "01a18395-b684-7bdb-b6ee-9844fdc3ef20"
+x-okfw-id: "01a18395-b684-7bdb-b6ee-9844fdc3ef20"
 title: "Re-running okfw install restores a path example that lint-skills.sh rejects"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "okfw"
   - "lint"
-created: "2026-10-28T12:36:29-05:00"
-timestamp: "2026-10-28T12:36:43-05:00"
+x-okfw-created: "2026-10-28T12:36:29-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:43-05:00"
 description: "The okfw block template has a backticked ./file.md example that lint-skills.sh fails on; okfw install undoes the local fix."
 status: "draft"
 generated:

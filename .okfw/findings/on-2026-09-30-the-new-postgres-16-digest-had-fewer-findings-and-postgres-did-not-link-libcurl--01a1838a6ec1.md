@@ -1,5 +1,5 @@
 ---
-id: "01a1838a-6ec1-7eb7-b9eb-08786553c173"
+x-okfw-id: "01a1838a-6ec1-7eb7-b9eb-08786553c173"
 title: "On 2026-09-30 the new postgres 16 digest had fewer findings and postgres did not link libcurl"
 type: "finding"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "measurement"
   - "cve"
   - "postgres"
-created: "2026-10-28T12:24:10-05:00"
-timestamp: "2026-10-28T12:24:34-05:00"
+x-okfw-created: "2026-10-28T12:24:10-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:34-05:00"
 description: "The proposed postgres 16-debian digest had 18 Critical and 84 High findings against 42 and 156; readelf showed no libcurl link."
 x:
   github:

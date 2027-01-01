@@ -1,15 +1,15 @@
 ---
-id: "01a1f9e9-4eac-721e-8c62-0ba25f8f6dfd"
+x-okfw-id: "01a1f9e9-4eac-721e-8c62-0ba25f8f6dfd"
 title: "The agentic-iam-controlplane source repository is private"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "agentic-iam-controlplane"
   - "pipeline"
-created: "2026-11-20T11:02:59-06:00"
-timestamp: "2026-11-20T11:02:59-06:00"
+x-okfw-created: "2026-11-20T11:02:59-06:00"
+x-okfw-timestamp: "2026-11-20T11:02:59-06:00"
 description: "The source of the agentic-iam-controlplane entry is a private repository, so the anonymous fetch of CI fails and a build would publish its binaries to public GHCR."
 status: "draft"
 generated:

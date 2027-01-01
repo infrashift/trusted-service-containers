@@ -1,5 +1,5 @@
 ---
-id: "01a1dce6-a76a-783e-85a9-2e25a4c6a68e"
+x-okfw-id: "01a1dce6-a76a-783e-85a9-2e25a4c6a68e"
 title: "Two waivers accept the dapr and prometheus module findings until 2026-12-14"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "cve"
   - "dapr"
   - "prometheus"
-created: "2026-11-14T19:51:06-06:00"
-timestamp: "2026-11-14T19:51:06-06:00"
+x-okfw-created: "2026-11-14T19:51:06-06:00"
+x-okfw-timestamp: "2026-11-14T19:51:06-06:00"
 description: "EXC-2026-0039 and EXC-2026-0040 accept GO-2026-6888 and GO-2026-6865 in daprd and prometheus until 2026-12-14."
 x:
   waivers:

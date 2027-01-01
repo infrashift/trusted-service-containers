@@ -1,16 +1,16 @@
 ---
-id: "01a1838a-1296-7eed-a96c-85f3836182bb"
+x-okfw-id: "01a1838a-1296-7eed-a96c-85f3836182bb"
 title: "No Ory release clears the Go dependency findings in the four Ory images"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "ory"
   - "cve"
   - "waiver"
-created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-12-27T10:38:11-06:00"
+x-okfw-created: "2026-10-28T12:23:46-05:00"
+x-okfw-timestamp: "2026-12-27T10:38:11-06:00"
 description: "On 2026-10-28, Ory v26.2.0 was the newest release and carried blocking Go module findings; on 2026-11-14 the owner decided to keep all four."
 x:
   github: 7

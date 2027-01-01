@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f4e6-74a5-9715-ead08998b4d1"
+x-okfw-id: "01a18382-f4e6-74a5-9715-ead08998b4d1"
 title: "ADR-006: Never pass --replace to cosign attest"
 type: "decision"
 tags:
   - "decision"
   - "cosign"
   - "attestation"
-created: "2026-10-28T12:16:00-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:16:00-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "ADR-006 bans the --replace flag on cosign attest, because it deletes vendor attestations and overwrites the SBOM of the other architecture."
 status: "draft"
 generated:

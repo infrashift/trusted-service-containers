@@ -1,16 +1,16 @@
 ---
-id: "01a1838a-1487-789a-81b2-6f968ef264b0"
+x-okfw-id: "01a1838a-1487-789a-81b2-6f968ef264b0"
 title: "The ubi9-minimal base pins were behind the sibling repository on 2026-10-28"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "resolved"
   - "drift"
   - "base"
   - "toolchain"
-created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:46-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "The base drift job found new ubi9-minimal digests on 2026-10-28; PR #35 re-pinned them and moved go1.26 to 1.26.10."
 x:
   github: 34

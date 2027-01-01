@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a5cd-7b2a-94a4-e7ca0c23f55b"
+x-okfw-id: "01a1837d-a5cd-7b2a-94a4-e7ca0c23f55b"
 title: "Plans overview"
 type: "overview"
 tags:
   - "hub"
   - "plans"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "The plans of this repository: work with more than one step, each with one state tag: proposed, active, done or dropped."
 status: "draft"
 generated:

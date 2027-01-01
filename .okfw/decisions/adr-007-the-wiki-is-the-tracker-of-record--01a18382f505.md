@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f505-7cde-aa6f-26357cbb8613"
+x-okfw-id: "01a18382-f505-7cde-aa6f-26357cbb8613"
 title: "ADR-007: The wiki is the tracker of record"
 type: "decision"
 tags:
   - "decision"
   - "okfw"
   - "process"
-created: "2026-10-28T12:16:00-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:16:00-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "ADR-007 makes the .okfw/ wiki the place for issues, plans and findings; GitHub issues and the old .ai/ files point to it."
 status: "draft"
 generated:

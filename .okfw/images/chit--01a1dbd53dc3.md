@@ -1,5 +1,5 @@
 ---
-id: "01a1dbd5-3dc3-738a-bd4c-cb1b95d4e8b8"
+x-okfw-id: "01a1dbd5-3dc3-738a-bd4c-cb1b95d4e8b8"
 title: "chit"
 type: "image"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "chit"
   - "build"
   - "first-party"
-created: "2026-11-14T14:52:27-06:00"
-timestamp: "2026-11-15T10:26:28-06:00"
+x-okfw-created: "2026-11-14T14:52:27-06:00"
+x-okfw-timestamp: "2026-11-15T10:26:28-06:00"
 description: "The infrashift chat service: chitd and chit-reconcile with their CUE and SQL migrations, built first-party from a pinned infrashift commit onto ubi9-micro."
 status: "draft"
 generated:

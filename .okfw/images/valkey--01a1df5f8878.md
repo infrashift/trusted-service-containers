@@ -1,13 +1,13 @@
 ---
-id: "01a1df5f-8878-74da-a246-df8a2c754412"
+x-okfw-id: "01a1df5f-8878-74da-a246-df8a2c754412"
 title: "valkey"
 type: "image"
 tags:
   - "image"
   - "valkey"
   - "native"
-created: "2026-11-15T07:22:22-06:00"
-timestamp: "2026-12-27T17:11:42-06:00"
+x-okfw-created: "2026-11-15T07:22:22-06:00"
+x-okfw-timestamp: "2026-12-27T17:11:42-06:00"
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/Containerfiles/valkey.Containerfile"
 sources:

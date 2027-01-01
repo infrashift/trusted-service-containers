@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f29c-7bdb-a718-df9722c9910a"
+x-okfw-id: "01a18382-f29c-7bdb-a718-df9722c9910a"
 title: "Mirror track"
 type: "component"
 tags:
   - "architecture"
   - "mirror"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "How the mirror track copies a vendor image by its index digest, keeps all referrers, and never rebuilds it."
 status: "draft"
 generated:

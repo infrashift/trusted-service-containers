@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f2b9-77e6-acf1-7015b50cd2b3"
+x-okfw-id: "01a18382-f2b9-77e6-acf1-7015b50cd2b3"
 title: "The digest is the claim"
 type: "component"
 tags:
   - "architecture"
   - "mirror"
   - "digest"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "Why mirrored images carry no labels of ours, and the five digest checks that three actors make at three stages."
 status: "draft"
 generated:

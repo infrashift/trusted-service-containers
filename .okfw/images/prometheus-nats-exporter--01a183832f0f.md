@@ -1,13 +1,13 @@
 ---
-id: "01a18383-2f0f-7167-8f56-02f42d49cf06"
+x-okfw-id: "01a18383-2f0f-7167-8f56-02f42d49cf06"
 title: "prometheus-nats-exporter"
 type: "image"
 tags:
   - "image"
   - "prometheus-nats-exporter"
   - "build"
-created: "2026-10-28T12:16:14-05:00"
-timestamp: "2026-10-28T12:23:41-05:00"
+x-okfw-created: "2026-10-28T12:16:14-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:41-05:00"
 description: "The Prometheus exporter for NATS monitoring endpoints, built from source onto ubi9-micro; PR #29 is the reason for the observe-is-not-a-pass rule."
 status: "draft"
 generated:

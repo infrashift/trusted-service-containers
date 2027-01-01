@@ -1,12 +1,12 @@
 ---
-id: "01a18396-ce3c-7481-93f8-017444dbfe60"
+x-okfw-id: "01a18396-ce3c-7481-93f8-017444dbfe60"
 title: "Roadmap"
 type: "plan"
 tags:
   - "plan"
   - "roadmap"
-created: "2026-10-28T12:37:40-05:00"
-timestamp: "2026-10-28T12:37:41-05:00"
+x-okfw-created: "2026-10-28T12:37:40-05:00"
+x-okfw-timestamp: "2026-10-28T12:37:41-05:00"
 description: "The open issues and waiver expiry dates in time order, from the 2026-11-22 waiver decisions to the 2027-10-31 mssql identity check."
 status: "draft"
 generated:

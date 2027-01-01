@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f4c6-747b-a32d-7e7a5f2b155f"
+x-okfw-id: "01a18382-f4c6-747b-a32d-7e7a5f2b155f"
 title: "ADR-005: Pin cosign to v2.6.1"
 type: "decision"
 tags:
   - "decision"
   - "cosign"
   - "tools"
-created: "2026-10-28T12:16:00-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:16:00-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "ADR-005 pins cosign to v2.6.1 so that our attestation layout matches the sibling repository; both repositories must move to v3 together."
 status: "draft"
 generated:

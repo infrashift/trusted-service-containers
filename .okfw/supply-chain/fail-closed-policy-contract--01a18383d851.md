@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d851-7ade-9e21-44c737c2d5f3"
+x-okfw-id: "01a18383-d851-7ade-9e21-44c737c2d5f3"
 title: "Fail-closed policy contract"
 type: "component"
 tags:
   - "supply-chain"
   - "pdp"
   - "fail-closed"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "The five rules at the top of policies.rego that make the PDP deny on missing input, and the test rules for each new rule."
 status: "draft"
 generated:

@@ -1,15 +1,15 @@
 ---
-id: "01a1838a-1439-7637-904e-6a1a8f1ed121"
+x-okfw-id: "01a1838a-1439-7637-904e-6a1a8f1ed121"
 title: "The ubi9-micro base pins were behind the sibling repository on 2026-10-14"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "resolved"
   - "drift"
   - "base"
-created: "2026-10-28T12:23:46-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:46-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "The base drift job found new ubi9-micro digests on 2026-10-14; PR #32 re-pinned them to the pcre2-patched release."
 x:
   github: 33

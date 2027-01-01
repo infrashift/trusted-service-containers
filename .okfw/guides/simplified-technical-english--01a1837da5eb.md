@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a5eb-740f-b6d3-b5638ea170ee"
+x-okfw-id: "01a1837d-a5eb-740f-b6d3-b5638ea170ee"
 title: "Simplified Technical English"
 type: "guide"
 tags:
   - "guide"
   - "ste"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "The writing rules for all wiki prose, adapted from ASD-STE100, with bad and good examples from this project."
 status: "draft"
 generated:

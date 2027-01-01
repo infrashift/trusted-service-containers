@@ -1,12 +1,12 @@
 ---
-id: "01a18383-da08-7cc8-bb47-688d6be63bfd"
+x-okfw-id: "01a18383-da08-7cc8-bb47-688d6be63bfd"
 title: "Run the checks locally"
 type: "runbook"
 tags:
   - "runbook"
   - "validate"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "Run make -f Ops.mk validate, the repo gate and the policy tests on your machine before you open a pull request."
 status: "draft"
 generated:

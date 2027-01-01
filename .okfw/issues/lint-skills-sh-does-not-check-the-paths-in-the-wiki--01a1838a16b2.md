@@ -1,15 +1,15 @@
 ---
-id: "01a1838a-16b2-76a2-a1c5-586731acc500"
+x-okfw-id: "01a1838a-16b2-76a2-a1c5-586731acc500"
 title: "lint-skills.sh does not check the paths in the wiki"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "okfw"
   - "lint"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "scripts/lint-skills.sh scans a fixed file list without .okfw/, so a wiki concept can cite a path that does not exist."
 status: "draft"
 generated:

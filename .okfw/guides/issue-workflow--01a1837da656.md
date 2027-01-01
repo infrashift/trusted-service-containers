@@ -1,12 +1,12 @@
 ---
-id: "01a1837d-a656-71c0-b970-3822f1116cc8"
+x-okfw-id: "01a1837d-a656-71c0-b970-3822f1116cc8"
 title: "Issue workflow"
 type: "guide"
 tags:
   - "guide"
   - "issue-workflow"
-created: "2026-10-28T12:10:12-05:00"
-timestamp: "2026-10-28T12:10:12-05:00"
+x-okfw-created: "2026-10-28T12:10:12-05:00"
+x-okfw-timestamp: "2026-10-28T12:10:12-05:00"
 description: "How to record, find and close an issue in the wiki, with the body sections and the state tags."
 status: "draft"
 generated:

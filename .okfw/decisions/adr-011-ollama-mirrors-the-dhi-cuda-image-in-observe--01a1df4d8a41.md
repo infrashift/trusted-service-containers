@@ -1,5 +1,5 @@
 ---
-id: "01a1df4d-8a41-7ab1-8e4d-3009301f2226"
+x-okfw-id: "01a1df4d-8a41-7ab1-8e4d-3009301f2226"
 title: "ADR-011: Ollama mirrors the DHI CUDA image in observe"
 type: "decision"
 tags:
@@ -7,8 +7,8 @@ tags:
   - "mirror"
   - "ollama"
   - "p-tsc-4"
-created: "2026-11-15T07:02:43-06:00"
-timestamp: "2026-11-15T09:00:00-06:00"
+x-okfw-created: "2026-11-15T07:02:43-06:00"
+x-okfw-timestamp: "2026-11-15T09:00:00-06:00"
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/versions.json"
 sources:

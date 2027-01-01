@@ -1,13 +1,13 @@
 ---
-id: "01a18383-d715-78b0-bdb5-8fca1e91019c"
+x-okfw-id: "01a18383-d715-78b0-bdb5-8fca1e91019c"
 title: "Review Attestations workflow"
 type: "component"
 tags:
   - "supply-chain"
   - "workflow"
   - "review"
-created: "2026-10-28T12:16:58-05:00"
-timestamp: "2026-10-28T12:24:43-05:00"
+x-okfw-created: "2026-10-28T12:16:58-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:43-05:00"
 description: "How review.yml verifies each leg again as Review-Actor, signs a verdict, and resolves the review/cve-policy status."
 status: "draft"
 generated:

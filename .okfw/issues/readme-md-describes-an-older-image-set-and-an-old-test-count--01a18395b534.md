@@ -1,14 +1,14 @@
 ---
-id: "01a18395-b534-73fb-9faf-c281b44f6d63"
+x-okfw-id: "01a18395-b534-73fb-9faf-c281b44f6d63"
 title: "README.md describes an older image set and an old test count"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "docs"
-created: "2026-10-28T12:36:28-05:00"
-timestamp: "2026-10-28T12:36:43-05:00"
+x-okfw-created: "2026-10-28T12:36:28-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:43-05:00"
 description: "README.md omits four build images, says 85 policy tests, and argues against :latest with twelve services instead of 17 images."
 status: "draft"
 generated:

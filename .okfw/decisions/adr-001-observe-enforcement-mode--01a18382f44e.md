@@ -1,13 +1,13 @@
 ---
-id: "01a18382-f44e-713d-b671-d09278944310"
+x-okfw-id: "01a18382-f44e-713d-b671-d09278944310"
 title: "ADR-001: Observe enforcement mode"
 type: "decision"
 tags:
   - "decision"
   - "enforcement"
   - "observe"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "ADR-001 lets a new upstream go through review in observe mode: violations do not make the pipeline red, but they send the image to quarantine/."
 status: "draft"
 generated:

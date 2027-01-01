@@ -1,5 +1,5 @@
 ---
-id: "01a1df4d-8a53-7146-8cc2-c9eb88e655bb"
+x-okfw-id: "01a1df4d-8a53-7146-8cc2-c9eb88e655bb"
 title: "UBI 9 AppStream shipped Python 3.12.15 and the LiteLLM 1.109.1 wheel carried its admin UI on 2026-11-15"
 type: "finding"
 tags:
@@ -8,8 +8,8 @@ tags:
   - "litellm"
   - "native"
   - "p-tsc-4"
-created: "2026-11-15T07:02:43-06:00"
-timestamp: "2026-11-15T07:02:43-06:00"
+x-okfw-created: "2026-11-15T07:02:43-06:00"
+x-okfw-timestamp: "2026-11-15T07:02:43-06:00"
 status: "draft"
 resource: "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/repodata/repomd.xml"
 sources:

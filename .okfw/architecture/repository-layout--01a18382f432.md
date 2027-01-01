@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f432-7ecc-80d2-5ee1d48c1b38"
+x-okfw-id: "01a18382-f432-7ecc-80d2-5ee1d48c1b38"
 title: "Repository layout"
 type: "component"
 tags:
   - "architecture"
   - "layout"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The top-level directories and files of the repository and what each one holds."
 status: "draft"
 generated:

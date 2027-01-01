@@ -1,15 +1,15 @@
 ---
-id: "01a18395-b612-7f0a-8154-835b4d7e5f18"
+x-okfw-id: "01a18395-b612-7f0a-8154-835b4d7e5f18"
 title: "Check 3 of lint-workflows.sh has a dead empty-hash test"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "lint"
   - "ci"
-created: "2026-10-28T12:36:29-05:00"
-timestamp: "2026-10-28T12:36:43-05:00"
+x-okfw-created: "2026-10-28T12:36:29-05:00"
+x-okfw-timestamp: "2026-10-28T12:36:43-05:00"
 description: "The empty-hash test in check 3 can never fire; a missing injection guard still fails the lint, but with no error message."
 status: "draft"
 generated:

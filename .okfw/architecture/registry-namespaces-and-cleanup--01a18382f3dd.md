@@ -1,12 +1,12 @@
 ---
-id: "01a18382-f3dd-73b0-9ab6-5ec4a35010bf"
+x-okfw-id: "01a18382-f3dd-73b0-9ab6-5ec4a35010bf"
 title: "Registry namespaces and cleanup"
 type: "component"
 tags:
   - "architecture"
   - "registry"
-created: "2026-10-28T12:15:59-05:00"
-timestamp: "2026-10-28T12:23:40-05:00"
+x-okfw-created: "2026-10-28T12:15:59-05:00"
+x-okfw-timestamp: "2026-10-28T12:23:40-05:00"
 description: "The three GHCR namespaces, how long each keeps images, and the narrow rules that limit cleanup to development/."
 status: "draft"
 generated:

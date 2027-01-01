@@ -1,5 +1,5 @@
 ---
-id: "01a1dee6-88b9-7013-b76f-4611260f87b0"
+x-okfw-id: "01a1dee6-88b9-7013-b76f-4611260f87b0"
 title: "ADR-010: Valkey and LiteLLM build on UBI as the kind native"
 type: "decision"
 tags:
@@ -10,8 +10,8 @@ tags:
   - "litellm"
   - "valkey"
   - "p-tsc-4"
-created: "2026-11-15T05:10:12-06:00"
-timestamp: "2026-11-15T07:02:21-06:00"
+x-okfw-created: "2026-11-15T05:10:12-06:00"
+x-okfw-timestamp: "2026-11-15T07:02:21-06:00"
 description: "Accepted: Valkey (C) and LiteLLM (Python) build on UBI as the new kind native, from a pinned commit or a hash-locked wheel set; Ollama moved to ADR-011."
 status: "draft"
 resource: "https://github.com/infrashift/trusted-service-containers/blob/main/versions.json"

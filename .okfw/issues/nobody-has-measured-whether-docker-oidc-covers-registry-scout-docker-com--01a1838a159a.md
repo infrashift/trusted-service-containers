@@ -1,16 +1,16 @@
 ---
-id: "01a1838a-159a-7c84-8807-91d1fc6619dd"
+x-okfw-id: "01a1838a-159a-7c84-8807-91d1fc6619dd"
 title: "Nobody has measured whether Docker OIDC covers registry.scout.docker.com"
 type: "issue"
-kind: "issue"
+x-okfw-kind: "issue"
 tags:
   - "issue"
   - "open"
   - "prd"
   - "dhi"
   - "credentials"
-created: "2026-10-28T12:23:47-05:00"
-timestamp: "2026-10-28T12:24:33-05:00"
+x-okfw-created: "2026-10-28T12:23:47-05:00"
+x-okfw-timestamp: "2026-10-28T12:24:33-05:00"
 description: "The DHI legs use a long-lived Docker organization token because no run has shown which Docker hosts accept an OIDC token."
 status: "draft"
 generated:
